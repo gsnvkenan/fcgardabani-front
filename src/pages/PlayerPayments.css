@@ -19,10 +19,10 @@
 
 .ppay-stat-card {
     background-color: #FFFFFF;
-    border: 1px solid #E3E6EA;
-    border-radius: 12px;
+    border: 1px solid #DCE0E6;
+    border-radius: 6px;
     padding: 16px;
-    box-shadow: 0 2px 8px rgba(27, 31, 36, 0.04);
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -123,10 +123,10 @@
 
 .ppay-item-card {
     background-color: #FFFFFF;
-    border: 1px solid #E3E6EA;
-    border-radius: 12px;
+    border: 1px solid #DCE0E6;
+    border-radius: 6px;
     padding: 14px 16px;
-    box-shadow: 0 2px 8px rgba(27, 31, 36, 0.04);
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -211,10 +211,12 @@
 }
 
 .ppay-status-chip {
-    padding: 2px 9px;
-    border-radius: 9999px;
-    font-size: 11px;
-    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
     white-space: nowrap;
 }
 
@@ -224,7 +226,7 @@
 }
 
 .ppay-status-chip--overdue {
-    background-color: #D62828;
+    background-color: #A61B1B;
     color: #FFFFFF;
 }
 
@@ -232,11 +234,13 @@
     width: 100%;
     padding: 11px 14px;
     border: none;
-    border-radius: 10px;
-    background-color: #D62828;
+    border-radius: 4px;
+    background-color: #A61B1B;
     color: #FFFFFF;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
     display: inline-flex;
     align-items: center;
     justify-content: center;

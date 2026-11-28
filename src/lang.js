@@ -11,6 +11,18 @@ export const DEMO_ACCOUNTS = [
     password: '123456',
   },
   {
+    id: 16,
+    role: 'trainer',
+    email: 'trainer@gmail.com',
+    password: '123456',
+  },
+  {
+    id: 17,
+    role: 'direktor',
+    email: 'direktor@gmail.com',
+    password: '123456',
+  },
+  {
     id: 6,
     role: 'futbolcu',
     email: 'kenan.ehmedov@mail.az',

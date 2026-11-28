@@ -25,20 +25,22 @@
 
 .psched-filter-btn {
     padding: 7px 14px;
-    border-radius: 9999px;
-    border: 1px solid #E3E6EA;
+    border-radius: 4px;
+    border: 1px solid #DCE0E6;
     background-color: #FFFFFF;
     color: #5C6470;
     font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
     cursor: pointer;
     transition: background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
 }
 
 .psched-filter-btn--active {
-    background-color: #D62828;
-    border-color: #D62828;
+    background-color: #A61B1B;
+    border-color: #A61B1B;
     color: #FFFFFF;
 }
 
