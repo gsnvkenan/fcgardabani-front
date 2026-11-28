@@ -126,7 +126,11 @@
     justify-content: center;
     padding: 0;
     margin-top: -40px;
+    transition: margin-top 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
 
+.login--register .login-body {
+    margin-top: -28dvh;
 }
 
 .login-card {
@@ -143,6 +147,8 @@
     flex-direction: column;
     gap: 22px;
     flex-grow: 1;
+    transition: max-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        padding 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .login-card-header {
@@ -319,7 +325,7 @@
     padding: 13px 20px;
     border: none;
     border-radius: 10px;
-    background: linear-gradient(135deg, var(--color-primary, #D62828) 0%, var(--color-on-primary-container, #93000D) 100%);
+    background-color: #D62828;
     color: var(--color-on-primary, #FFFFFF);
     font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
     font-size: 14px;
@@ -377,6 +383,13 @@
     text-decoration: underline;
 }
 
+.login-register-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
 @media (min-width: 768px) {
     .login {
         background: linear-gradient(135deg,
@@ -391,7 +404,8 @@
         padding: 20px 28px 0;
     }
 
-    .login-body {
+    .login-body,
+    .login--register .login-body {
         margin-top: 0;
         padding: 32px 24px;
         align-items: center;
@@ -405,5 +419,9 @@
         border-radius: 16px;
         padding: 36px;
         box-shadow: 0 20px 48px rgba(27, 31, 36, 0.22);
+    }
+
+    .login--register .login-card {
+        max-width: 560px;
     }
 }

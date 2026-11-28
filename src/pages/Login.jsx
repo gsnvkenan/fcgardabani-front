@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { LANGUAGES, LOGIN_COPY } from '../lang'
+import Register from './Register'
 import './Login.css'
 
 function FlagIcon({ code }) {
@@ -33,6 +34,7 @@ function FlagIcon({ code }) {
 }
 
 function Login() {
+  const [mode, setMode] = useState('login')
   const [lang, setLang] = useState('az')
   const [isLangOpen, setIsLangOpen] = useState(false)
   const [email, setEmail] = useState('')
@@ -89,7 +91,7 @@ function Login() {
   }
 
   return (
-    <div className="login">
+    <div className={`login ${mode === 'register' ? 'login--register' : ''}`}>
       <div className="login-header">
         <div className="lang" ref={langRef}>
           <button
@@ -103,9 +105,8 @@ function Login() {
             <FlagIcon code={currentLang.code} />
             <span className="lang-trigger-label">{currentLang.label}</span>
             <span
-              className={`material-symbols-outlined lang-chevron ${
-                isLangOpen ? 'lang-chevron--open' : ''
-              }`}
+              className={`material-symbols-outlined lang-chevron ${isLangOpen ? 'lang-chevron--open' : ''
+                }`}
               aria-hidden="true"
             >
               expand_more
@@ -141,89 +142,100 @@ function Login() {
 
       <div className="login-body">
         <div className="login-card">
-          <div className="login-card-header">
-            <h1 className="login-card-title">{t.title}</h1>
-          </div>
-
-          <form className="login-form" onSubmit={handleSubmit} noValidate>
-            <label className="login-field">
-              <span className="login-label">{t.emailLabel}</span>
-              <div className="login-input-wrapper">
-                <span aria-hidden="true" className="material-symbols-outlined login-input-icon">
-                  mail
-                </span>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder={t.emailPlaceholder}
-                  inputMode="email"
-                  autoComplete="email"
-                  className="login-input"
-                />
+          {mode === 'register' ? (
+            <Register lang={lang} onSwitchToLogin={() => setMode('login')} />
+          ) : (
+            <>
+              <div className="login-card-header">
+                <h1 className="login-card-title">{t.title}</h1>
               </div>
-            </label>
 
-            <label className="login-field">
-              <div className="login-field-header">
-                <span className="login-label">{t.passwordLabel}</span>
-                <a href="#forgot" className="login-forgot-link">
-                  {t.forgotPassword}
-                </a>
-              </div>
-              <div className="login-input-wrapper">
-                <span aria-hidden="true" className="material-symbols-outlined login-input-icon">
-                  lock
-                </span>
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••"
-                  autoComplete="current-password"
-                  className="login-input login-input--password"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  aria-label={showPassword ? t.hidePasswordAria : t.showPasswordAria}
-                  className="login-password-toggle"
-                >
-                  <span className="material-symbols-outlined" aria-hidden="true">
-                    {showPassword ? 'visibility_off' : 'visibility'}
+              <form className="login-form" onSubmit={handleSubmit} noValidate>
+                <label className="login-field">
+                  <span className="login-label">{t.emailLabel}</span>
+                  <div className="login-input-wrapper">
+                    <span aria-hidden="true" className="material-symbols-outlined login-input-icon">
+                      mail
+                    </span>
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder={t.emailPlaceholder}
+                      inputMode="email"
+                      autoComplete="email"
+                      className="login-input"
+                    />
+                  </div>
+                </label>
+
+                <label className="login-field">
+                  <div className="login-field-header">
+                    <span className="login-label">{t.passwordLabel}</span>
+                    <a href="#forgot" className="login-forgot-link">
+                      {t.forgotPassword}
+                    </a>
+                  </div>
+                  <div className="login-input-wrapper">
+                    <span aria-hidden="true" className="material-symbols-outlined login-input-icon">
+                      lock
+                    </span>
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="••••••••••"
+                      autoComplete="current-password"
+                      className="login-input login-input--password"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={showPassword ? t.hidePasswordAria : t.showPasswordAria}
+                      className="login-password-toggle"
+                    >
+                      <span className="material-symbols-outlined" aria-hidden="true">
+                        {showPassword ? 'visibility_off' : 'visibility'}
+                      </span>
+                    </button>
+                  </div>
+                </label>
+
+                {status && (
+                  <div
+                    role="alert"
+                    className={`login-alert ${status.type === 'error' ? 'login-alert--error' : 'login-alert--success'
+                      }`}
+                  >
+                    <span className="material-symbols-outlined" aria-hidden="true">
+                      {status.type === 'error' ? 'error' : 'check_circle'}
+                    </span>
+                    <span>{status.message}</span>
+                  </div>
+                )}
+
+                <button type="submit" className="login-submit-btn">
+                  <span>{t.submit}</span>
+                  <span className="material-symbols-outlined login-submit-icon" aria-hidden="true">
+                    arrow_forward
                   </span>
                 </button>
+              </form>
+
+              <div className="login-card-footer">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStatus(null)
+                    setMode('register')
+                  }}
+                  className="login-register-link login-register-btn"
+                >
+                  {t.register}
+                </button>
               </div>
-            </label>
-
-            {status && (
-              <div
-                role="alert"
-                className={`login-alert ${
-                  status.type === 'error' ? 'login-alert--error' : 'login-alert--success'
-                }`}
-              >
-                <span className="material-symbols-outlined" aria-hidden="true">
-                  {status.type === 'error' ? 'error' : 'check_circle'}
-                </span>
-                <span>{status.message}</span>
-              </div>
-            )}
-
-            <button type="submit" className="login-submit-btn">
-              <span>{t.submit}</span>
-              <span className="material-symbols-outlined login-submit-icon" aria-hidden="true">
-                arrow_forward
-              </span>
-            </button>
-          </form>
-
-          <div className="login-card-footer">
-            <span className="login-new-member-text">{t.newMember}</span>
-            <a href="#register" className="login-register-link">
-              {t.register}
-            </a>
-          </div>
+            </>
+          )}
         </div>
       </div>
     </div>

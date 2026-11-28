@@ -1,0 +1,326 @@
+.register {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.register-header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.register-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.register-step-badge {
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    color: var(--primary, #D62828);
+    background-color: var(--white-container, #FFEDEA);
+    padding: 4px 10px;
+    border-radius: 9999px;
+    flex-shrink: 0;
+}
+
+.register-step-subtitle {
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 13px;
+    font-weight: 500;
+    color: #5C6470;
+}
+
+.register-progress {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.register-progress-bar {
+    height: 4px;
+    border-radius: 9999px;
+    background-color: #E3E6EA;
+    transition: background-color 200ms ease-out;
+}
+
+.register-progress-bar--active {
+    background-color: var(--primary, #D62828);
+}
+
+/* 3 Photo Uploads */
+.register-photos-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.register-photos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.register-photo-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.register-photo-input {
+    display: none;
+}
+
+.register-photo-placeholder,
+.register-photo-preview-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    border: 1.5px dashed #CBD1D8;
+    background-color: #F6F7F9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 120ms ease-out, background-color 120ms ease-out;
+}
+
+.register-photo-box:hover .register-photo-placeholder {
+    border-color: var(--primary, #D62828);
+    background-color: #FFEDEA;
+}
+
+.register-photo-icon {
+    font-size: 24px;
+    color: #5C6470;
+}
+
+.register-photo-box:hover .register-photo-icon {
+    color: var(--primary, #D62828);
+}
+
+.register-photo-hint {
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 11px;
+    font-weight: 600;
+    color: #5C6470;
+}
+
+.register-photo-preview-wrap {
+    border-style: solid;
+    border-color: var(--primary, #D62828);
+}
+
+.register-photo-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.register-photo-change {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(27, 31, 36, 0.72);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+    padding: 3px 4px;
+}
+
+.register-photo-label {
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    text-align: center;
+    color: #1B1F24;
+}
+
+/* Form rows & inputs */
+.register-row-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.register-row-2--always {
+    grid-template-columns: 1fr 1fr;
+}
+
+.register-input-plain {
+    padding-left: 14px;
+}
+
+/* +995 Phone Prefix */
+.register-phone-wrapper {
+    display: flex;
+    align-items: stretch;
+    border-radius: 10px;
+    border: 1px solid #E3E6EA;
+    background-color: #F6F7F9;
+    overflow: hidden;
+    transition: border-color 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms ease-out;
+}
+
+.register-phone-wrapper:focus-within {
+    background-color: #FFFFFF;
+    border-color: var(--primary, #D62828);
+    box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.14);
+}
+
+.register-phone-prefix {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 12px;
+    background-color: #ECEFF3;
+    border-right: 1px solid #E3E6EA;
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: #1B1F24;
+    user-select: none;
+}
+
+.register-phone-input {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    padding-left: 12px;
+    box-shadow: none;
+}
+
+.register-phone-input:focus {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+}
+
+/* Terms Checkbox */
+.register-terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    padding: 4px 0;
+}
+
+.register-checkbox {
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    accent-color: var(--primary, #D62828);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.register-terms-text {
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 13px;
+    line-height: 18px;
+    color: #1B1F24;
+}
+
+/* Navigation Buttons */
+.register-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.register-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    border: 1px solid #E3E6EA;
+    background-color: #FFFFFF;
+    color: #1B1F24;
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 120ms ease-out;
+}
+
+.register-back-btn:hover {
+    background-color: #F6F7F9;
+}
+
+.register-back-btn .material-symbols-outlined {
+    font-size: 18px;
+}
+
+.register-next-btn {
+    flex: 1;
+    margin-top: 0;
+}
+
+.register-link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+/* Completion Screen */
+.register-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding: 12px 0;
+}
+
+.register-success-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #E8F7EE;
+    color: #166534;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.register-success-icon .material-symbols-outlined {
+    font-size: 32px;
+}
+
+.register-success-title {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: #1B1F24;
+}
+
+.register-success-text {
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 14px;
+    line-height: 20px;
+    color: #5C6470;
+}
+
+@media (min-width: 520px) {
+    .register-row-2 {
+        grid-template-columns: 1fr 1fr;
+    }
+}
