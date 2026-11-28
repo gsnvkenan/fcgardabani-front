@@ -19,6 +19,12 @@
     gap: 16px;
 }
 
+.player-home-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
 /* Red Highlighted Debt Card */
 .player-debt-card {
     border-radius: 12px;
@@ -145,6 +151,34 @@
     font-size: 12px;
     font-weight: 600;
     color: #5C6470;
+    flex-wrap: wrap;
+}
+
+.player-info-divider {
+    width: 1.5px;
+    height: 14px;
+    background-color: #CBD1D8;
+    border-radius: 9999px;
+}
+
+.player-info-header-date {
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #1B1F24;
+}
+
+.player-info-chips {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.player-chip--scheduled {
+    background-color: #E8F7EE;
+    color: #166534;
 }
 
 .player-info-type .material-symbols-outlined {
@@ -252,5 +286,36 @@
     .player-main {
         padding: 24px;
         gap: 20px;
+    }
+
+    .player-home-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .player-home {
+        padding-left: 256px;
+        padding-bottom: 32px;
+    }
+
+    .player-main {
+        max-width: 1120px;
+        padding: 28px 32px;
+        gap: 24px;
+    }
+
+    .player-debt-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 28px;
+    }
+
+    .player-pay-btn {
+        width: auto;
+        min-width: 180px;
+        padding: 12px 24px;
     }
 }

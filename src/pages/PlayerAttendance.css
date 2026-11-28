@@ -17,6 +17,54 @@
     gap: 10px;
 }
 
+.patt-stats-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.patt-stat-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.patt-stat-icon {
+    font-size: 16px;
+}
+
+.patt-stat-icon--goal {
+    color: #D62828;
+}
+
+.patt-stat-icon--assist {
+    color: #2E9E5B;
+}
+
+.patt-match-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.patt-mini-stat {
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.patt-mini-stat--goal {
+    background-color: #FFEDEA;
+    color: #93000D;
+}
+
+.patt-mini-stat--assist {
+    background-color: #E8F7EE;
+    color: #166534;
+}
+
 .patt-stat-card {
     background-color: #FFFFFF;
     border: 1px solid #E3E6EA;
@@ -117,4 +165,12 @@
     text-align: center;
     font-size: 14px;
     color: #5C6470;
+}
+
+@media (min-width: 768px) {
+    .patt-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
 }

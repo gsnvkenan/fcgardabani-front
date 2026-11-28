@@ -14,7 +14,8 @@ function PlayerProfile({ player, team, trainerName, equipmentItems, onLogout, t 
     <div className="pprof">
       <h2 className="pprof-title">{t.profile.title}</h2>
 
-      <section className="pprof-card">
+      <div className="pprof-grid">
+        <section className="pprof-card">
         <div className="pprof-card-header">
           <h3 className="pprof-section-title">{t.profile.personalInfo}</h3>
           <span
@@ -58,7 +59,7 @@ function PlayerProfile({ player, team, trainerName, equipmentItems, onLogout, t 
         </div>
       </section>
 
-      <section className="pprof-card">
+        <section className="pprof-card">
         <h3 className="pprof-section-title">{t.profile.equipmentTitle}</h3>
         {equipmentItems.length === 0 ? (
           <p className="pprof-empty">{t.profile.noEquipment}</p>
@@ -92,7 +93,8 @@ function PlayerProfile({ player, team, trainerName, equipmentItems, onLogout, t 
             })}
           </div>
         )}
-      </section>
+        </section>
+      </div>
 
       <button type="button" className="pprof-logout-btn" onClick={onLogout}>
         <span className="material-symbols-outlined" aria-hidden="true">

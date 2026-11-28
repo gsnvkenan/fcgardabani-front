@@ -21,11 +21,38 @@
     background-color: #FFFFFF;
     border: 1px solid #E3E6EA;
     border-radius: 12px;
-    padding: 14px 16px;
+    padding: 16px;
     box-shadow: 0 2px 8px rgba(27, 31, 36, 0.04);
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
+}
+
+.ppay-stat-card--debt {
+    border-color: #D62828;
+    background: linear-gradient(180deg, #FFF5F4 0%, #FFFFFF 65%);
+}
+
+.ppay-stat-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ppay-stat-icon {
+    font-size: 18px;
+}
+
+.ppay-stat-icon--success {
+    color: #2E9E5B;
+}
+
+.ppay-stat-icon--error {
+    color: #D62828;
+}
+
+.ppay-stat-icon--neutral {
+    color: #5C6470;
 }
 
 .ppay-stat-label {
@@ -36,7 +63,7 @@
 
 .ppay-stat-value {
     font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
@@ -53,10 +80,23 @@
     color: #1B1F24;
 }
 
+.ppay-sections-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
 .ppay-section {
     display: flex;
     flex-direction: column;
     gap: 10px;
+}
+
+.ppay-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
 }
 
 .ppay-section-title {
@@ -64,6 +104,15 @@
     font-size: 15px;
     font-weight: 600;
     color: #1B1F24;
+}
+
+.ppay-section-count {
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background-color: #ECEFF3;
+    color: #5C6470;
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .ppay-list {
@@ -83,18 +132,47 @@
     gap: 12px;
 }
 
+.ppay-item-card--overdue {
+    border: 1.5px solid #D62828;
+    background: linear-gradient(180deg, #FFF5F4 0%, #FFFFFF 60%);
+}
+
 .ppay-item-main {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 12px;
+}
+
+.ppay-item-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.ppay-item-icon {
+    font-size: 20px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.ppay-item-icon--paid {
+    color: #2E9E5B;
+}
+
+.ppay-item-icon--overdue {
+    color: #D62828;
+}
+
+.ppay-item-icon--method {
+    color: #5C6470;
 }
 
 .ppay-item-title {
     font-size: 14px;
     font-weight: 600;
     color: #1B1F24;
-    text-transform: capitalize;
 }
 
 .ppay-item-sub {
@@ -103,8 +181,15 @@
     margin-top: 2px;
 }
 
-.ppay-receipt {
+.ppay-receipt-pill {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background-color: #F6F7F9;
+    border: 1px solid #E3E6EA;
     font-family: "Source Code Pro", monospace;
+    font-size: 11px;
     font-weight: 500;
     color: #1B1F24;
 }
@@ -114,21 +199,23 @@
     flex-direction: column;
     align-items: flex-end;
     gap: 4px;
+    flex-shrink: 0;
 }
 
 .ppay-amount {
     font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     color: #1B1F24;
 }
 
 .ppay-status-chip {
-    padding: 2px 8px;
+    padding: 2px 9px;
     border-radius: 9999px;
     font-size: 11px;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .ppay-status-chip--paid {
@@ -137,13 +224,13 @@
 }
 
 .ppay-status-chip--overdue {
-    background-color: #FFEDEA;
-    color: #93000D;
+    background-color: #D62828;
+    color: #FFFFFF;
 }
 
 .ppay-pay-btn {
     width: 100%;
-    padding: 10px 14px;
+    padding: 11px 14px;
     border: none;
     border-radius: 10px;
     background-color: #D62828;
@@ -155,6 +242,11 @@
     justify-content: center;
     gap: 6px;
     cursor: pointer;
+    transition: opacity 120ms ease-out;
+}
+
+.ppay-pay-btn:hover {
+    opacity: 0.94;
 }
 
 .ppay-pay-btn .material-symbols-outlined {
@@ -169,4 +261,12 @@
     text-align: center;
     font-size: 14px;
     color: #5C6470;
+}
+
+@media (min-width: 768px) {
+    .ppay-sections-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        align-items: start;
+    }
 }

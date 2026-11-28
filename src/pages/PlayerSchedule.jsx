@@ -28,7 +28,7 @@ function formatTimeRange(startIso, endIso) {
 function PlayerSchedule({ trainings, matches, teamName, t }) {
   const [filter, setFilter] = useState('all')
 
-  const combined = [
+  const rawItems = [
     ...(filter === 'matches'
       ? []
       : trainings.map((item) => ({
@@ -63,7 +63,23 @@ function PlayerSchedule({ trainings, matches, teamName, t }) {
           shortsColor: item.shorts_color,
           shortsHex: item.shorts_hex,
         }))),
-  ].sort((a, b) => b.sortTime - a.sortTime)
+  ]
+
+  // Yaxınlaşan (scheduled) tədbirlər ən yaxından uzağa, keçmiş tədbirlər sonra
+  const upcoming = rawItems
+    .filter((i) => i.status === 'scheduled')
+    .sort((a, b) => a.sortTime - b.sortTime)
+  const past = rawItems
+    .filter((i) => i.status !== 'scheduled')
+    .sort((a, b) => b.sortTime - a.sortTime)
+
+  const nearestId = upcoming[0]?.id
+
+  const combined = [...upcoming, ...past].map((item, idx) => ({
+    ...item,
+    isNearest: item.id === nearestId,
+    isLastUpcoming: item.status === 'scheduled' && idx === upcoming.length - 1,
+  }))
 
   return (
     <div className="psched">
@@ -92,75 +108,112 @@ function PlayerSchedule({ trainings, matches, teamName, t }) {
       {combined.length === 0 ? (
         <div className="psched-empty">{t.schedule.empty}</div>
       ) : (
-        <div className="psched-list">
+        <div className="psched-timeline">
           {combined.map((item) => (
-            <article
+            <div
               key={item.id}
-              className={`player-info-card ${
-                item.kind === 'match'
-                  ? 'player-info-card--match'
-                  : 'player-info-card--training'
-              }`}
+              className={`psched-timeline-row ${
+                item.status !== 'scheduled' ? 'psched-timeline-row--past' : ''
+              } ${item.isLastUpcoming ? 'psched-timeline-row--last-upcoming' : ''}`}
             >
-              <div className="player-info-header">
-                <span className="player-info-type">
-                  <span
-                    className={`material-symbols-outlined ${
-                      item.kind === 'match' ? 'player-icon-primary' : 'player-icon-success'
-                    }`}
-                    aria-hidden="true"
-                  >
-                    {item.kind === 'match' ? 'sports_soccer' : 'fitness_center'}
-                  </span>
-                  <span>{item.kind === 'match' ? t.nextMatch : t.nextTraining}</span>
-                </span>
+              <div className="psched-timeline-rail" aria-hidden="true">
+                <span className="psched-timeline-date">{item.date}</span>
                 <span
-                  className={`player-chip ${
-                    item.status === 'cancelled'
-                      ? 'psched-chip--cancelled'
-                      : item.kind === 'match'
-                      ? 'player-chip--primary'
-                      : 'player-chip--neutral'
-                  }`}
-                >
-                  {item.badge}
-                </span>
-              </div>
-
-              <div className="player-info-content">
-                <div className="player-info-body">
-                  <h3 className="player-info-title">{item.title}</h3>
-                  <div className="player-info-meta">
-                    <span className="player-meta-item">
-                      <span className="material-symbols-outlined" aria-hidden="true">
-                        calendar_today
-                      </span>
-                      <span>{item.date}</span>
-                    </span>
-                    <span className="player-meta-item">
-                      <span className="material-symbols-outlined" aria-hidden="true">
-                        schedule
-                      </span>
-                      <span>{item.time}</span>
-                    </span>
-                    <span className="player-meta-item">
-                      <span className="material-symbols-outlined" aria-hidden="true">
-                        location_on
-                      </span>
-                      <span>{item.location}</span>
-                    </span>
-                  </div>
-                </div>
-                <KitBadges
-                  jerseyColor={item.jerseyColor}
-                  jerseyHex={item.jerseyHex}
-                  shortsColor={item.shortsColor}
-                  shortsHex={item.shortsHex}
-                  jerseyLabel={t.jerseyLabel}
-                  shortsLabel={t.shortsLabel}
+                  className={`psched-timeline-dot ${
+                    item.kind === 'match'
+                      ? 'psched-timeline-dot--match'
+                      : 'psched-timeline-dot--training'
+                  } ${item.isNearest ? 'psched-timeline-dot--nearest' : ''}`}
                 />
               </div>
-            </article>
+
+              <article
+                className={`player-info-card psched-timeline-card ${
+                  item.status !== 'scheduled'
+                    ? 'psched-card--past'
+                    : item.kind === 'match'
+                    ? 'player-info-card--match'
+                    : 'player-info-card--training'
+                } ${item.isNearest ? 'psched-card--nearest' : ''}`}
+              >
+                <div className="player-info-header">
+                  <span className="player-info-type">
+                    <span
+                      className={`material-symbols-outlined ${
+                        item.kind === 'match' ? 'player-icon-primary' : 'player-icon-success'
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {item.kind === 'match' ? 'sports_soccer' : 'fitness_center'}
+                    </span>
+                    <span>{item.kind === 'match' ? t.nextMatch : t.nextTraining}</span>
+                  </span>
+                  <div className="player-info-chips">
+                    {item.isNearest && (
+                      <span
+                        className={`player-chip ${
+                          item.kind === 'match'
+                            ? 'psched-nearest--match'
+                            : 'psched-nearest--training'
+                        }`}
+                      >
+                        {t.schedule.nearest}
+                      </span>
+                    )}
+                    {item.kind === 'match' && (
+                      <span className="player-chip player-chip--primary">{item.badge}</span>
+                    )}
+                    {!item.isNearest && (
+                      <span
+                        className={`player-chip ${
+                          item.status === 'cancelled'
+                            ? 'psched-chip--cancelled'
+                            : item.status === 'scheduled'
+                            ? 'player-chip--scheduled'
+                            : 'player-chip--neutral'
+                        }`}
+                      >
+                        {t.statusMap[item.status] || item.status}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="player-info-content">
+                  <div className="player-info-body">
+                    <h3 className="player-info-title">{item.title}</h3>
+                    <div className="player-info-meta">
+                      <span className="player-meta-item">
+                        <span className="material-symbols-outlined" aria-hidden="true">
+                          calendar_today
+                        </span>
+                        <span>{item.date}</span>
+                      </span>
+                      <span className="player-meta-item">
+                        <span className="material-symbols-outlined" aria-hidden="true">
+                          schedule
+                        </span>
+                        <span>{item.time}</span>
+                      </span>
+                      <span className="player-meta-item">
+                        <span className="material-symbols-outlined" aria-hidden="true">
+                          location_on
+                        </span>
+                        <span>{item.location}</span>
+                      </span>
+                    </div>
+                  </div>
+                  <KitBadges
+                    jerseyColor={item.jerseyColor}
+                    jerseyHex={item.jerseyHex}
+                    shortsColor={item.shortsColor}
+                    shortsHex={item.shortsHex}
+                    jerseyLabel={t.jerseyLabel}
+                    shortsLabel={t.shortsLabel}
+                  />
+                </div>
+              </article>
+            </div>
           ))}
         </div>
       )}

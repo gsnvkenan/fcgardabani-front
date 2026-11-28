@@ -107,16 +107,16 @@ export const matches = [
 
 export const match_squad = [
   // Matç 1 - U12 (4 saylı oyunçu U10-dan əlavə olunub)
-  { id: 1, match_id: 1, player_id: 5, source_team_id: 2, added_by: 3, role: "starter", attended: true, added_at: "2026-11-19T10:00:00Z" },
-  { id: 2, match_id: 1, player_id: 6, source_team_id: 2, added_by: 3, role: "starter", attended: false, added_at: "2026-11-19T10:00:00Z" },
-  { id: 3, match_id: 1, player_id: 7, source_team_id: 2, added_by: 3, role: "starter", attended: true, added_at: "2026-11-19T10:00:00Z" },
-  { id: 4, match_id: 1, player_id: 8, source_team_id: 2, added_by: 3, role: "substitute", attended: true, added_at: "2026-11-19T10:00:00Z" },
-  { id: 5, match_id: 1, player_id: 4, source_team_id: 1, added_by: 3, role: "substitute", attended: true, added_at: "2026-11-19T10:05:00Z" },
+  { id: 1, match_id: 1, player_id: 5, source_team_id: 2, added_by: 3, role: "starter", attended: true, goals: 2, assists: 1, added_at: "2026-11-19T10:00:00Z" },
+  { id: 2, match_id: 1, player_id: 6, source_team_id: 2, added_by: 3, role: "starter", attended: false, goals: 0, assists: 0, added_at: "2026-11-19T10:00:00Z" },
+  { id: 3, match_id: 1, player_id: 7, source_team_id: 2, added_by: 3, role: "starter", attended: true, goals: 1, assists: 2, added_at: "2026-11-19T10:00:00Z" },
+  { id: 4, match_id: 1, player_id: 8, source_team_id: 2, added_by: 3, role: "substitute", attended: true, goals: 0, assists: 1, added_at: "2026-11-19T10:00:00Z" },
+  { id: 5, match_id: 1, player_id: 4, source_team_id: 1, added_by: 3, role: "substitute", attended: true, goals: 1, assists: 0, added_at: "2026-11-19T10:05:00Z" },
   // Matç 2 - U14
-  { id: 6, match_id: 2, player_id: 9, source_team_id: 3, added_by: 4, role: "starter", attended: true, added_at: "2026-11-20T10:00:00Z" },
-  { id: 7, match_id: 2, player_id: 10, source_team_id: 3, added_by: 4, role: "starter", attended: true, added_at: "2026-11-20T10:00:00Z" },
-  { id: 8, match_id: 2, player_id: 11, source_team_id: 3, added_by: 4, role: "starter", attended: true, added_at: "2026-11-20T10:00:00Z" },
-  { id: 9, match_id: 2, player_id: 12, source_team_id: 3, added_by: 4, role: "substitute", attended: true, added_at: "2026-11-20T10:00:00Z" },
+  { id: 6, match_id: 2, player_id: 9, source_team_id: 3, added_by: 4, role: "starter", attended: true, goals: 1, assists: 1, added_at: "2026-11-20T10:00:00Z" },
+  { id: 7, match_id: 2, player_id: 10, source_team_id: 3, added_by: 4, role: "starter", attended: true, goals: 2, assists: 0, added_at: "2026-11-20T10:00:00Z" },
+  { id: 8, match_id: 2, player_id: 11, source_team_id: 3, added_by: 4, role: "starter", attended: true, goals: 0, assists: 2, added_at: "2026-11-20T10:00:00Z" },
+  { id: 9, match_id: 2, player_id: 12, source_team_id: 3, added_by: 4, role: "substitute", attended: true, goals: 0, assists: 0, added_at: "2026-11-20T10:00:00Z" },
 ];
 
 // Hər oyunçu üçün Oktyabr (id 1-12) və Noyabr (id 13-24) invoysları

@@ -6,9 +6,18 @@
     height: 64px;
     background-color: #FFFFFF;
     border-top: 1px solid #E3E6EA;
+    z-index: 30;
+}
+
+.player-sidebar-brand,
+.player-sidebar-footer {
+    display: none;
+}
+
+.player-nav-items {
+    height: 100%;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    z-index: 30;
 }
 
 .player-nav-item {
@@ -22,7 +31,7 @@
     color: #5C6470;
     cursor: pointer;
     padding: 4px 2px;
-    transition: color 120ms ease-out;
+    transition: color 120ms ease-out, background-color 120ms ease-out;
 }
 
 .player-nav-item--active {
@@ -42,4 +51,135 @@
     font-size: 11px;
     font-weight: 600;
     line-height: 14px;
+}
+
+@media (min-width: 1024px) {
+    .player-bottom-nav {
+        top: 0;
+        bottom: 0;
+        right: auto;
+        width: 256px;
+        height: 100dvh;
+        background: #FFFFFF;
+        border-top: none;
+        border-right: 1px solid #E3E6EA;
+        display: flex;
+        flex-direction: column;
+        padding: 20px 16px;
+        gap: 20px;
+    }
+
+    .player-sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 4px 6px 18px;
+        border-bottom: 1px solid #E3E6EA;
+    }
+
+    .player-sidebar-logo {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background-color: #FFEDEA;
+        border: 1px solid rgba(214, 40, 40, 0.16);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .player-sidebar-logo svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .player-sidebar-brand-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .player-sidebar-title {
+        font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+        font-size: 16px;
+        font-weight: 700;
+        color: #1B1F24;
+        line-height: 1.2;
+    }
+
+    .player-sidebar-sub {
+        font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+        font-size: 11px;
+        font-weight: 500;
+        color: #5C6470;
+    }
+
+    .player-nav-items {
+        height: auto;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .player-nav-item {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 11px 14px;
+        border-radius: 10px;
+        color: #5C6470;
+        text-align: left;
+    }
+
+    .player-nav-item:hover {
+        background-color: #F6F7F9;
+        color: #1B1F24;
+    }
+
+    .player-nav-item--active {
+        background-color: #FFEDEA;
+        color: #D62828;
+    }
+
+    .player-nav-item--active:hover {
+        background-color: #FFEDEA;
+        color: #D62828;
+    }
+
+    .player-nav-icon {
+        font-size: 20px;
+    }
+
+    .player-nav-label {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 20px;
+    }
+
+    .player-sidebar-footer {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background-color: #F6F7F9;
+        border: 1px solid #E3E6EA;
+    }
+
+    .player-sidebar-season-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #2E9E5B;
+        flex-shrink: 0;
+    }
+
+    .player-sidebar-season {
+        font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+        font-size: 12px;
+        font-weight: 600;
+        color: #5C6470;
+    }
 }

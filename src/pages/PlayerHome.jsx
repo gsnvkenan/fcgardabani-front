@@ -175,6 +175,59 @@ function PlayerHome({ userId = 6, lang = 'az', onLangChange, onLogout }) {
     ])
   }
 
+  const homeTimelineItems = useMemo(() => {
+    const items = []
+    if (nextTraining) {
+      items.push({
+        id: `home-t-${nextTraining.id}`,
+        kind: 'training',
+        sortTime: new Date(nextTraining.start_time).getTime(),
+        title: t.trainingTitle,
+        date: formatShortDate(nextTraining.start_time),
+        time: formatTimeRange(nextTraining.start_time, nextTraining.end_time),
+        location: nextTraining.location,
+        status: nextTraining.status,
+        badge: t.statusMap[nextTraining.status] || nextTraining.status,
+        jerseyColor: nextTraining.jersey_color,
+        jerseyHex: nextTraining.jersey_hex,
+        shortsColor: nextTraining.shorts_color,
+        shortsHex: nextTraining.shorts_hex,
+      })
+    }
+    if (nextMatch) {
+      items.push({
+        id: `home-m-${nextMatch.id}`,
+        kind: 'match',
+        sortTime: new Date(nextMatch.match_time).getTime(),
+        title: `${team?.name} vs ${nextMatch.opponent}`,
+        date: formatShortDate(nextMatch.match_time),
+        time: formatTimeRange(nextMatch.match_time),
+        location: nextMatch.location,
+        status: nextMatch.status,
+        badge: t.matchTypeMap[nextMatch.type] || nextMatch.type,
+        jerseyColor: nextMatch.jersey_color,
+        jerseyHex: nextMatch.jersey_hex,
+        shortsColor: nextMatch.shorts_color,
+        shortsHex: nextMatch.shorts_hex,
+      })
+    }
+
+    const upcoming = items
+      .filter((i) => i.status === 'scheduled')
+      .sort((a, b) => a.sortTime - b.sortTime)
+    const past = items
+      .filter((i) => i.status !== 'scheduled')
+      .sort((a, b) => b.sortTime - a.sortTime)
+
+    const nearestId = upcoming[0]?.id
+
+    return [...upcoming, ...past].map((item, idx) => ({
+      ...item,
+      isNearest: item.id === nearestId,
+      isLastUpcoming: item.status === 'scheduled' && idx === upcoming.length - 1,
+    }))
+  }, [nextTraining, nextMatch, team?.name, t])
+
   return (
     <div className="player-home">
       <PlayerHeader
@@ -223,117 +276,115 @@ function PlayerHome({ userId = 6, lang = 'az', onLangChange, onLogout }) {
               )}
             </section>
 
-            {/* Növbəti məşq card */}
-            <section className="player-info-card player-info-card--training">
-              <div className="player-info-header">
-                <span className="player-info-type">
-                  <span className="material-symbols-outlined player-icon-success" aria-hidden="true">
-                    fitness_center
-                  </span>
-                  <span>{t.nextTraining}</span>
-                </span>
-                {nextTraining && (
-                  <span className="player-chip player-chip--neutral">
-                    {t.statusMap[nextTraining.status] || nextTraining.status}
-                  </span>
-                )}
-              </div>
-
-              {nextTraining ? (
-                <div className="player-info-content">
-                  <div className="player-info-body">
-                    <h3 className="player-info-title">{t.trainingTitle}</h3>
-                    <div className="player-info-meta">
-                      <span className="player-meta-item">
-                        <span className="material-symbols-outlined" aria-hidden="true">
-                          calendar_today
-                        </span>
-                        <span>{formatShortDate(nextTraining.start_time)}</span>
-                      </span>
-                      <span className="player-meta-item">
-                        <span className="material-symbols-outlined" aria-hidden="true">
-                          schedule
-                        </span>
-                        <span>{formatTimeRange(nextTraining.start_time, nextTraining.end_time)}</span>
-                      </span>
-                      <span className="player-meta-item">
-                        <span className="material-symbols-outlined" aria-hidden="true">
-                          location_on
-                        </span>
-                        <span>{nextTraining.location}</span>
-                      </span>
-                    </div>
+            {/* Növbəti məşq & Növbəti oyun timeline */}
+            <div className="psched-timeline">
+              {homeTimelineItems.map((item) => (
+                <div
+                  key={item.id}
+                  className={`psched-timeline-row ${
+                    item.status !== 'scheduled' ? 'psched-timeline-row--past' : ''
+                  } ${item.isLastUpcoming ? 'psched-timeline-row--last-upcoming' : ''}`}
+                >
+                  <div className="psched-timeline-rail" aria-hidden="true">
+                    <span className="psched-timeline-date">{item.date}</span>
+                    <span
+                      className={`psched-timeline-dot ${
+                        item.kind === 'match'
+                          ? 'psched-timeline-dot--match'
+                          : 'psched-timeline-dot--training'
+                      } ${item.isNearest ? 'psched-timeline-dot--nearest' : ''}`}
+                    />
                   </div>
-                  <KitBadges
-                    jerseyColor={nextTraining.jersey_color}
-                    jerseyHex={nextTraining.jersey_hex}
-                    shortsColor={nextTraining.shorts_color}
-                    shortsHex={nextTraining.shorts_hex}
-                    jerseyLabel={t.jerseyLabel}
-                    shortsLabel={t.shortsLabel}
-                  />
-                </div>
-              ) : (
-                <p className="player-empty-text">{t.noTraining}</p>
-              )}
-            </section>
 
-            {/* Növbəti oyun card */}
-            <section className="player-info-card player-info-card--match">
-              <div className="player-info-header">
-                <span className="player-info-type">
-                  <span className="material-symbols-outlined player-icon-primary" aria-hidden="true">
-                    sports_soccer
-                  </span>
-                  <span>{t.nextMatch}</span>
-                </span>
-                {nextMatch && (
-                  <span className="player-chip player-chip--primary">
-                    {t.matchTypeMap[nextMatch.type] || nextMatch.type}
-                  </span>
-                )}
-              </div>
-
-              {nextMatch ? (
-                <div className="player-info-content">
-                  <div className="player-info-body">
-                    <h3 className="player-info-title">
-                      {team?.name} vs {nextMatch.opponent}
-                    </h3>
-                    <div className="player-info-meta">
-                      <span className="player-meta-item">
-                        <span className="material-symbols-outlined" aria-hidden="true">
-                          calendar_today
+                  <section
+                    className={`player-info-card psched-timeline-card ${
+                      item.status !== 'scheduled'
+                        ? 'psched-card--past'
+                        : item.kind === 'match'
+                        ? 'player-info-card--match'
+                        : 'player-info-card--training'
+                    } ${item.isNearest ? 'psched-card--nearest' : ''}`}
+                  >
+                    <div className="player-info-header">
+                      <span className="player-info-type">
+                        <span
+                          className={`material-symbols-outlined ${
+                            item.kind === 'match' ? 'player-icon-primary' : 'player-icon-success'
+                          }`}
+                          aria-hidden="true"
+                        >
+                          {item.kind === 'match' ? 'sports_soccer' : 'fitness_center'}
                         </span>
-                        <span>{formatShortDate(nextMatch.match_time)}</span>
+                        <span>{item.kind === 'match' ? t.nextMatch : t.nextTraining}</span>
                       </span>
-                      <span className="player-meta-item">
-                        <span className="material-symbols-outlined" aria-hidden="true">
-                          schedule
-                        </span>
-                        <span>{formatTimeRange(nextMatch.match_time)}</span>
-                      </span>
-                      <span className="player-meta-item">
-                        <span className="material-symbols-outlined" aria-hidden="true">
-                          stadium
-                        </span>
-                        <span>{nextMatch.location}</span>
-                      </span>
+                      <div className="player-info-chips">
+                        {item.isNearest && (
+                          <span
+                            className={`player-chip ${
+                              item.kind === 'match'
+                                ? 'psched-nearest--match'
+                                : 'psched-nearest--training'
+                            }`}
+                          >
+                            {t.schedule.nearest}
+                          </span>
+                        )}
+                        {item.kind === 'match' && (
+                          <span className="player-chip player-chip--primary">{item.badge}</span>
+                        )}
+                        {!item.isNearest && (
+                          <span
+                            className={`player-chip ${
+                              item.status === 'cancelled'
+                                ? 'psched-chip--cancelled'
+                                : item.status === 'scheduled'
+                                ? 'player-chip--scheduled'
+                                : 'player-chip--neutral'
+                            }`}
+                          >
+                            {t.statusMap[item.status] || item.status}
+                          </span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                  <KitBadges
-                    jerseyColor={nextMatch.jersey_color}
-                    jerseyHex={nextMatch.jersey_hex}
-                    shortsColor={nextMatch.shorts_color}
-                    shortsHex={nextMatch.shorts_hex}
-                    jerseyLabel={t.jerseyLabel}
-                    shortsLabel={t.shortsLabel}
-                  />
+
+                    <div className="player-info-content">
+                      <div className="player-info-body">
+                        <h3 className="player-info-title">{item.title}</h3>
+                        <div className="player-info-meta">
+                          <span className="player-meta-item">
+                            <span className="material-symbols-outlined" aria-hidden="true">
+                              calendar_today
+                            </span>
+                            <span>{item.date}</span>
+                          </span>
+                          <span className="player-meta-item">
+                            <span className="material-symbols-outlined" aria-hidden="true">
+                              schedule
+                            </span>
+                            <span>{item.time}</span>
+                          </span>
+                          <span className="player-meta-item">
+                            <span className="material-symbols-outlined" aria-hidden="true">
+                              {item.kind === 'match' ? 'stadium' : 'location_on'}
+                            </span>
+                            <span>{item.location}</span>
+                          </span>
+                        </div>
+                      </div>
+                      <KitBadges
+                        jerseyColor={item.jerseyColor}
+                        jerseyHex={item.jerseyHex}
+                        shortsColor={item.shortsColor}
+                        shortsHex={item.shortsHex}
+                        jerseyLabel={t.jerseyLabel}
+                        shortsLabel={t.shortsLabel}
+                      />
+                    </div>
+                  </section>
                 </div>
-              ) : (
-                <p className="player-empty-text">{t.noMatch}</p>
-              )}
-            </section>
+              ))}
+            </div>
           </>
         )}
 

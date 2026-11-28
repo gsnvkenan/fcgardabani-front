@@ -1,7 +1,7 @@
 .psched {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
 }
 
 .psched-header {
@@ -42,15 +42,146 @@
     color: #FFFFFF;
 }
 
-.psched-list {
+/* Vertical Timeline */
+.psched-timeline {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
+}
+
+.psched-timeline-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.psched-timeline-rail {
+    position: relative;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 18px;
+}
+
+.psched-timeline-rail::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background-color: #CBD1D8;
+}
+
+.psched-timeline-row:first-child .psched-timeline-rail::before {
+    top: 22px;
+}
+
+.psched-timeline-row:last-child .psched-timeline-rail::before,
+.psched-timeline-row--last-upcoming .psched-timeline-rail::before {
+    bottom: auto;
+    height: 24px;
+}
+
+.psched-timeline-row--past .psched-timeline-rail::before {
+    display: none;
+}
+
+.psched-timeline-date {
+    position: relative;
+    z-index: 1;
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #1B1F24;
+    line-height: 14px;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    background-color: #F6F7F9;
+    padding: 4px 0;
+}
+
+.psched-timeline-row--past .psched-timeline-date {
+    color: #5C6470;
+    font-weight: 600;
+}
+
+.psched-timeline-dot {
+    position: relative;
+    z-index: 1;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2.5px solid #FFFFFF;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 1.5px #CBD1D8;
+}
+
+.psched-timeline-dot--training {
+    background-color: #2E9E5B;
+}
+
+.psched-timeline-dot--match {
+    background-color: #D62828;
+}
+
+.psched-timeline-dot--nearest.psched-timeline-dot--training {
+    box-shadow: 0 0 0 4px rgba(46, 158, 91, 0.22);
+}
+
+.psched-timeline-dot--nearest.psched-timeline-dot--match {
+    box-shadow: 0 0 0 4px rgba(214, 40, 40, 0.22);
+}
+
+.psched-timeline-row--past .psched-timeline-dot {
+    background-color: #9CA3AF;
+    box-shadow: 0 0 0 1.5px #E3E6EA;
+}
+
+.psched-timeline-card {
+    min-width: 0;
 }
 
 .psched-chip--cancelled {
     background-color: #FFEDEA;
     color: #93000D;
+}
+
+.psched-card--nearest {
+    border-width: 2px;
+    box-shadow: 0 6px 20px rgba(27, 31, 36, 0.08);
+}
+
+.psched-card--nearest.player-info-card--training {
+    background: linear-gradient(180deg, #F3FBF6 0%, #FFFFFF 55%);
+}
+
+.psched-card--nearest.player-info-card--match {
+    background: linear-gradient(180deg, #FFF5F4 0%, #FFFFFF 55%);
+}
+
+.psched-card--past {
+    opacity: 0.72;
+    background-color: #FAFBFD;
+    border-color: #E3E6EA;
+}
+
+.psched-nearest--training {
+    background-color: #2E9E5B;
+    color: #FFFFFF;
+}
+
+.psched-nearest--match {
+    background-color: #D62828;
+    color: #FFFFFF;
 }
 
 .psched-empty {
@@ -61,4 +192,42 @@
     text-align: center;
     font-size: 14px;
     color: #5C6470;
+}
+
+@media (min-width: 768px) {
+    .psched-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .psched-timeline-row {
+        grid-template-columns: 112px 1fr;
+        gap: 18px;
+    }
+
+    .psched-timeline-rail {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .psched-timeline-rail::before {
+        left: auto;
+        right: 6px;
+        transform: none;
+    }
+
+    .psched-timeline-row:last-child .psched-timeline-rail::before {
+        height: 24px;
+    }
+
+    .psched-timeline-date {
+        font-size: 12px;
+        writing-mode: horizontal-tb;
+        transform: none;
+        background-color: transparent;
+        padding: 0;
+    }
 }

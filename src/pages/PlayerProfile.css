@@ -4,6 +4,12 @@
     gap: 16px;
 }
 
+.pprof-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
 .pprof-title {
     font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
     font-size: 20px;
@@ -163,4 +169,16 @@
 
 .pprof-logout-btn .material-symbols-outlined {
     font-size: 18px;
+}
+
+@media (min-width: 768px) {
+    .pprof-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        align-items: start;
+    }
+
+    .pprof-logout-btn {
+        max-width: 240px;
+    }
 }
