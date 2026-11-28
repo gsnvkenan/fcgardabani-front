@@ -1,11 +1,75 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { LANGUAGES, LOGIN_COPY } from '../lang'
 import './Login.css'
 
-export default function Login() {
-  const [email, setEmail] = useState('resad.memmedov@fkqartal.az')
+function FlagIcon({ code }) {
+  if (code === 'az') {
+    return (
+      <svg className="lang-flag" viewBox="0 0 20 20" aria-hidden="true">
+        <rect width="20" height="6.67" y="0" fill="#00B5E2" />
+        <rect width="20" height="6.67" y="6.66" fill="#EF3340" />
+        <rect width="20" height="6.67" y="13.33" fill="#509E2F" />
+        <circle cx="9.3" cy="10" r="2.2" fill="#FFFFFF" />
+        <circle cx="10.05" cy="10" r="1.75" fill="#EF3340" />
+        <path
+          d="M12.2 8.75L12.5 9.52L13.32 9.52L12.66 10L12.91 10.78L12.2 10.3L11.49 10.78L11.74 10L11.08 9.52L11.9 9.52Z"
+          fill="#FFFFFF"
+        />
+      </svg>
+    )
+  }
+
+  return (
+    <svg className="lang-flag" viewBox="0 0 20 20" aria-hidden="true">
+      <rect width="20" height="20" fill="#FFFFFF" />
+      <rect x="8.5" y="0" width="3" height="20" fill="#FF0000" />
+      <rect x="0" y="8.5" width="20" height="3" fill="#FF0000" />
+      <path d="M3.7 2.4H4.9V3.6H6.1V4.8H4.9V6H3.7V4.8H2.5V3.6H3.7V2.4Z" fill="#FF0000" />
+      <path d="M15.1 2.4H16.3V3.6H17.5V4.8H16.3V6H15.1V4.8H13.9V3.6H15.1V2.4Z" fill="#FF0000" />
+      <path d="M3.7 14H4.9V15.2H6.1V16.4H4.9V17.6H3.7V16.4H2.5V15.2H3.7V14Z" fill="#FF0000" />
+      <path d="M15.1 14H16.3V15.2H17.5V16.4H16.3V17.6H15.1V16.4H13.9V15.2H15.1V14Z" fill="#FF0000" />
+    </svg>
+  )
+}
+
+function Login() {
+  const [lang, setLang] = useState('az')
+  const [isLangOpen, setIsLangOpen] = useState(false)
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [status, setStatus] = useState(null)
+  const langRef = useRef(null)
+
+  const t = LOGIN_COPY[lang]
+  const currentLang = LANGUAGES.find((item) => item.code === lang) || LANGUAGES[0]
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (langRef.current && !langRef.current.contains(event.target)) {
+        setIsLangOpen(false)
+      }
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsLangOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [])
+
+  const handleLangChange = (nextLang) => {
+    setLang(nextLang)
+    setIsLangOpen(false)
+    setStatus(null)
+  }
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -13,104 +77,77 @@ export default function Login() {
     if (!email.trim() || !password.trim()) {
       setStatus({
         type: 'error',
-        message: 'Zəhmət olmasa e-poçt ünvanınızı və şifrənizi daxil edin.',
+        message: t.errorEmpty,
       })
       return
     }
 
     setStatus({
       type: 'success',
-      message: `${email.trim()} hesabı ilə giriş məlumatları yoxlanılır.`,
+      message: t.successChecking(email.trim()),
     })
   }
 
   return (
-    <div className="login-page">
-      {/* Left Split (Desktop) / Top Header (Mobile): Red Gradient with White Club Crest & Slogan */}
-      <section className="login-brand-panel">
-        <div className="login-brand-top">
-          <div className="login-brand-logo-box">
-            <svg className="login-brand-logo-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <path
-                d="M16 3L5 7.5V15.5C5 22.3 9.7 27.9 16 29.5C22.3 27.9 27 22.3 27 15.5V7.5L16 3Z"
-                fill="#D62828"
-              />
-              <path
-                d="M16 6.5L8.5 9.6V15.4C8.5 20.5 11.7 24.8 16 26.2C20.3 24.8 23.5 20.5 23.5 15.4V9.6L16 6.5Z"
-                fill="#FFFFFF"
-              />
-              <path
-                d="M16 9.5L18.2 13.8L22.8 14.5L19.4 17.8L20.2 22.4L16 20.2L11.8 22.4L12.6 17.8L9.2 14.5L13.8 13.8L16 9.5Z"
-                fill="#D62828"
-              />
-            </svg>
-          </div>
-          <div>
-            <p className="login-brand-title">FC Gardabani</p>
-            <p className="login-brand-subtitle">Panel</p>
-          </div>
-        </div>
-
-        <div className="login-hero">
-          <div className="login-hero-crest">
-            <svg className="login-hero-crest-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <path
-                d="M16 2.5L4.5 7.2V15.5C4.5 22.6 9.4 28.4 16 30C22.6 28.4 27.5 22.6 27.5 15.5V7.2L16 2.5Z"
-                fill="#FFFFFF"
-              />
-              <path
-                d="M16 6L8 9.3V15.4C8 20.8 11.4 25.3 16 26.8C20.6 25.3 24 20.8 24 15.4V9.3L16 6Z"
-                fill="#D62828"
-              />
-              <circle cx="16" cy="15.5" r="4" fill="#FFFFFF" />
-            </svg>
-          </div>
-
-          <div className="login-hero-mobile-text">
-            <h1 className="login-hero-heading-mobile">FK Qartal Akademiya</h1>
-            <p className="login-hero-tagline-mobile">
-              Gələcəyin çempionlarını birlikdə yetişdirək
-            </p>
-          </div>
-
-          <h1 className="login-hero-heading-desktop">
-            Gələcəyin çempionlarını birlikdə yetişdirək
-          </h1>
-          <p className="login-hero-description-desktop">
-            Məşq cədvəlləri, davamiyyət, oyun heyətləri və aylıq ödənişlər — Direktor, Trainer və
-            Valideynlər üçün vahid sistemdə.
-          </p>
-        </div>
-
-        <div className="login-brand-footer">
-          <div className="login-trust-item">
-            <span className="material-symbols-outlined" aria-hidden="true">
-              verified_user
+    <div className="login">
+      <div className="login-header">
+        <div className="lang" ref={langRef}>
+          <button
+            type="button"
+            className="lang-trigger"
+            onClick={() => setIsLangOpen((prev) => !prev)}
+            aria-haspopup="listbox"
+            aria-expanded={isLangOpen}
+            aria-label={t.langSelectAria}
+          >
+            <FlagIcon code={currentLang.code} />
+            <span className="lang-trigger-label">{currentLang.label}</span>
+            <span
+              className={`material-symbols-outlined lang-chevron ${
+                isLangOpen ? 'lang-chevron--open' : ''
+              }`}
+              aria-hidden="true"
+            >
+              expand_more
             </span>
-            <span>Təhlükəsiz giriş</span>
-          </div>
-          <div className="login-trust-item">
-            <span className="material-symbols-outlined" aria-hidden="true">
-              sports_soccer
-            </span>
-            <span>148 futbolçu</span>
-          </div>
-        </div>
-      </section>
+          </button>
 
-      {/* Right Split (Desktop) / Stacked Card (Mobile): White Login Card */}
-      <main className="login-form-panel">
+          {isLangOpen && (
+            <ul className="lang-menu" role="listbox" aria-label={t.langSelectAria}>
+              {LANGUAGES.map((item) => {
+                const isSelected = item.code === lang
+                return (
+                  <li key={item.code} role="option" aria-selected={isSelected}>
+                    <button
+                      type="button"
+                      onClick={() => handleLangChange(item.code)}
+                      className={`lang-option ${isSelected ? 'lang-option--active' : ''}`}
+                    >
+                      <FlagIcon code={item.code} />
+                      <span className="lang-option-label">{item.label}</span>
+                      {isSelected && (
+                        <span className="material-symbols-outlined lang-check" aria-hidden="true">
+                          check
+                        </span>
+                      )}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
+        </div>
+      </div>
+
+      <div className="login-body">
         <div className="login-card">
           <div className="login-card-header">
-            <h2 className="login-card-title">Hesaba daxil ol</h2>
-            <p className="login-card-subtitle">
-              Direktor, Trainer və ya Valideyn hesabınızla davam edin.
-            </p>
+            <h1 className="login-card-title">{t.title}</h1>
           </div>
 
           <form className="login-form" onSubmit={handleSubmit} noValidate>
             <label className="login-field">
-              <span className="login-label">E-poçt ünvanı</span>
+              <span className="login-label">{t.emailLabel}</span>
               <div className="login-input-wrapper">
                 <span aria-hidden="true" className="material-symbols-outlined login-input-icon">
                   mail
@@ -119,7 +156,7 @@ export default function Login() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="ad.soyad@fkqartal.az"
+                  placeholder={t.emailPlaceholder}
                   inputMode="email"
                   autoComplete="email"
                   className="login-input"
@@ -129,9 +166,9 @@ export default function Login() {
 
             <label className="login-field">
               <div className="login-field-header">
-                <span className="login-label">Şifrə</span>
+                <span className="login-label">{t.passwordLabel}</span>
                 <a href="#forgot" className="login-forgot-link">
-                  Şifrəni unutmusan?
+                  {t.forgotPassword}
                 </a>
               </div>
               <div className="login-input-wrapper">
@@ -149,7 +186,7 @@ export default function Login() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  aria-label={showPassword ? 'Şifrəni gizlət' : 'Şifrəni göstər'}
+                  aria-label={showPassword ? t.hidePasswordAria : t.showPasswordAria}
                   className="login-password-toggle"
                 >
                   <span className="material-symbols-outlined" aria-hidden="true">
@@ -162,8 +199,9 @@ export default function Login() {
             {status && (
               <div
                 role="alert"
-                className={`login-alert ${status.type === 'error' ? 'login-alert--error' : 'login-alert--success'
-                  }`}
+                className={`login-alert ${
+                  status.type === 'error' ? 'login-alert--error' : 'login-alert--success'
+                }`}
               >
                 <span className="material-symbols-outlined" aria-hidden="true">
                   {status.type === 'error' ? 'error' : 'check_circle'}
@@ -173,18 +211,23 @@ export default function Login() {
             )}
 
             <button type="submit" className="login-submit-btn">
-              <span>Daxil ol</span>
+              <span>{t.submit}</span>
+              <span className="material-symbols-outlined login-submit-icon" aria-hidden="true">
+                arrow_forward
+              </span>
             </button>
           </form>
 
           <div className="login-card-footer">
-            <span className="login-new-member-text">Yeni üzvsünüz?</span>
+            <span className="login-new-member-text">{t.newMember}</span>
             <a href="#register" className="login-register-link">
-              Futbolçu qeydiyyatı
+              {t.register}
             </a>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   )
 }
+
+export default Login
