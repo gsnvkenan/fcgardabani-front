@@ -158,12 +158,27 @@
     gap: 14px;
 }
 
+.register-row-2 > * {
+    min-width: 0;
+}
+
 .register-row-2--always {
     grid-template-columns: 1fr 1fr;
 }
 
 .register-input-plain {
     padding-left: 14px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+input[type="date"].login-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
 }
 
 /* +995 Phone Prefix */
