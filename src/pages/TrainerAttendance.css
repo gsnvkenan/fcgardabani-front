@@ -1,0 +1,111 @@
+.tatt {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tatt-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.tatt-select-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5C6470;
+}
+
+.tatt-select-wrap select {
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 4px;
+    border: 1px solid #DCE0E6;
+    background-color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1B1F24;
+}
+
+.tatt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tatt-row {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0E6;
+    border-radius: 6px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
+}
+
+.tatt-player {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tatt-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    background-color: #F4F5F7;
+    border: 1px solid #DCE0E6;
+    color: #1B1F24;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tatt-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1B1F24;
+}
+
+.tatt-sub {
+    font-size: 12px;
+    color: #5C6470;
+}
+
+.tatt-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 120ms ease-out;
+}
+
+.tatt-toggle-btn--present {
+    background-color: #E8F7EE;
+    border-color: rgba(30, 126, 72, 0.25);
+    color: #166534;
+}
+
+.tatt-toggle-btn--absent {
+    background-color: #FFEDEA;
+    border-color: rgba(166, 27, 27, 0.25);
+    color: #A61B1B;
+}
+
+.tatt-toggle-btn .material-symbols-outlined {
+    font-size: 17px;
+}

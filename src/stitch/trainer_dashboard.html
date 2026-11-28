@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="az"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trainer Dashboard — Futbol Klubu İdarəetmə Sistemi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D62828',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFEDEA',
+        'on-primary-container': '#93000D',
+        'secondary': '#FFFFFF',
+        'on-secondary': '#1B1F24',
+        'background': '#F6F7F9',
+        'on-background': '#1B1F24',
+        'surface': '#FFFFFF',
+        'on-surface': '#1B1F24',
+        'surface-container-low': '#F6F7F9',
+        'surface-container': '#ECEFF3',
+        'on-surface-variant': '#5C6470',
+        'outline': '#E3E6EA',
+        'outline-strong': '#CBD1D8',
+        'sidebar': '#1B1F24',
+        'on-sidebar': '#FFFFFF',
+        'sidebar-muted': '#9CA3AF',
+        'success': '#2E9E5B',
+        'on-success': '#0F291A',
+        'success-container': '#E8F7EE',
+        'on-success-container': '#166534',
+        'warning': '#F2A900',
+        'on-warning': '#1B1F24',
+        'warning-container': '#FEF6E0',
+        'on-warning-container': '#7A5200',
+        'error': '#D62828',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (Trainer Panel) -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-sidebar text-on-sidebar flex flex-col justify-between p-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3 px-2 py-2">
+          <div class="w-9 h-9 rounded bg-on-sidebar flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 3L5 7.5V15.5C5 22.3 9.7 27.9 16 29.5C22.3 27.9 27 22.3 27 15.5V7.5L16 3Z" fill="#D62828"></path>
+              <path d="M16 7L9 9.8V15.4C9 20.3 12 24.4 16 25.8C20 24.4 23 20.3 23 15.4V9.8L16 7Z" fill="#FFFFFF"></path>
+              <circle cx="16" cy="15.5" r="3.2" fill="#D62828"></circle>
+            </svg>
+          </div>
+          <div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-on-sidebar leading-tight">FK Qartal</p>
+            <p data-design-text-token="label-sm" class="font-body text-label-sm text-sidebar-muted">Trainer Paneli</p>
+          </div>
+        </div>
+        <nav class="flex flex-col gap-1" aria-label="Trainer naviqasiyası">
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary text-on-primary font-body text-label-lg">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/10 font-body text-body-md transition-colors">
+            <span class="material-symbols-outlined text-[20px] text-on-sidebar">groups</span>
+            <span data-design-text-token="body-md">Komandam (U-13)</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/10 font-body text-body-md transition-colors">
+            <span class="material-symbols-outlined text-[20px] text-on-sidebar">calendar_month</span>
+            <span data-design-text-token="body-md">Məşq cədvəli</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/10 font-body text-body-md transition-colors">
+            <span class="material-symbols-outlined text-[20px] text-on-sidebar">fact_check</span>
+            <span data-design-text-token="body-md">Davamiyyət</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/10 font-body text-body-md transition-colors">
+            <span class="material-symbols-outlined text-[20px] text-on-sidebar">sports_soccer</span>
+            <span data-design-text-token="body-md">Oyunlar</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/10 font-body text-body-md transition-colors">
+            <span class="material-symbols-outlined text-[20px] text-on-sidebar">payments</span>
+            <span data-design-text-token="body-md">Nağd ödənişlər</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-sidebar-muted hover:text-on-sidebar hover:bg-on-sidebar/10 font-body text-body-md transition-colors">
+            <span class="material-symbols-outlined text-[20px] text-on-sidebar">inventory_2</span>
+            <span data-design-text-token="body-md">Avadanlıq</span>
+          </a>
+        </nav>
+      </div>
+      <div class="pt-4 border-t border-on-sidebar/10 flex items-center gap-3 px-2">
+        <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-label-md shrink-0">KƏ</div>
+        <div class="min-w-0">
+          <p data-design-text-token="label-md" class="font-body text-label-md text-on-sidebar truncate">Kamran Əliyev</p>
+          <p data-design-text-token="label-sm" class="font-body text-label-sm text-sidebar-muted truncate">Baş Məşqçi · U-13</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-surface border-b border-outline px-6 flex items-center justify-between gap-4 shrink-0">
+        <div class="relative w-80">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+          <input type="search" placeholder="Komanda futbolçusu axtar..." class="w-full rounded border border-outline bg-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+        </div>
+        <div class="flex items-center gap-3">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Bildirişlər" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface border border-outline text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+          </button>
+          <div class="flex items-center gap-2.5 pl-3 border-l border-outline">
+            <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-label-md">KƏ</div>
+            <div class="hidden sm:block">
+              <p data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Kamran Əliyev</p>
+              <p data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Trainer (U-13 Akademiya)</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="p-6 flex flex-col gap-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Trainer Dashboard — U-13 Akademiya</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Yalnız sizin komandanıza aid məşq, oyun və ödəniş məlumatları</p>
+          </div>
+          <!-- Quick Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-body text-label-lg hover:opacity-95">
+              <span class="material-symbols-outlined text-[18px]">payments</span>
+              <span>Nağd ödəniş qeyd et</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface border border-outline text-on-surface font-body text-label-lg hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]">sports_soccer</span>
+              <span>Oyun əlavə et</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface border border-outline text-on-surface font-body text-label-lg hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]">inventory_2</span>
+              <span>Avadanlıq ver</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Trainer Stat Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface rounded-md border border-outline p-5 shadow-[0_2px_8px_rgba(27,31,36,0.04)] flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between">
+              <h3 data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Komandam</h3>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant">groups</span>
+            </header>
+            <div class="flex items-baseline gap-2">
+              <p data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface tabular-nums">18</p>
+              <span class="font-body text-label-md text-on-surface-variant">futbolçu</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface rounded-md border border-outline p-5 shadow-[0_2px_8px_rgba(27,31,36,0.04)] flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between">
+              <h3 data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Bu gün məşq</h3>
+              <span class="material-symbols-outlined text-[20px] text-primary">schedule</span>
+            </header>
+            <div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">17:30 – 19:00</p>
+              <span class="font-body text-label-md text-on-surface-variant">Meydança B</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface rounded-md border border-outline p-5 shadow-[0_2px_8px_rgba(27,31,36,0.04)] flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between">
+              <h3 data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Gözləyən borclar</h3>
+              <span class="material-symbols-outlined text-[20px] text-error">error</span>
+            </header>
+            <div class="flex items-baseline gap-2">
+              <p data-design-text-token="display-lg" class="font-headline text-display-lg text-error tabular-nums">360 ₼</p>
+              <span class="font-body text-label-md text-error">6 nəfər</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface rounded-md border border-outline p-5 shadow-[0_2px_8px_rgba(27,31,36,0.04)] flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between">
+              <h3 data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Növbəti oyun</h3>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant">sports_soccer</span>
+            </header>
+            <div>
+              <p data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">vs Neftçi U-13</p>
+              <span class="font-body text-label-md text-on-surface-variant">Şənbə, 14:00 · ASK Arena</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Today's Training Banner + Players Payment Status List -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 bg-surface rounded-md border border-outline p-6 shadow-[0_2px_8px_rgba(27,31,36,0.04)] flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-body text-label-md">Bu günkü məşq</span>
+              <span class="font-body text-label-md text-on-surface-variant tabular-nums">28 Noyabr</span>
+            </div>
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">U-13 Akademiya — Taktiki məşq</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1">17:30 – 19:00 · Meydança B · 18 futbolçu gözlənilir</p>
+            </div>
+            <button type="button" class="w-full py-3 rounded bg-primary text-on-primary font-body text-label-lg hover:opacity-95 flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-[20px]">fact_check</span>
+              <span>Davamiyyət qeyd et</span>
+            </button>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="lg:col-span-7 bg-surface rounded-md border border-outline shadow-[0_2px_8px_rgba(27,31,36,0.04)] overflow-hidden">
+            <div class="p-5 border-b border-outline flex items-center justify-between">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Futbolçuların ödəniş statusu</h2>
+              <span class="font-body text-label-md text-on-surface-variant">Noyabr 2026</span>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-body text-label-md text-on-surface-variant">Futbolçu</th>
+                  <th scope="col" class="px-4 py-3 font-body text-label-md text-on-surface-variant text-right">Məbləğ</th>
+                  <th scope="col" class="px-4 py-3 font-body text-label-md text-on-surface-variant">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr>
+                  <td class="px-4 py-3 font-body text-body-md text-on-surface font-medium">Əli Məmmədov</td>
+                  <td class="px-4 py-3 font-body text-body-md text-on-surface text-right tabular-nums">60 ₼</td>
+                  <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-body text-label-md">Borc</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-body text-body-md text-on-surface font-medium">Murad Həsənli</td>
+                  <td class="px-4 py-3 font-body text-body-md text-on-surface text-right tabular-nums">60 ₼</td>
+                  <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-md">Ödənilib</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-body text-body-md text-on-surface font-medium">Yusif Qasımov</td>
+                  <td class="px-4 py-3 font-body text-body-md text-on-surface text-right tabular-nums">60 ₼</td>
+                  <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-md">Gözləyir</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-body text-body-md text-on-surface font-medium">Kənan Əhmədov</td>
+                  <td class="px-4 py-3 font-body text-body-md text-on-surface text-right tabular-nums">60 ₼</td>
+                  <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-md">Ödənilib</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

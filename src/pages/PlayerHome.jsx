@@ -233,8 +233,13 @@ function PlayerHome({ userId = 6, lang = 'az', onLangChange, onLogout }) {
       <PlayerHeader
         fullName={player.full_name}
         subtitle={team?.name || ''}
+        phone={player.phone || player.parent_phone}
         lang={lang}
         onLangChange={onLangChange}
+        onOpenProfile={() => setActiveTab('profile')}
+        onLogout={onLogout}
+        profileLabel={t.profileMenu.settings}
+        logoutLabel={t.profileMenu.logout}
       />
 
       {/* Main Content */}

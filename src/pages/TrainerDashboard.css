@@ -1,0 +1,431 @@
+.trainer-shell {
+    min-height: 100dvh;
+    width: 100%;
+    background-color: #F2F4F7;
+    color: #1B1F24;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 72px;
+}
+
+/* Shared Trainer Page Helpers */
+.tpage-title {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: #1B1F24;
+}
+
+.tpage-count {
+    padding: 2px 8px;
+    border-radius: 4px;
+    background-color: #E3E6EA;
+    color: #1B1F24;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.tpage-empty {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0E6;
+    border-radius: 6px;
+    padding: 24px;
+    text-align: center;
+    font-size: 14px;
+    color: #5C6470;
+}
+
+.tbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 4px;
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 120ms ease-out, background-color 120ms ease-out;
+}
+
+.tbtn .material-symbols-outlined {
+    font-size: 17px;
+}
+
+.tbtn--primary {
+    border: none;
+    background-color: #A61B1B;
+    color: #FFFFFF;
+}
+
+.tbtn--primary:hover {
+    opacity: 0.92;
+}
+
+.tbtn--secondary {
+    border: 1px solid #DCE0E6;
+    background-color: #FFFFFF;
+    color: #1B1F24;
+}
+
+.tbtn--secondary:hover {
+    background-color: #F4F5F7;
+}
+
+.tbadge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tbadge--primary {
+    background-color: #FFEDEA;
+    color: #93000D;
+}
+
+.tbadge--success {
+    background-color: #E8F7EE;
+    color: #166534;
+}
+
+.tbadge--danger {
+    background-color: #A61B1B;
+    color: #FFFFFF;
+}
+
+.tbadge--warning {
+    background-color: #FEF6E0;
+    color: #7A5200;
+}
+
+.tbadge--neutral {
+    background-color: #ECEFF3;
+    color: #5C6470;
+}
+
+/* Main Column */
+.trainer-main-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Main Content */
+.trainer-content {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.trainer-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.trainer-page-title {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 22px;
+    font-weight: 700;
+    color: #1B1F24;
+}
+
+.trainer-page-sub {
+    font-size: 13px;
+    color: #5C6470;
+    margin-top: 2px;
+}
+
+.trainer-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* 4 Stat Cards */
+.trainer-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.trainer-stat-card {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0E6;
+    border-radius: 6px;
+    padding: 18px;
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.trainer-stat-card--debt {
+    border-left: 4px solid #A61B1B;
+}
+
+.trainer-stat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #5C6470;
+}
+
+.trainer-stat-head .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.trainer-icon-primary {
+    color: #A61B1B;
+}
+
+.trainer-stat-val-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.trainer-stat-big {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 32px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #1B1F24;
+    line-height: 1.1;
+}
+
+.trainer-stat-big--error {
+    color: #A61B1B;
+}
+
+.trainer-stat-unit {
+    font-size: 12px;
+    font-weight: 600;
+    color: #5C6470;
+}
+
+.trainer-stat-unit--error {
+    color: #A61B1B;
+}
+
+.trainer-stat-med {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: #1B1F24;
+    font-variant-numeric: tabular-nums;
+}
+
+.trainer-stat-sub {
+    display: block;
+    font-size: 12px;
+    color: #5C6470;
+    margin-top: 2px;
+}
+
+/* Bottom Grid: Training Banner + Payments Table */
+.trainer-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.trainer-banner-card {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0E6;
+    border-left: 4px solid #1E7E48;
+    border-radius: 6px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.trainer-banner-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.trainer-banner-date {
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #5C6470;
+}
+
+.trainer-banner-title {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: #1B1F24;
+}
+
+.trainer-banner-sub {
+    font-size: 13px;
+    color: #5C6470;
+    margin-top: 4px;
+}
+
+.trainer-banner-btn {
+    width: 100%;
+    padding: 12px 16px;
+}
+
+/* Table Card */
+.trainer-table-card {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0E6;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
+    overflow: hidden;
+}
+
+.trainer-table-header {
+    padding: 16px 18px;
+    border-bottom: 1px solid #DCE0E6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.trainer-table-title {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: #1B1F24;
+}
+
+.trainer-table-period {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5C6470;
+}
+
+.trainer-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.trainer-table thead {
+    background-color: #F4F5F7;
+    border-bottom: 1px solid #DCE0E6;
+}
+
+.trainer-table th {
+    padding: 11px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #5C6470;
+}
+
+.trainer-th-right {
+    text-align: right;
+}
+
+.trainer-table td {
+    padding: 12px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid #F0F2F5;
+}
+
+.trainer-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.trainer-td-name {
+    font-weight: 600;
+    color: #1B1F24;
+}
+
+.trainer-td-amount {
+    text-align: right;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #1B1F24;
+}
+
+@media (min-width: 640px) {
+    .trainer-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .trainer-topbar-profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-left: 10px;
+        border-left: 1px solid #DCE0E6;
+    }
+
+    .trainer-topbar-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 6px;
+        background-color: #FFEDEA;
+        color: #93000D;
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .trainer-topbar-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: #1B1F24;
+        line-height: 1.2;
+    }
+
+    .trainer-topbar-role {
+        font-size: 11px;
+        color: #5C6470;
+    }
+}
+
+@media (min-width: 1024px) {
+    .trainer-shell {
+        padding-left: 256px;
+        padding-bottom: 32px;
+    }
+
+    .trainer-content {
+        padding: 24px 28px;
+        gap: 22px;
+    }
+
+    .trainer-stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .trainer-bottom-grid {
+        grid-template-columns: 5fr 7fr;
+    }
+}

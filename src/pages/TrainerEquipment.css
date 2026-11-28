@@ -1,0 +1,95 @@
+.teq {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.teq-sub-title {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: #1B1F24;
+}
+
+.teq-assign-form {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0E6;
+    border-left: 4px solid #A61B1B;
+    border-radius: 6px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.teq-form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    align-items: end;
+}
+
+.teq-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1B1F24;
+}
+
+.teq-field select {
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 4px;
+    border: 1px solid #DCE0E6;
+    background-color: #F4F5F7;
+    font-size: 13px;
+    color: #1B1F24;
+}
+
+.teq-list-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.teq-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.teq-card {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0E6;
+    border-radius: 6px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
+}
+
+.teq-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1B1F24;
+}
+
+.teq-card-sub {
+    font-size: 12px;
+    color: #5C6470;
+    margin-top: 2px;
+}
+
+@media (min-width: 768px) {
+    .teq-form-row {
+        grid-template-columns: 1fr 1.5fr auto;
+    }
+
+    .teq-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

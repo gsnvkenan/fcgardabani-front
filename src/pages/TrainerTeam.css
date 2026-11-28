@@ -1,0 +1,318 @@
+.tteam {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tteam-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tteam-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.tteam-card {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0E6;
+    border-radius: 6px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.tteam-card--clickable {
+    cursor: pointer;
+    transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+.tteam-card--clickable:hover {
+    border-color: #A61B1B;
+    box-shadow: 0 4px 14px rgba(17, 24, 39, 0.08);
+}
+
+.tteam-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tteam-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #A61B1B 0%, #6B1010 100%);
+    color: #FFFFFF;
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tteam-name-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.tteam-name {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: #1B1F24;
+}
+
+.tteam-name-btn {
+    border: none;
+    background: none;
+    padding: 0;
+    text-align: left;
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: #1B1F24;
+    cursor: pointer;
+    transition: color 120ms ease-out;
+}
+
+.tteam-name-btn:hover {
+    color: #A61B1B;
+    text-decoration: underline;
+}
+
+/* Stats Grid */
+.tteam-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #F0F2F5;
+}
+
+.tteam-stat-box {
+    background-color: #F4F5F7;
+    border: 1px solid #E3E6EA;
+    border-radius: 4px;
+    padding: 8px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.tteam-stat-val {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #1B1F24;
+}
+
+.tteam-stat-val--goal {
+    color: #A61B1B;
+}
+
+.tteam-stat-val--assist {
+    color: #1E7E48;
+}
+
+.tteam-stat-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: #5C6470;
+}
+
+/* Modal */
+.tteam-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(17, 24, 39, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+}
+
+.tteam-modal {
+    width: 100%;
+    max-width: 500px;
+    max-height: 86dvh;
+    overflow-y: auto;
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0E6;
+    border-top: 3px solid #A61B1B;
+    border-radius: 6px;
+    padding: 20px;
+    box-shadow: 0 16px 40px rgba(17, 24, 39, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tteam-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.tteam-modal-sub {
+    font-size: 12px;
+    color: #5C6470;
+    margin-top: 2px;
+}
+
+.tteam-modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    border: 1px solid #DCE0E6;
+    background-color: #F4F5F7;
+    color: #1B1F24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.tteam-modal-close:hover {
+    background-color: #FFEDEA;
+    color: #A61B1B;
+}
+
+.tteam-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #E3E6EA;
+}
+
+.tteam-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #F4F5F7;
+}
+
+.tteam-meta-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.tteam-meta-label {
+    color: #5C6470;
+}
+
+.tteam-meta-val {
+    font-weight: 600;
+    color: #1B1F24;
+    font-variant-numeric: tabular-nums;
+}
+
+.tteam-modal-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #E3E6EA;
+}
+
+.tteam-modal-section-title {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #5C6470;
+}
+
+.tteam-modal-empty {
+    font-size: 13px;
+    color: #5C6470;
+}
+
+.tteam-modal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tteam-modal-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 4px;
+    background-color: #F4F5F7;
+    border: 1px solid #E3E6EA;
+}
+
+.tteam-modal-item-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.tteam-modal-item-left .player-kit-svg {
+    width: 24px;
+    height: 24px;
+}
+
+.tteam-modal-item-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1B1F24;
+}
+
+.tteam-modal-item-sub {
+    font-size: 11px;
+    color: #5C6470;
+    margin-top: 1px;
+}
+
+.tteam-modal-pay-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.tteam-modal-amount {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #1B1F24;
+}
+
+@media (min-width: 768px) {
+    .tteam-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    .tteam-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

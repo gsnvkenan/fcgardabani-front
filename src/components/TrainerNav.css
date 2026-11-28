@@ -1,0 +1,220 @@
+.trainer-sidebar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background-color: #FFFFFF;
+    border-top: 1px solid #DCE0E6;
+    z-index: 30;
+}
+
+.trainer-sidebar-brand,
+.trainer-sidebar-footer {
+    display: none;
+}
+
+.trainer-nav {
+    height: 100%;
+    display: flex;
+    align-items: stretch;
+    overflow-x: auto;
+}
+
+.trainer-nav-item {
+    flex: 1 0 64px;
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: #5C6470;
+    cursor: pointer;
+    padding: 4px 6px;
+}
+
+.trainer-nav-item--active {
+    color: #A61B1B;
+}
+
+.trainer-nav-icon {
+    font-size: 20px;
+}
+
+.trainer-nav-label {
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.trainer-sidebar-logout {
+    margin-left: auto;
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    border: 1px solid #DCE0E6;
+    background-color: #FFFFFF;
+    color: #5C6470;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.trainer-sidebar-logout:hover {
+    background-color: #FFEDEA;
+    color: #A61B1B;
+    border-color: rgba(166, 27, 27, 0.3);
+}
+
+.trainer-sidebar-logout .material-symbols-outlined {
+    font-size: 17px;
+}
+
+@media (min-width: 1024px) {
+    .trainer-sidebar {
+        top: 0;
+        bottom: 0;
+        right: auto;
+        width: 256px;
+        height: 100dvh;
+        border-top: 3px solid #A61B1B;
+        border-right: 1px solid #DCE0E6;
+        display: flex;
+        flex-direction: column;
+        padding: 18px 14px;
+        gap: 20px;
+    }
+
+    .trainer-sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 4px 6px 18px;
+        border-bottom: 1px solid #DCE0E6;
+    }
+
+    .trainer-sidebar-logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 6px;
+        background: linear-gradient(135deg, #A61B1B 0%, #6B1010 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .trainer-sidebar-logo svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .trainer-sidebar-title {
+        font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+        font-size: 16px;
+        font-weight: 700;
+        color: #1B1F24;
+        line-height: 1.2;
+    }
+
+    .trainer-sidebar-sub {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.7px;
+        text-transform: uppercase;
+        color: #5C6470;
+    }
+
+    .trainer-nav {
+        height: auto;
+        flex: 1;
+        flex-direction: column;
+        gap: 4px;
+        overflow: visible;
+    }
+
+    .trainer-nav-item {
+        position: relative;
+        flex: 0 0 auto;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 11px 14px;
+        border-radius: 4px;
+        text-align: left;
+    }
+
+    .trainer-nav-item:hover {
+        background-color: #F4F5F7;
+        color: #1B1F24;
+    }
+
+    .trainer-nav-item--active {
+        background-color: #F4F5F7;
+        color: #1B1F24;
+    }
+
+    .trainer-nav-item--active::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 4px;
+        bottom: 4px;
+        width: 3px;
+        background-color: #A61B1B;
+    }
+
+    .trainer-nav-item--active .trainer-nav-icon {
+        color: #A61B1B;
+    }
+
+    .trainer-nav-label {
+        font-size: 13px;
+    }
+
+    .trainer-sidebar-footer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 4px;
+        background-color: #F4F5F7;
+        border: 1px solid #DCE0E6;
+    }
+
+    .trainer-sidebar-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 4px;
+        background-color: #A61B1B;
+        color: #FFFFFF;
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .trainer-sidebar-user {
+        min-width: 0;
+    }
+
+    .trainer-sidebar-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: #1B1F24;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .trainer-sidebar-role {
+        font-size: 11px;
+        color: #5C6470;
+    }
+}

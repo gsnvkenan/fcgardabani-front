@@ -1,0 +1,214 @@
+.tpay {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.tpay-summary-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.tpay-stat-card {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0E6;
+    border-radius: 6px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tpay-stat-card--cash {
+    border-left: 4px solid #1B1F24;
+}
+
+.tpay-stat-card--debt {
+    border-left: 4px solid #A61B1B;
+}
+
+.tpay-stat-card--handed {
+    border-left: 4px solid #1E7E48;
+}
+
+.tpay-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.tpay-stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #5C6470;
+}
+
+.tpay-stat-icon {
+    font-size: 19px;
+    color: #5C6470;
+}
+
+.tpay-stat-icon--danger {
+    color: #A61B1B;
+}
+
+.tpay-stat-icon--success {
+    color: #1E7E48;
+}
+
+.tpay-cash-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.tpay-stat-val {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 26px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #1B1F24;
+    line-height: 1.1;
+}
+
+.tpay-stat-val--danger {
+    color: #A61B1B;
+}
+
+.tpay-stat-val--success {
+    color: #1E7E48;
+}
+
+.tpay-handover-btn {
+    padding: 7px 12px;
+    font-size: 11px;
+}
+
+.tpay-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.tpay-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tpay-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tpay-section-title {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: #1B1F24;
+}
+
+.tpay-filters {
+    display: flex;
+    gap: 6px;
+}
+
+.tpay-filter-btn {
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid #DCE0E6;
+    background-color: #FFFFFF;
+    color: #5C6470;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+}
+
+.tpay-filter-btn--active {
+    background-color: #A61B1B;
+    border-color: #A61B1B;
+    color: #FFFFFF;
+}
+
+.tpay-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tpay-card {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0E6;
+    border-radius: 6px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
+}
+
+.tpay-card--overdue {
+    border-left: 4px solid #A61B1B;
+}
+
+.tpay-card-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.tpay-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1B1F24;
+}
+
+.tpay-sub {
+    font-size: 12px;
+    color: #5C6470;
+    margin-top: 2px;
+}
+
+.tpay-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.tpay-amount {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #1B1F24;
+}
+
+.tpay-btn {
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .tpay-summary-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 960px) {
+    .tpay-grid {
+        grid-template-columns: 1.3fr 1fr;
+        align-items: start;
+    }
+}

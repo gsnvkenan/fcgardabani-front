@@ -18,6 +18,7 @@
 }
 
 .player-header-left {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -33,6 +34,7 @@
 .player-avatar {
     width: 44px;
     height: 44px;
+    padding: 0;
     border-radius: 6px;
     background: linear-gradient(135deg, #A61B1B 0%, #6B1010 100%);
     border: 1.5px solid rgba(255, 255, 255, 0.25);
@@ -42,6 +44,102 @@
     justify-content: center;
     flex-shrink: 0;
     overflow: hidden;
+    cursor: pointer;
+    transition: border-color 120ms ease-out, transform 120ms ease-out;
+}
+
+.player-avatar:hover {
+    border-color: #FFFFFF;
+}
+
+.player-avatar:active {
+    transform: scale(0.97);
+}
+
+/* Profile Dropdown Menu */
+.player-profile-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 248px;
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0E6;
+    border-top: 3px solid #A61B1B;
+    border-radius: 6px;
+    box-shadow: 0 12px 32px rgba(17, 24, 39, 0.18);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 40;
+}
+
+.player-profile-menu-head {
+    padding: 8px 10px 10px;
+    border-bottom: 1px solid #E3E6EA;
+}
+
+.player-profile-menu-name {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 14px;
+    font-weight: 700;
+    color: #1B1F24;
+}
+
+.player-profile-menu-sub {
+    font-size: 12px;
+    font-weight: 600;
+    color: #5C6470;
+    margin-top: 2px;
+}
+
+.player-profile-menu-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #5C6470;
+    font-variant-numeric: tabular-nums;
+}
+
+.player-profile-menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: #1B1F24;
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 120ms ease-out;
+}
+
+.player-profile-menu-item:hover {
+    background-color: #F4F5F7;
+}
+
+.player-profile-menu-item .material-symbols-outlined {
+    font-size: 18px;
+    color: #5C6470;
+}
+
+.player-profile-menu-item--danger {
+    color: #A61B1B;
+}
+
+.player-profile-menu-item--danger .material-symbols-outlined {
+    color: #A61B1B;
+}
+
+.player-profile-menu-item--danger:hover {
+    background-color: #FFEDEA;
 }
 
 .player-avatar img {
