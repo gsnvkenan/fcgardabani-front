@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="az"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futbolçu: Ana səhifə — Futbol Klubu İdarəetmə Sistemi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D62828',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFEDEA',
+        'on-primary-container': '#93000D',
+        'secondary': '#FFFFFF',
+        'on-secondary': '#1B1F24',
+        'background': '#F6F7F9',
+        'on-background': '#1B1F24',
+        'surface': '#FFFFFF',
+        'on-surface': '#1B1F24',
+        'surface-container-low': '#F6F7F9',
+        'surface-container': '#ECEFF3',
+        'on-surface-variant': '#5C6470',
+        'outline': '#E3E6EA',
+        'outline-strong': '#CBD1D8',
+        'sidebar': '#1B1F24',
+        'on-sidebar': '#FFFFFF',
+        'sidebar-muted': '#9CA3AF',
+        'success': '#2E9E5B',
+        'on-success': '#0F291A',
+        'success-container': '#E8F7EE',
+        'on-success-container': '#166534',
+        'warning': '#F2A900',
+        'on-warning': '#1B1F24',
+        'warning-container': '#FEF6E0',
+        'on-warning-container': '#7A5200',
+        'error': '#D62828',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Player Header -->
+    <header class="bg-surface border-b border-outline px-4 py-3.5 flex items-center justify-between gap-3 sticky top-0 z-20">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-lg shrink-0">ƏM</div>
+        <div>
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface leading-tight">Əli Məmmədov</h1>
+          <p data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">U-13 Akademiya · № 10</p>
+        </div>
+      </div>
+      <button type="button" aria-label="Bildirişlər" class="relative w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface">
+        <span class="material-symbols-outlined text-[20px]">notifications</span>
+        <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-primary"></span>
+      </button>
+    </header>
+
+    <main class="p-4 flex flex-col gap-4">
+      <!-- Red Highlighted Debt Card -->
+      <section class="rounded-md bg-primary text-on-primary p-5 shadow-[0_4px_14px_rgba(214,40,40,0.22)] flex flex-col gap-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p data-design-text-token="label-md" class="font-body text-label-md text-on-primary">Noyabr 2026 · Aylıq abunə</p>
+            <h2 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-on-primary tabular-nums mt-1">Cari borc: 60 ₼</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-on-primary text-primary font-body text-label-sm">Ödənilməyib</span>
+        </div>
+        <button type="button" class="w-full py-3 rounded bg-on-primary text-primary font-body text-label-lg hover:bg-on-primary/95 flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">credit_card</span>
+          <span>Online ödə</span>
+        </button>
+      </section>
+
+      <!-- Növbəti məşq card -->
+      <section class="bg-surface rounded-md border border-outline p-4 shadow-[0_2px_8px_rgba(27,31,36,0.04)] flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-1.5 font-body text-label-md text-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px] text-success">fitness_center</span>
+            Növbəti məşq
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-body text-label-sm">Planlaşdırılıb</span>
+        </div>
+        <div>
+          <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Taktiki və texniki məşq</h3>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5 text-on-surface-variant font-body text-body-md">
+            <span class="inline-flex items-center gap-1 tabular-nums">
+              <span class="material-symbols-outlined text-[16px]">calendar_today</span> Bu gün
+            </span>
+            <span class="inline-flex items-center gap-1 tabular-nums">
+              <span class="material-symbols-outlined text-[16px]">schedule</span> 17:30 – 19:00
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]">location_on</span> Meydança B
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Növbəti oyun card -->
+      <section class="bg-surface rounded-md border border-outline p-4 shadow-[0_2px_8px_rgba(27,31,36,0.04)] flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-1.5 font-body text-label-md text-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px] text-primary">sports_soccer</span>
+            Növbəti oyun
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-body text-label-sm">Liqa</span>
+        </div>
+        <div>
+          <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">FK Qartal U-13 vs Neftçi U-13</h3>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5 text-on-surface-variant font-body text-body-md">
+            <span class="inline-flex items-center gap-1 tabular-nums">
+              <span class="material-symbols-outlined text-[16px]">calendar_today</span> Şənbə, 29 Noy
+            </span>
+            <span class="inline-flex items-center gap-1 tabular-nums">
+              <span class="material-symbols-outlined text-[16px]">schedule</span> 14:00
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]">stadium</span> ASK Arena
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar (Max 5 Tabs) -->
+    <nav class="fixed bottom-0 inset-x-0 h-16 bg-surface border-t border-outline grid grid-cols-5 z-30" aria-label="Mobil naviqasiya">
+      <a href="#" class="flex flex-col items-center justify-center gap-0.5 text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        <span class="font-body text-label-sm">Ana səhifə</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">calendar_month</span>
+        <span class="font-body text-label-sm">Cədvəl</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">payments</span>
+        <span class="font-body text-label-sm">Ödənişlər</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">fact_check</span>
+        <span class="font-body text-label-sm">Davamiyyət</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">person</span>
+        <span class="font-body text-label-sm">Profil</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

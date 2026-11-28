@@ -1,0 +1,351 @@
+.player-home {
+    min-height: 100dvh;
+    width: 100%;
+    background-color: #F6F7F9;
+    color: #1B1F24;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 80px;
+}
+
+/* Top Player Header */
+.player-header {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E3E6EA;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.player-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.player-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    background-color: #D62828;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 16px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.player-name {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #1B1F24;
+}
+
+.player-meta {
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    color: #5C6470;
+    margin-top: 2px;
+}
+
+.player-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.player-icon-btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    border: none;
+    background-color: #F6F7F9;
+    color: #1B1F24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 120ms ease-out;
+}
+
+.player-icon-btn:hover {
+    background-color: #ECEFF3;
+}
+
+.player-icon-btn .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.player-notify-dot {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: #D62828;
+}
+
+/* Main Content */
+.player-main {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Red Highlighted Debt Card */
+.player-debt-card {
+    border-radius: 12px;
+    background-color: #D62828;
+    color: #FFFFFF;
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(214, 40, 40, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.player-debt-card--paid {
+    background: linear-gradient(135deg, #2E9E5B 0%, #166534 100%);
+    box-shadow: 0 4px 14px rgba(46, 158, 91, 0.22);
+}
+
+.player-debt-card--paid .player-debt-badge {
+    color: #166534;
+}
+
+.player-empty-text {
+    font-size: 13px;
+    color: #5C6470;
+}
+
+.player-debt-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.player-debt-period {
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    color: #FFFFFF;
+}
+
+.player-debt-amount {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 36px;
+    letter-spacing: -0.25px;
+    font-variant-numeric: tabular-nums;
+    color: #FFFFFF;
+    margin-top: 4px;
+}
+
+.player-debt-badge {
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background-color: #FFFFFF;
+    color: #D62828;
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    white-space: nowrap;
+}
+
+.player-pay-btn {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: none;
+    background-color: #FFFFFF;
+    color: #D62828;
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: opacity 120ms ease-out;
+}
+
+.player-pay-btn:hover {
+    opacity: 0.94;
+}
+
+.player-pay-btn .material-symbols-outlined {
+    font-size: 18px;
+}
+
+/* Info Cards (Məşq & Oyun) */
+.player-info-card {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid #E3E6EA;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(27, 31, 36, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.player-info-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.player-info-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 12px;
+    font-weight: 600;
+    color: #5C6470;
+}
+
+.player-info-type .material-symbols-outlined {
+    font-size: 18px;
+}
+
+.player-icon-success {
+    color: #2E9E5B;
+}
+
+.player-icon-primary {
+    color: #D62828;
+}
+
+.player-chip {
+    padding: 2px 10px;
+    border-radius: 9999px;
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+}
+
+.player-chip--neutral {
+    background-color: #ECEFF3;
+    color: #5C6470;
+}
+
+.player-chip--primary {
+    background-color: #FFEDEA;
+    color: #93000D;
+}
+
+.player-info-title {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    color: #1B1F24;
+}
+
+.player-info-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 16px;
+    margin-top: 6px;
+    color: #5C6470;
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.player-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-variant-numeric: tabular-nums;
+}
+
+.player-meta-item .material-symbols-outlined {
+    font-size: 16px;
+}
+
+/* Bottom Tab Bar */
+.player-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background-color: #FFFFFF;
+    border-top: 1px solid #E3E6EA;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    z-index: 30;
+}
+
+.player-nav-item {
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: #5C6470;
+    cursor: pointer;
+    padding: 4px 2px;
+    transition: color 120ms ease-out;
+}
+
+.player-nav-item--active {
+    color: #D62828;
+}
+
+.player-nav-icon {
+    font-size: 22px;
+}
+
+.player-nav-icon--filled {
+    font-variation-settings: 'FILL' 1;
+}
+
+.player-nav-label {
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+}
+
+@media (min-width: 768px) {
+    .player-header {
+        padding: 16px 32px;
+    }
+
+    .player-main {
+        padding: 24px;
+        gap: 20px;
+    }
+}

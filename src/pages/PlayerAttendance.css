@@ -1,0 +1,120 @@
+.patt {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.patt-title {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: #1B1F24;
+}
+
+.patt-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.patt-stat-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E6EA;
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 2px 8px rgba(27, 31, 36, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.patt-stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #5C6470;
+}
+
+.patt-stat-value {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: #1B1F24;
+}
+
+.patt-stat-value--primary {
+    color: #D62828;
+}
+
+.patt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.patt-item-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E6EA;
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 8px rgba(27, 31, 36, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.patt-item-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.patt-icon-training {
+    font-size: 20px;
+    color: #2E9E5B;
+}
+
+.patt-icon-match {
+    font-size: 20px;
+    color: #D62828;
+}
+
+.patt-item-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1B1F24;
+}
+
+.patt-item-sub {
+    font-size: 12px;
+    color: #5C6470;
+    margin-top: 2px;
+}
+
+.patt-badge {
+    padding: 3px 10px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.patt-badge--present {
+    background-color: #E8F7EE;
+    color: #166534;
+}
+
+.patt-badge--absent {
+    background-color: #FFEDEA;
+    color: #93000D;
+}
+
+.patt-empty {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E6EA;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #5C6470;
+}

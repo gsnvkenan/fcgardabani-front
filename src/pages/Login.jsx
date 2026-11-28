@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { LANGUAGES, LOGIN_COPY } from '../lang'
+import { DEMO_ACCOUNTS, LANGUAGES, LOGIN_COPY } from '../lang'
 import Register from './Register'
 import './Login.css'
 
@@ -33,9 +33,10 @@ function FlagIcon({ code }) {
   )
 }
 
-function Login() {
+function Login({ lang: controlledLang, onLangChange, onLoginSuccess }) {
   const [mode, setMode] = useState('login')
-  const [lang, setLang] = useState('az')
+  const [internalLang, setInternalLang] = useState('az')
+  const lang = controlledLang ?? internalLang
   const [isLangOpen, setIsLangOpen] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -68,10 +69,15 @@ function Login() {
   }, [])
 
   const handleLangChange = (nextLang) => {
-    setLang(nextLang)
+    if (onLangChange) {
+      onLangChange(nextLang)
+    } else {
+      setInternalLang(nextLang)
+    }
     setIsLangOpen(false)
     setStatus(null)
   }
+
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -84,10 +90,24 @@ function Login() {
       return
     }
 
-    setStatus({
-      type: 'success',
-      message: t.successChecking(email.trim()),
-    })
+    const matched = DEMO_ACCOUNTS.find(
+      (acc) =>
+        acc.email.toLowerCase() === email.trim().toLowerCase() &&
+        acc.password === password
+    )
+
+    if (!matched) {
+      setStatus({
+        type: 'error',
+        message: t.errorInvalidDemo,
+      })
+      return
+    }
+
+    setStatus(null)
+    if (onLoginSuccess) {
+      onLoginSuccess(matched)
+    }
   }
 
   return (
@@ -149,6 +169,8 @@ function Login() {
               <div className="login-card-header">
                 <h1 className="login-card-title">{t.title}</h1>
               </div>
+
+
 
               <form className="login-form" onSubmit={handleSubmit} noValidate>
                 <label className="login-field">

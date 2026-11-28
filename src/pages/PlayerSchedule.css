@@ -1,0 +1,64 @@
+.psched {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.psched-header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.psched-title {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: #1B1F24;
+}
+
+.psched-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.psched-filter-btn {
+    padding: 7px 14px;
+    border-radius: 9999px;
+    border: 1px solid #E3E6EA;
+    background-color: #FFFFFF;
+    color: #5C6470;
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+}
+
+.psched-filter-btn--active {
+    background-color: #D62828;
+    border-color: #D62828;
+    color: #FFFFFF;
+}
+
+.psched-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.psched-chip--cancelled {
+    background-color: #FFEDEA;
+    color: #93000D;
+}
+
+.psched-empty {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E6EA;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    font-size: 14px;
+    color: #5C6470;
+}

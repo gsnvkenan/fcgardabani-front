@@ -1,0 +1,172 @@
+.ppay {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.ppay-title {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: #1B1F24;
+}
+
+.ppay-summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.ppay-stat-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E6EA;
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 8px rgba(27, 31, 36, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ppay-stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #5C6470;
+}
+
+.ppay-stat-value {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 22px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.ppay-stat-value--success {
+    color: #2E9E5B;
+}
+
+.ppay-stat-value--error {
+    color: #D62828;
+}
+
+.ppay-stat-value--neutral {
+    color: #1B1F24;
+}
+
+.ppay-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ppay-section-title {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 15px;
+    font-weight: 600;
+    color: #1B1F24;
+}
+
+.ppay-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ppay-item-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E6EA;
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 8px rgba(27, 31, 36, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ppay-item-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ppay-item-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1B1F24;
+    text-transform: capitalize;
+}
+
+.ppay-item-sub {
+    font-size: 12px;
+    color: #5C6470;
+    margin-top: 2px;
+}
+
+.ppay-receipt {
+    font-family: "Source Code Pro", monospace;
+    font-weight: 500;
+    color: #1B1F24;
+}
+
+.ppay-item-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.ppay-amount {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #1B1F24;
+}
+
+.ppay-status-chip {
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ppay-status-chip--paid {
+    background-color: #E8F7EE;
+    color: #166534;
+}
+
+.ppay-status-chip--overdue {
+    background-color: #FFEDEA;
+    color: #93000D;
+}
+
+.ppay-pay-btn {
+    width: 100%;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    background-color: #D62828;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.ppay-pay-btn .material-symbols-outlined {
+    font-size: 17px;
+}
+
+.ppay-empty {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E6EA;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #5C6470;
+}

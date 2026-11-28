@@ -1,0 +1,96 @@
+import './PlayerProfile.css'
+
+function formatDate(dateStr) {
+  return new Date(dateStr).toLocaleDateString('az-AZ', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  })
+}
+
+function PlayerProfile({ player, team, trainerName, equipmentItems, onLogout, t }) {
+  return (
+    <div className="pprof">
+      <h2 className="pprof-title">{t.profile.title}</h2>
+
+      <section className="pprof-card">
+        <div className="pprof-card-header">
+          <h3 className="pprof-section-title">{t.profile.personalInfo}</h3>
+          <span
+            className={`pprof-status-chip ${
+              player.status === 'active' ? 'pprof-status-chip--active' : 'pprof-status-chip--injured'
+            }`}
+          >
+            {t.statusMap[player.status] || player.status}
+          </span>
+        </div>
+
+        <div className="pprof-rows">
+          <div className="pprof-row">
+            <span className="pprof-row-label">{t.profile.team}</span>
+            <span className="pprof-row-val">{team?.name}</span>
+          </div>
+          <div className="pprof-row">
+            <span className="pprof-row-label">{t.profile.trainer}</span>
+            <span className="pprof-row-val">{trainerName}</span>
+          </div>
+          <div className="pprof-row">
+            <span className="pprof-row-label">{t.profile.birthDate}</span>
+            <span className="pprof-row-val">{formatDate(player.birth_date)}</span>
+          </div>
+          <div className="pprof-row">
+            <span className="pprof-row-label">{t.profile.phone}</span>
+            <span className="pprof-row-val">{player.phone || '—'}</span>
+          </div>
+          <div className="pprof-row">
+            <span className="pprof-row-label">{t.profile.parent}</span>
+            <span className="pprof-row-val">{player.parent_name}</span>
+          </div>
+          <div className="pprof-row">
+            <span className="pprof-row-label">{t.profile.parentPhone}</span>
+            <span className="pprof-row-val">{player.parent_phone}</span>
+          </div>
+          <div className="pprof-row">
+            <span className="pprof-row-label">{t.profile.registeredAt}</span>
+            <span className="pprof-row-val">{formatDate(player.registered_at)}</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="pprof-card">
+        <h3 className="pprof-section-title">{t.profile.equipmentTitle}</h3>
+        {equipmentItems.length === 0 ? (
+          <p className="pprof-empty">{t.profile.noEquipment}</p>
+        ) : (
+          <div className="pprof-eq-list">
+            {equipmentItems.map((item) => (
+              <div key={item.id} className="pprof-eq-item">
+                <div>
+                  <p className="pprof-eq-name">
+                    {item.equipment?.name} ({t.profile.size}: {item.equipment?.size})
+                  </p>
+                  <p className="pprof-eq-sub">
+                    {t.profile.qty}: {item.quantity} · {t.profile.issuedAt}:{' '}
+                    {formatDate(item.issued_at)}
+                  </p>
+                </div>
+                <span className="pprof-eq-badge">
+                  {t.statusMap[item.status] || item.status}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <button type="button" className="pprof-logout-btn" onClick={onLogout}>
+        <span className="material-symbols-outlined" aria-hidden="true">
+          logout
+        </span>
+        <span>{t.profile.logout}</span>
+      </button>
+    </div>
+  )
+}
+
+export default PlayerProfile

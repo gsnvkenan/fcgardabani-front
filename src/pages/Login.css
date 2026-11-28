@@ -157,6 +157,48 @@
     gap: 6px;
 }
 
+.login-demo-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.login-demo-title {
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 12px;
+    font-weight: 600;
+    color: #5C6470;
+}
+
+.login-demo-roles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.login-demo-btn {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #E3E6EA;
+    background-color: #F6F7F9;
+    color: #1B1F24;
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 120ms ease-out, background-color 120ms ease-out, color 120ms ease-out;
+}
+
+.login-demo-btn:hover {
+    border-color: #D62828;
+}
+
+.login-demo-btn--active {
+    border-color: #D62828;
+    background-color: #FFEDEA;
+    color: #93000D;
+}
+
 .login-card-title {
     font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
     font-size: 24px;

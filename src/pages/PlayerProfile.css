@@ -1,0 +1,154 @@
+.pprof {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pprof-title {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: #1B1F24;
+}
+
+.pprof-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E6EA;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(27, 31, 36, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pprof-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.pprof-section-title {
+    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
+    font-size: 15px;
+    font-weight: 600;
+    color: #1B1F24;
+}
+
+.pprof-status-chip {
+    padding: 2px 10px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.pprof-status-chip--active {
+    background-color: #E8F7EE;
+    color: #166534;
+}
+
+.pprof-status-chip--injured {
+    background-color: #FEF6E0;
+    color: #7A5200;
+}
+
+.pprof-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pprof-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #F0F2F5;
+    font-size: 13px;
+}
+
+.pprof-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.pprof-row-label {
+    color: #5C6470;
+}
+
+.pprof-row-val {
+    font-weight: 600;
+    color: #1B1F24;
+    text-align: right;
+}
+
+.pprof-eq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pprof-eq-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background-color: #F6F7F9;
+}
+
+.pprof-eq-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1B1F24;
+}
+
+.pprof-eq-sub {
+    font-size: 12px;
+    color: #5C6470;
+    margin-top: 2px;
+}
+
+.pprof-eq-badge {
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background-color: #E8F7EE;
+    color: #166534;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pprof-empty {
+    font-size: 13px;
+    color: #5C6470;
+}
+
+.pprof-logout-btn {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #E3E6EA;
+    background-color: #FFFFFF;
+    color: #D62828;
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background-color 120ms ease-out;
+}
+
+.pprof-logout-btn:hover {
+    background-color: #FFEDEA;
+}
+
+.pprof-logout-btn .material-symbols-outlined {
+    font-size: 18px;
+}
