@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="az"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giriş — Futbol Klubu İdarəetmə Sistemi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D62828',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFEDEA',
+        'on-primary-container': '#93000D',
+        'secondary': '#FFFFFF',
+        'on-secondary': '#1B1F24',
+        'background': '#F6F7F9',
+        'on-background': '#1B1F24',
+        'surface': '#FFFFFF',
+        'on-surface': '#1B1F24',
+        'surface-container-low': '#F6F7F9',
+        'surface-container': '#ECEFF3',
+        'on-surface-variant': '#5C6470',
+        'outline': '#E3E6EA',
+        'outline-strong': '#CBD1D8',
+        'sidebar': '#1B1F24',
+        'on-sidebar': '#FFFFFF',
+        'sidebar-muted': '#9CA3AF',
+        'success': '#2E9E5B',
+        'on-success': '#0F291A',
+        'success-container': '#E8F7EE',
+        'on-success-container': '#166534',
+        'warning': '#F2A900',
+        'on-warning': '#1B1F24',
+        'warning-container': '#FEF6E0',
+        'on-warning-container': '#7A5200',
+        'error': '#D62828',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Split: Red Gradient with White Club Crest & Slogan -->
+    <section class="relative bg-gradient-to-br from-primary via-primary to-on-primary-container text-on-primary flex flex-col justify-between p-12 overflow-hidden">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-md bg-on-primary flex items-center justify-center shadow-sm">
+          <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 3L5 7.5V15.5C5 22.3 9.7 27.9 16 29.5C22.3 27.9 27 22.3 27 15.5V7.5L16 3Z" fill="#D62828"></path>
+            <path d="M16 6.5L8.5 9.6V15.4C8.5 20.5 11.7 24.8 16 26.2C20.3 24.8 23.5 20.5 23.5 15.4V9.6L16 6.5Z" fill="#FFFFFF"></path>
+            <path d="M16 9.5L18.2 13.8L22.8 14.5L19.4 17.8L20.2 22.4L16 20.2L11.8 22.4L12.6 17.8L9.2 14.5L13.8 13.8L16 9.5Z" fill="#D62828"></path>
+          </svg>
+        </div>
+        <div>
+          <p data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary">FK Qartal Akademiya</p>
+          <p data-design-text-token="label-md" class="font-body text-label-md text-on-primary">İdarəetmə Platforması</p>
+        </div>
+      </div>
+
+      <div class="max-w-md flex flex-col items-start gap-6 my-auto py-12">
+        <div class="w-24 h-24 rounded-lg bg-on-primary/15 border border-on-primary/25 flex items-center justify-center">
+          <svg class="w-14 h-14" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 2.5L4.5 7.2V15.5C4.5 22.6 9.4 28.4 16 30C22.6 28.4 27.5 22.6 27.5 15.5V7.2L16 2.5Z" fill="#FFFFFF"></path>
+            <path d="M16 6L8 9.3V15.4C8 20.8 11.4 25.3 16 26.8C20.6 25.3 24 20.8 24 15.4V9.3L16 6Z" fill="#D62828"></path>
+            <circle cx="16" cy="15.5" r="4" fill="#FFFFFF"></circle>
+          </svg>
+        </div>
+        <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-on-primary text-balance">
+          Gələcəyin çempionlarını birlikdə yetişdirək
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-primary/85 text-pretty">
+          Məşq cədvəlləri, davamiyyət, oyun heyətləri və aylıq ödənişlər — Direktor, Trainer və Valideynlər üçün vahid sistemdə.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-6 text-on-primary/80">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">verified_user</span>
+          <span data-design-text-token="label-md" class="font-body text-label-md">Təhlükəsiz giriş</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]">sports_soccer</span>
+          <span data-design-text-token="label-md" class="font-body text-label-md">6 yaş qrupu · 148 futbolçu</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Split: White Login Card -->
+    <main class="flex items-center justify-center p-8 lg:p-16 bg-background">
+      <div class="w-full max-w-md bg-surface rounded-md border border-outline p-8 shadow-[0_2px_8px_rgba(27,31,36,0.04)] flex flex-col gap-6">
+        <div class="flex flex-col gap-1.5">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Hesaba daxil ol</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Direktor, Trainer və ya Valideyn hesabınızla davam edin.
+          </p>
+        </div>
+
+        <form class="flex flex-col gap-5" onsubmit="return false;">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">E-poçt ünvanı</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none">mail</span>
+              <input type="email" value="resad.memmedov@fkqartal.az" placeholder="ad.soyad@fkqartal.az" inputmode="email" class="w-full rounded border border-outline bg-surface pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </div>
+          </label>
+
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Şifrə</span>
+              <a href="#forgot" data-design-text-token="label-md" class="font-body text-label-md text-primary hover:underline">Şifrəni unutmusan?</a>
+            </div>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none">lock</span>
+              <input type="password" value="••••••••••" autocomplete="current-password" class="w-full rounded border border-outline bg-surface pl-10 pr-10 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <button type="button" aria-label="Şifrəni göstər" class="absolute right-3 text-on-surface-variant hover:text-on-surface">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary font-body text-label-lg hover:opacity-95 active:scale-[0.99] transition-opacity duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Daxil ol</span>
+          </button>
+        </form>
+
+        <div class="pt-4 border-t border-outline flex items-center justify-between gap-2">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Yeni üzvsünüz?</span>
+          <a href="#register" data-design-text-token="label-lg" class="font-body text-label-lg text-primary hover:underline">
+            Futbolçu qeydiyyatı
+          </a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
