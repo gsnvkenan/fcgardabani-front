@@ -1,0 +1,45 @@
+.player-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background-color: #FFFFFF;
+    border-top: 1px solid #E3E6EA;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    z-index: 30;
+}
+
+.player-nav-item {
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: #5C6470;
+    cursor: pointer;
+    padding: 4px 2px;
+    transition: color 120ms ease-out;
+}
+
+.player-nav-item--active {
+    color: #D62828;
+}
+
+.player-nav-icon {
+    font-size: 22px;
+}
+
+.player-nav-icon--filled {
+    font-variation-settings: 'FILL' 1;
+}
+
+.player-nav-label {
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+}

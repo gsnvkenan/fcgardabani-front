@@ -6,6 +6,13 @@
     align-items: center;
     justify-content: center;
     padding: 24px;
+    position: relative;
+}
+
+.role-view-top {
+    position: absolute;
+    top: 20px;
+    right: 24px;
 }
 
 .role-view-card {

@@ -17,10 +17,12 @@ function App() {
     )
   }
 
-  if (currentUser.role === 'futbolcu') {
+  if (currentUser.role === 'futbolcu' || currentUser.role === 'player') {
     return (
       <PlayerHome
+        userId={currentUser.id}
         lang={lang}
+        onLangChange={setLang}
         onLogout={() => setCurrentUser(null)}
       />
     )
@@ -30,6 +32,7 @@ function App() {
     <RoleView
       role={currentUser.role}
       lang={lang}
+      onLangChange={setLang}
       onLogout={() => setCurrentUser(null)}
     />
   )

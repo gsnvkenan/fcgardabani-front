@@ -1,11 +1,12 @@
+import { JerseyIcon, ShortsIcon } from '../components/KitBadges'
 import './PlayerProfile.css'
 
 function formatDate(dateStr) {
-  return new Date(dateStr).toLocaleDateString('az-AZ', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-  })
+  const d = new Date(dateStr)
+  const day = String(d.getDate()).padStart(2, '0')
+  const month = String(d.getMonth() + 1).padStart(2, '0')
+  const year = d.getFullYear()
+  return `${day}/${month}/${year}`
 }
 
 function PlayerProfile({ player, team, trainerName, equipmentItems, onLogout, t }) {
@@ -63,22 +64,32 @@ function PlayerProfile({ player, team, trainerName, equipmentItems, onLogout, t 
           <p className="pprof-empty">{t.profile.noEquipment}</p>
         ) : (
           <div className="pprof-eq-list">
-            {equipmentItems.map((item) => (
-              <div key={item.id} className="pprof-eq-item">
-                <div>
-                  <p className="pprof-eq-name">
-                    {item.equipment?.name} ({t.profile.size}: {item.equipment?.size})
-                  </p>
-                  <p className="pprof-eq-sub">
-                    {t.profile.qty}: {item.quantity} · {t.profile.issuedAt}:{' '}
-                    {formatDate(item.issued_at)}
-                  </p>
+            {equipmentItems.map((item) => {
+              const eq = item.equipment
+              const isShorts = eq?.name?.toLowerCase().includes('şort')
+              const isJersey = eq?.category === 'forma' && !isShorts
+              return (
+                <div key={item.id} className="pprof-eq-item">
+                  <div className="pprof-eq-left">
+                    {isJersey && <JerseyIcon color={eq?.color_hex || '#D62828'} />}
+                    {isShorts && <ShortsIcon color={eq?.color_hex || '#1B1F24'} />}
+                    <div>
+                      <p className="pprof-eq-name">
+                        {eq?.name} ({t.profile.size}: {eq?.size}
+                        {eq?.color ? ` · ${t.profile.color}: ${eq.color}` : ''})
+                      </p>
+                      <p className="pprof-eq-sub">
+                        {t.profile.qty}: {item.quantity} · {t.profile.issuedAt}:{' '}
+                        {formatDate(item.issued_at)}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="pprof-eq-badge">
+                    {t.statusMap[item.status] || item.status}
+                  </span>
                 </div>
-                <span className="pprof-eq-badge">
-                  {t.statusMap[item.status] || item.status}
-                </span>
-              </div>
-            ))}
+              )
+            })}
           </div>
         )}
       </section>

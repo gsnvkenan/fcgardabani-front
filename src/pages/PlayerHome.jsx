@@ -12,6 +12,9 @@ import {
   trainings,
   training_attendance,
 } from '../demodb/demoData'
+import BottomNav from '../components/BottomNav'
+import { KitBadges } from '../components/KitBadges'
+import PlayerHeader from '../components/PlayerHeader'
 import { PLAYER_HOME_COPY } from '../lang'
 import PlayerAttendance from './PlayerAttendance'
 import './PlayerHome.css'
@@ -27,20 +30,12 @@ const TABS = [
   { id: 'profile', icon: 'person' },
 ]
 
-function getInitials(fullName) {
-  return fullName
-    .split(' ')
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join('')
-    .toUpperCase()
-}
-
 function formatShortDate(iso) {
-  return new Date(iso).toLocaleDateString('az-AZ', {
-    day: '2-digit',
-    month: 'short',
-  })
+  const d = new Date(iso)
+  const day = String(d.getDate()).padStart(2, '0')
+  const month = String(d.getMonth() + 1).padStart(2, '0')
+  const year = d.getFullYear()
+  return `${day}/${month}/${year}`
 }
 
 function formatTimeRange(startIso, endIso) {
@@ -58,17 +53,17 @@ function formatTimeRange(startIso, endIso) {
   return `${start} – ${end}`
 }
 
-function PlayerHome({ lang = 'az', onLogout }) {
+function PlayerHome({ userId = 6, lang = 'az', onLangChange, onLogout }) {
   const [activeTab, setActiveTab] = useState('home')
   const [invoiceList, setInvoiceList] = useState(initialInvoices)
   const [paymentList, setPaymentList] = useState(initialPayments)
 
   const t = PLAYER_HOME_COPY[lang] || PLAYER_HOME_COPY.az
 
-  // Demo futbolçu (demoData.js: user_id 6 -> Kənan Əhmədov)
+  // Demo futbolçu (demoData.js: giriş yapan userId-yə uyğun oyunçu)
   const player = useMemo(
-    () => players.find((p) => p.user_id === 6) || players[0],
-    []
+    () => players.find((p) => p.user_id === userId) || players.find((p) => p.user_id === 6) || players[0],
+    [userId]
   )
   const team = useMemo(
     () => teams.find((tm) => tm.id === player.team_id),
@@ -182,38 +177,16 @@ function PlayerHome({ lang = 'az', onLogout }) {
 
   return (
     <div className="player-home">
-      {/* Top Player Header */}
-      <header className="player-header">
-        <div className="player-header-left">
-          <div className="player-avatar">{getInitials(player.full_name)}</div>
-          <div>
-            <h1 className="player-name">{player.full_name}</h1>
-            <p className="player-meta">
-              {team?.name} · {t.coachLabel}: {trainerName}
-            </p>
-          </div>
-        </div>
-
-        <div className="player-header-actions">
-          <button
-            type="button"
-            aria-label={t.notificationsAria}
-            className="player-icon-btn"
-          >
-            <span className="material-symbols-outlined">notifications</span>
-            {currentDebt > 0 && <span className="player-notify-dot" aria-hidden="true" />}
-          </button>
-
-          <button
-            type="button"
-            aria-label={t.logoutAria}
-            onClick={onLogout}
-            className="player-icon-btn"
-          >
-            <span className="material-symbols-outlined">logout</span>
-          </button>
-        </div>
-      </header>
+      <PlayerHeader
+        fullName={player.full_name}
+        subtitle={`${team?.name} · ${t.coachLabel}: ${trainerName}`}
+        hasNotification={currentDebt > 0}
+        notificationsAria={t.notificationsAria}
+        logoutAria={t.logoutAria}
+        lang={lang}
+        onLangChange={onLangChange}
+        onLogout={onLogout}
+      />
 
       {/* Main Content */}
       <main className="player-main">
@@ -221,9 +194,8 @@ function PlayerHome({ lang = 'az', onLogout }) {
           <>
             {/* Debt / Subscription Card */}
             <section
-              className={`player-debt-card ${
-                currentDebt === 0 ? 'player-debt-card--paid' : ''
-              }`}
+              className={`player-debt-card ${currentDebt === 0 ? 'player-debt-card--paid' : ''
+                }`}
             >
               <div className="player-debt-top">
                 <div>
@@ -252,7 +224,7 @@ function PlayerHome({ lang = 'az', onLogout }) {
             </section>
 
             {/* Növbəti məşq card */}
-            <section className="player-info-card">
+            <section className="player-info-card player-info-card--training">
               <div className="player-info-header">
                 <span className="player-info-type">
                   <span className="material-symbols-outlined player-icon-success" aria-hidden="true">
@@ -268,28 +240,38 @@ function PlayerHome({ lang = 'az', onLogout }) {
               </div>
 
               {nextTraining ? (
-                <div className="player-info-body">
-                  <h3 className="player-info-title">{t.trainingTitle}</h3>
-                  <div className="player-info-meta">
-                    <span className="player-meta-item">
-                      <span className="material-symbols-outlined" aria-hidden="true">
-                        calendar_today
+                <div className="player-info-content">
+                  <div className="player-info-body">
+                    <h3 className="player-info-title">{t.trainingTitle}</h3>
+                    <div className="player-info-meta">
+                      <span className="player-meta-item">
+                        <span className="material-symbols-outlined" aria-hidden="true">
+                          calendar_today
+                        </span>
+                        <span>{formatShortDate(nextTraining.start_time)}</span>
                       </span>
-                      <span>{formatShortDate(nextTraining.start_time)}</span>
-                    </span>
-                    <span className="player-meta-item">
-                      <span className="material-symbols-outlined" aria-hidden="true">
-                        schedule
+                      <span className="player-meta-item">
+                        <span className="material-symbols-outlined" aria-hidden="true">
+                          schedule
+                        </span>
+                        <span>{formatTimeRange(nextTraining.start_time, nextTraining.end_time)}</span>
                       </span>
-                      <span>{formatTimeRange(nextTraining.start_time, nextTraining.end_time)}</span>
-                    </span>
-                    <span className="player-meta-item">
-                      <span className="material-symbols-outlined" aria-hidden="true">
-                        location_on
+                      <span className="player-meta-item">
+                        <span className="material-symbols-outlined" aria-hidden="true">
+                          location_on
+                        </span>
+                        <span>{nextTraining.location}</span>
                       </span>
-                      <span>{nextTraining.location}</span>
-                    </span>
+                    </div>
                   </div>
+                  <KitBadges
+                    jerseyColor={nextTraining.jersey_color}
+                    jerseyHex={nextTraining.jersey_hex}
+                    shortsColor={nextTraining.shorts_color}
+                    shortsHex={nextTraining.shorts_hex}
+                    jerseyLabel={t.jerseyLabel}
+                    shortsLabel={t.shortsLabel}
+                  />
                 </div>
               ) : (
                 <p className="player-empty-text">{t.noTraining}</p>
@@ -297,7 +279,7 @@ function PlayerHome({ lang = 'az', onLogout }) {
             </section>
 
             {/* Növbəti oyun card */}
-            <section className="player-info-card">
+            <section className="player-info-card player-info-card--match">
               <div className="player-info-header">
                 <span className="player-info-type">
                   <span className="material-symbols-outlined player-icon-primary" aria-hidden="true">
@@ -313,30 +295,40 @@ function PlayerHome({ lang = 'az', onLogout }) {
               </div>
 
               {nextMatch ? (
-                <div className="player-info-body">
-                  <h3 className="player-info-title">
-                    {team?.name} vs {nextMatch.opponent}
-                  </h3>
-                  <div className="player-info-meta">
-                    <span className="player-meta-item">
-                      <span className="material-symbols-outlined" aria-hidden="true">
-                        calendar_today
+                <div className="player-info-content">
+                  <div className="player-info-body">
+                    <h3 className="player-info-title">
+                      {team?.name} vs {nextMatch.opponent}
+                    </h3>
+                    <div className="player-info-meta">
+                      <span className="player-meta-item">
+                        <span className="material-symbols-outlined" aria-hidden="true">
+                          calendar_today
+                        </span>
+                        <span>{formatShortDate(nextMatch.match_time)}</span>
                       </span>
-                      <span>{formatShortDate(nextMatch.match_time)}</span>
-                    </span>
-                    <span className="player-meta-item">
-                      <span className="material-symbols-outlined" aria-hidden="true">
-                        schedule
+                      <span className="player-meta-item">
+                        <span className="material-symbols-outlined" aria-hidden="true">
+                          schedule
+                        </span>
+                        <span>{formatTimeRange(nextMatch.match_time)}</span>
                       </span>
-                      <span>{formatTimeRange(nextMatch.match_time)}</span>
-                    </span>
-                    <span className="player-meta-item">
-                      <span className="material-symbols-outlined" aria-hidden="true">
-                        stadium
+                      <span className="player-meta-item">
+                        <span className="material-symbols-outlined" aria-hidden="true">
+                          stadium
+                        </span>
+                        <span>{nextMatch.location}</span>
                       </span>
-                      <span>{nextMatch.location}</span>
-                    </span>
+                    </div>
                   </div>
+                  <KitBadges
+                    jerseyColor={nextMatch.jersey_color}
+                    jerseyHex={nextMatch.jersey_hex}
+                    shortsColor={nextMatch.shorts_color}
+                    shortsHex={nextMatch.shorts_hex}
+                    jerseyLabel={t.jerseyLabel}
+                    shortsLabel={t.shortsLabel}
+                  />
                 </div>
               ) : (
                 <p className="player-empty-text">{t.noMatch}</p>
@@ -384,30 +376,12 @@ function PlayerHome({ lang = 'az', onLogout }) {
         )}
       </main>
 
-      {/* Bottom Tab Bar (5 Tabs) */}
-      <nav className="player-bottom-nav" aria-label="Mobil naviqasiya">
-        {TABS.map((tab) => {
-          const isActive = activeTab === tab.id
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={`player-nav-item ${isActive ? 'player-nav-item--active' : ''}`}
-            >
-              <span
-                className={`material-symbols-outlined player-nav-icon ${
-                  isActive ? 'player-nav-icon--filled' : ''
-                }`}
-                aria-hidden="true"
-              >
-                {tab.icon}
-              </span>
-              <span className="player-nav-label">{t.tabs[tab.id]}</span>
-            </button>
-          )
-        })}
-      </nav>
+      <BottomNav
+        tabs={TABS}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        labels={t.tabs}
+      />
     </div>
   )
 }

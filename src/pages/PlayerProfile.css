@@ -100,6 +100,18 @@
     background-color: #F6F7F9;
 }
 
+.pprof-eq-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.pprof-eq-left .player-kit-svg {
+    width: 28px;
+    height: 28px;
+}
+
 .pprof-eq-name {
     font-size: 13px;
     font-weight: 600;

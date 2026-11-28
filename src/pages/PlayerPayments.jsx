@@ -1,19 +1,15 @@
 import './PlayerPayments.css'
 
 function formatPeriod(periodStr) {
-  const date = new Date(periodStr)
-  return date.toLocaleDateString('az-AZ', {
-    month: 'long',
-    year: 'numeric',
-  })
+  return formatDate(periodStr)
 }
 
 function formatDate(dateStr) {
-  return new Date(dateStr).toLocaleDateString('az-AZ', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-  })
+  const d = new Date(dateStr)
+  const day = String(d.getDate()).padStart(2, '0')
+  const month = String(d.getMonth() + 1).padStart(2, '0')
+  const year = d.getFullYear()
+  return `${day}/${month}/${year}`
 }
 
 function PlayerPayments({ invoices, payments, onPayInvoice, t }) {
@@ -29,7 +25,7 @@ function PlayerPayments({ invoices, payments, onPayInvoice, t }) {
       <div className="ppay-summary-grid">
         <div className="ppay-stat-card">
           <span className="ppay-stat-label">{t.payments.totalPaid}</span>
-          <strong className="ppay-stat-value ppay-stat-value--success">{totalPaid} ₼</strong>
+          <strong className="ppay-stat-value ppay-stat-value--success">{totalPaid} ₾</strong>
         </div>
         <div className="ppay-stat-card">
           <span className="ppay-stat-label">{t.payments.currentDebt}</span>
@@ -38,7 +34,7 @@ function PlayerPayments({ invoices, payments, onPayInvoice, t }) {
               totalDebt > 0 ? 'ppay-stat-value--error' : 'ppay-stat-value--neutral'
             }`}
           >
-            {totalDebt} ₼
+            {totalDebt} ₾
           </strong>
         </div>
       </div>
@@ -58,7 +54,7 @@ function PlayerPayments({ invoices, payments, onPayInvoice, t }) {
                     </p>
                   </div>
                   <div className="ppay-item-right">
-                    <span className="ppay-amount">{inv.amount} ₼</span>
+                    <span className="ppay-amount">{inv.amount} ₾</span>
                     <span
                       className={`ppay-status-chip ${
                         isPaid ? 'ppay-status-chip--paid' : 'ppay-status-chip--overdue'
@@ -103,7 +99,7 @@ function PlayerPayments({ invoices, payments, onPayInvoice, t }) {
                     </p>
                   </div>
                   <div className="ppay-item-right">
-                    <span className="ppay-amount">{pay.amount} ₼</span>
+                    <span className="ppay-amount">{pay.amount} ₾</span>
                     <span className="ppay-status-chip ppay-status-chip--paid">
                       {t.statusMap.paid}
                     </span>

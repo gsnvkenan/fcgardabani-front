@@ -1,13 +1,13 @@
 import { useState } from 'react'
+import { KitBadges } from '../components/KitBadges'
 import './PlayerSchedule.css'
 
 function formatDate(iso) {
-  const date = new Date(iso)
-  return date.toLocaleDateString('az-AZ', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  })
+  const d = new Date(iso)
+  const day = String(d.getDate()).padStart(2, '0')
+  const month = String(d.getMonth() + 1).padStart(2, '0')
+  const year = d.getFullYear()
+  return `${day}/${month}/${year}`
 }
 
 function formatTimeRange(startIso, endIso) {
@@ -41,6 +41,10 @@ function PlayerSchedule({ trainings, matches, teamName, t }) {
           location: item.location,
           status: item.status,
           badge: t.statusMap[item.status] || item.status,
+          jerseyColor: item.jersey_color,
+          jerseyHex: item.jersey_hex,
+          shortsColor: item.shorts_color,
+          shortsHex: item.shorts_hex,
         }))),
     ...(filter === 'trainings'
       ? []
@@ -54,6 +58,10 @@ function PlayerSchedule({ trainings, matches, teamName, t }) {
           location: item.location,
           status: item.status,
           badge: t.matchTypeMap[item.type] || item.type,
+          jerseyColor: item.jersey_color,
+          jerseyHex: item.jersey_hex,
+          shortsColor: item.shorts_color,
+          shortsHex: item.shorts_hex,
         }))),
   ].sort((a, b) => b.sortTime - a.sortTime)
 
@@ -86,7 +94,14 @@ function PlayerSchedule({ trainings, matches, teamName, t }) {
       ) : (
         <div className="psched-list">
           {combined.map((item) => (
-            <article key={item.id} className="player-info-card">
+            <article
+              key={item.id}
+              className={`player-info-card ${
+                item.kind === 'match'
+                  ? 'player-info-card--match'
+                  : 'player-info-card--training'
+              }`}
+            >
               <div className="player-info-header">
                 <span className="player-info-type">
                   <span
@@ -112,28 +127,38 @@ function PlayerSchedule({ trainings, matches, teamName, t }) {
                 </span>
               </div>
 
-              <div>
-                <h3 className="player-info-title">{item.title}</h3>
-                <div className="player-info-meta">
-                  <span className="player-meta-item">
-                    <span className="material-symbols-outlined" aria-hidden="true">
-                      calendar_today
+              <div className="player-info-content">
+                <div className="player-info-body">
+                  <h3 className="player-info-title">{item.title}</h3>
+                  <div className="player-info-meta">
+                    <span className="player-meta-item">
+                      <span className="material-symbols-outlined" aria-hidden="true">
+                        calendar_today
+                      </span>
+                      <span>{item.date}</span>
                     </span>
-                    <span>{item.date}</span>
-                  </span>
-                  <span className="player-meta-item">
-                    <span className="material-symbols-outlined" aria-hidden="true">
-                      schedule
+                    <span className="player-meta-item">
+                      <span className="material-symbols-outlined" aria-hidden="true">
+                        schedule
+                      </span>
+                      <span>{item.time}</span>
                     </span>
-                    <span>{item.time}</span>
-                  </span>
-                  <span className="player-meta-item">
-                    <span className="material-symbols-outlined" aria-hidden="true">
-                      location_on
+                    <span className="player-meta-item">
+                      <span className="material-symbols-outlined" aria-hidden="true">
+                        location_on
+                      </span>
+                      <span>{item.location}</span>
                     </span>
-                    <span>{item.location}</span>
-                  </span>
+                  </div>
                 </div>
+                <KitBadges
+                  jerseyColor={item.jerseyColor}
+                  jerseyHex={item.jerseyHex}
+                  shortsColor={item.shortsColor}
+                  shortsHex={item.shortsHex}
+                  jerseyLabel={t.jerseyLabel}
+                  shortsLabel={t.shortsLabel}
+                />
               </div>
             </article>
           ))}

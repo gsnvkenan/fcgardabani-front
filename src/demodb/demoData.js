@@ -41,7 +41,7 @@ export const players = [
   { id: 3, user_id: null, team_id: 1, full_name: "Elvin Quliyev", birth_date: "2016-11-02", phone: null, parent_name: "Fuad Quliyev", parent_phone: "+994553334455", status: "active", registered_at: "2025-09-02T11:00:00Z" },
   { id: 4, user_id: null, team_id: 1, full_name: "Rüstəm Məmmədov", birth_date: "2015-12-30", phone: null, parent_name: "Elnur Məmmədov", parent_phone: "+994704445566", status: "active", registered_at: "2026-01-15T11:00:00Z" },
   // U12 Qartallar
-  { id: 5, user_id: 6, team_id: 2, full_name: "Kənan Əhmədov", birth_date: "2013-05-18", phone: "+994772000006", parent_name: "Aydın Əhmədov", parent_phone: "+994775556677", status: "active", registered_at: "2025-09-02T12:00:00Z" },
+  { id: 5, user_id: 6, team_id: 2, full_name: "Kenan Gasanov", birth_date: "2003-01-01", phone: "+995568010203", parent_name: "g", parent_phone: "+995568112233", status: "active", registered_at: "2025-09-02T12:00:00Z" },
   { id: 6, user_id: null, team_id: 2, full_name: "Orxan Bağırov", birth_date: "2014-02-09", phone: null, parent_name: "Ramil Bağırov", parent_phone: "+994506667788", status: "injured", registered_at: "2025-09-02T12:15:00Z" },
   { id: 7, user_id: 7, team_id: 2, full_name: "Emin Səfərov", birth_date: "2013-09-25", phone: "+994502000007", parent_name: "Zaur Səfərov", parent_phone: "+994517778899", status: "active", registered_at: "2025-09-02T12:30:00Z" },
   { id: 8, user_id: null, team_id: 2, full_name: "Ülvi Nəsirov", birth_date: "2014-08-14", phone: null, parent_name: "Natiq Nəsirov", parent_phone: "+994558889900", status: "active", registered_at: "2025-09-05T12:00:00Z" },
@@ -69,13 +69,14 @@ export const player_team_history = [
 ];
 
 export const trainings = [
-  { id: 1, team_id: 1, created_by: 2, start_time: "2026-11-17T16:00:00Z", end_time: "2026-11-17T17:30:00Z", location: "Nərimanov Klub Stadionu, Bakı", status: "completed", created_at: "2026-11-10T09:00:00Z" },
-  { id: 2, team_id: 2, created_by: 3, start_time: "2026-11-18T17:00:00Z", end_time: "2026-11-18T18:30:00Z", location: "Yasamal Mini Stadionu, Bakı", status: "completed", created_at: "2026-11-10T09:05:00Z" },
-  { id: 3, team_id: 3, created_by: 4, start_time: "2026-11-19T18:00:00Z", end_time: "2026-11-19T19:30:00Z", location: "Nərimanov Klub Stadionu, Bakı", status: "completed", created_at: "2026-11-10T09:10:00Z" },
-  { id: 4, team_id: 1, created_by: 2, start_time: "2026-11-24T16:00:00Z", end_time: "2026-11-24T17:30:00Z", location: "Nərimanov Klub Stadionu, Bakı", status: "cancelled", created_at: "2026-11-17T09:00:00Z" },
-  { id: 5, team_id: 1, created_by: 2, start_time: "2026-12-01T16:00:00Z", end_time: "2026-12-01T17:30:00Z", location: "Nərimanov Klub Stadionu, Bakı", status: "scheduled", created_at: "2026-11-24T09:00:00Z" },
-  { id: 6, team_id: 2, created_by: 3, start_time: "2026-12-02T17:00:00Z", end_time: "2026-12-02T18:30:00Z", location: "Yasamal Mini Stadionu, Bakı", status: "scheduled", created_at: "2026-11-24T09:05:00Z" },
-  { id: 7, team_id: 3, created_by: 4, start_time: "2026-12-03T18:00:00Z", end_time: "2026-12-03T19:30:00Z", location: "Nərimanov Klub Stadionu, Bakı", status: "scheduled", created_at: "2026-11-24T09:10:00Z" },
+  { id: 1, team_id: 1, created_by: 2, start_time: "2026-11-17T16:00:00Z", end_time: "2026-11-17T17:30:00Z", location: "Gardabani Stadionu, Gardabani", status: "completed", jersey_color: "Qırmızı", jersey_hex: "#D62828", shorts_color: "Qara", shorts_hex: "#1B1F24", created_at: "2026-11-10T09:00:00Z" },
+  { id: 2, team_id: 1, created_by: 3, start_time: "2026-11-18T17:00:00Z", end_time: "2026-11-18T18:30:00Z", location: "Gardabani Stadionu, Gardabani", status: "completed", jersey_color: "Ağ", jersey_hex: "#FFFFFF", shorts_color: "Qırmızı", shorts_hex: "#D62828", created_at: "2026-11-10T09:05:00Z" },
+  { id: 3, team_id: 3, created_by: 4, start_time: "2026-11-19T18:00:00Z", end_time: "2026-11-19T19:30:00Z", location: "Gardabani Stadionu, Gardabani", status: "completed", jersey_color: "Qara", jersey_hex: "#1B1F24", shorts_color: "Qara", shorts_hex: "#1B1F24", created_at: "2026-11-10T09:10:00Z" },
+  { id: 4, team_id: 1, created_by: 2, start_time: "2026-11-24T16:00:00Z", end_time: "2026-11-24T17:30:00Z", location: "Gardabani Stadionu, Gardabani", status: "cancelled", jersey_color: "Qırmızı", jersey_hex: "#D62828", shorts_color: "Ağ", shorts_hex: "#FFFFFF", created_at: "2026-11-17T09:00:00Z" },
+  { id: 5, team_id: 3, created_by: 2, start_time: "2026-12-01T16:00:00Z", end_time: "2026-12-01T17:30:00Z", location: "Gardabani Stadionu, Gardabani", status: "scheduled", jersey_color: "Qırmızı", jersey_hex: "#D62828", shorts_color: "Qara", shorts_hex: "#1B1F24", created_at: "2026-11-24T09:00:00Z" },
+  { id: 6, team_id: 2, created_by: 3, start_time: "2026-12-02T17:00:00Z", end_time: "2026-12-02T18:30:00Z", location: "Gardabani Stadionu, Gardabani", status: "scheduled", jersey_color: "Qırmızı", jersey_hex: "#D62828", shorts_color: "Ağ", shorts_hex: "#FFFFFF", created_at: "2026-11-24T09:05:00Z" },
+  { id: 7, team_id: 3, created_by: 4, start_time: "2026-12-03T18:00:00Z", end_time: "2026-12-03T19:30:00Z", location: "Gardabani Stadionu, Gardabani", status: "scheduled", jersey_color: "Göy", jersey_hex: "#1D4ED8", shorts_color: "Ağ", shorts_hex: "#FFFFFF", created_at: "2026-11-24T09:10:00Z" },
+  { id: 8, team_id: 2, created_by: 3, start_time: "2026-12-05T17:00:00Z", end_time: "2026-12-05T18:30:00Z", location: "Gardabani Stadionu, Gardabani", status: "scheduled", jersey_color: "Qara", jersey_hex: "#1B1F24", shorts_color: "Qırmızı", shorts_hex: "#D62828", created_at: "2026-11-26T09:00:00Z" },
 ];
 
 export const training_attendance = [
@@ -97,10 +98,11 @@ export const training_attendance = [
 ];
 
 export const matches = [
-  { id: 1, team_id: 2, created_by: 3, opponent: "Sabah Akademiyası", match_time: "2026-11-21T12:00:00Z", location: "Yasamal Mini Stadionu, Bakı", type: "friendly", status: "completed", created_at: "2026-11-10T10:00:00Z" },
-  { id: 2, team_id: 3, created_by: 4, opponent: "Qarabağ Gənclər", match_time: "2026-11-22T14:00:00Z", location: "Nərimanov Klub Stadionu, Bakı", type: "league", status: "completed", created_at: "2026-11-10T10:10:00Z" },
-  { id: 3, team_id: 1, created_by: 2, opponent: "Zirə FK Uşaq Məktəbi", match_time: "2026-12-06T11:00:00Z", location: "Zirə Stadionu, Bakı", type: "friendly", status: "scheduled", created_at: "2026-11-24T10:00:00Z" },
-  { id: 4, team_id: 3, created_by: 4, opponent: "Kəpəz Gənclər", match_time: "2026-12-13T14:00:00Z", location: "Nərimanov Klub Stadionu, Bakı", type: "league", status: "scheduled", created_at: "2026-11-24T10:10:00Z" },
+  { id: 1, team_id: 2, created_by: 3, opponent: "Sabah Akademiyası", match_time: "2026-11-21T12:00:00Z", location: "Gardabani Stadionu, Gardabani", type: "friendly", status: "completed", jersey_color: "Ağ", jersey_hex: "#FFFFFF", shorts_color: "Qara", shorts_hex: "#1B1F24", created_at: "2026-11-10T10:00:00Z" },
+  { id: 2, team_id: 3, created_by: 4, opponent: "Qarabağ Gənclər", match_time: "2026-11-22T14:00:00Z", location: "Gardabani Stadionu, Gardabani", type: "league", status: "completed", jersey_color: "Qırmızı", jersey_hex: "#D62828", shorts_color: "Qırmızı", shorts_hex: "#D62828", created_at: "2026-11-10T10:10:00Z" },
+  { id: 3, team_id: 1, created_by: 2, opponent: "Zirə FK Uşaq Məktəbi", match_time: "2026-12-06T11:00:00Z", location: "Gardabani Stadionu, Gardabani", type: "friendly", status: "scheduled", jersey_color: "Qırmızı", jersey_hex: "#D62828", shorts_color: "Ağ", shorts_hex: "#FFFFFF", created_at: "2026-11-24T10:00:00Z" },
+  { id: 4, team_id: 3, created_by: 4, opponent: "Kəpəz Gənclər", match_time: "2026-12-13T14:00:00Z", location: "Gardabani Stadionu, Gardabani", type: "league", status: "scheduled", jersey_color: "Ağ", jersey_hex: "#FFFFFF", shorts_color: "Qırmızı", shorts_hex: "#D62828", created_at: "2026-11-24T10:10:00Z" },
+  { id: 5, team_id: 2, created_by: 3, opponent: "Neftçi U-12", match_time: "2026-12-07T15:00:00Z", location: "Gardabani Stadionu, Gardabani", type: "league", status: "scheduled", jersey_color: "Qırmızı", jersey_hex: "#D62828", shorts_color: "Ağ", shorts_hex: "#FFFFFF", created_at: "2026-11-26T10:00:00Z" },
 ];
 
 export const match_squad = [
@@ -146,6 +148,8 @@ export const invoices = [
   { id: 22, player_id: 10, team_id: 3, period: "2026-11-01", amount: 60.0, due_date: "2026-11-10", status: "paid", created_at: "2026-11-01T06:00:00Z" },
   { id: 23, player_id: 11, team_id: 3, period: "2026-11-01", amount: 60.0, due_date: "2026-11-10", status: "overdue", created_at: "2026-11-01T06:00:00Z" },
   { id: 24, player_id: 12, team_id: 3, period: "2026-11-01", amount: 60.0, due_date: "2026-11-10", status: "paid", created_at: "2026-11-01T06:00:00Z" },
+  // Dekabr 2026 (player_id: 5 üçün əlavə invoys)
+  { id: 25, player_id: 5, team_id: 2, period: "2026-12-01", amount: 50.0, due_date: "2026-12-10", status: "overdue", created_at: "2026-12-01T06:00:00Z" },
 ];
 
 // Nağd pul təhvilləri: məşqçi (trainers.id) → klub (confirmed_by = users.id)
@@ -192,12 +196,12 @@ export const online_transactions = [
 ];
 
 export const equipment = [
-  { id: 1, name: "Məşq forması", category: "forma", size: "S", stock_quantity: 14 },
-  { id: 2, name: "Məşq forması", category: "forma", size: "M", stock_quantity: 22 },
-  { id: 3, name: "Məşq forması", category: "forma", size: "L", stock_quantity: 9 },
-  { id: 4, name: "Şort", category: "forma", size: "M", stock_quantity: 18 },
-  { id: 5, name: "Futbol topu №4", category: "inventar", size: "4", stock_quantity: 30 },
-  { id: 6, name: "Qoruyucu qalxan", category: "qoruyucu", size: "M", stock_quantity: 12 },
+  { id: 1, name: "Məşq forması", category: "forma", size: "S", color: "Qırmızı", color_hex: "#D62828", stock_quantity: 14 },
+  { id: 2, name: "Məşq forması", category: "forma", size: "M", color: "Qırmızı", color_hex: "#D62828", stock_quantity: 22 },
+  { id: 3, name: "Məşq forması", category: "forma", size: "L", color: "Ağ", color_hex: "#FFFFFF", stock_quantity: 9 },
+  { id: 4, name: "Şort", category: "forma", size: "M", color: "Qara", color_hex: "#1B1F24", stock_quantity: 18 },
+  { id: 5, name: "Futbol topu №4", category: "inventar", size: "4", color: "Ağ / Qara", color_hex: "#FFFFFF", stock_quantity: 30 },
+  { id: 6, name: "Qoruyucu qalxan", category: "qoruyucu", size: "M", color: "Qırmızı", color_hex: "#D62828", stock_quantity: 12 },
 ];
 
 export const equipment_assignments = [
@@ -209,6 +213,8 @@ export const equipment_assignments = [
   { id: 6, player_id: 10, equipment_id: 6, issued_by: 4, quantity: 1, status: "returned", issued_at: "2025-09-05", returned_at: "2026-06-20" },
   { id: 7, player_id: 11, equipment_id: 4, issued_by: 4, quantity: 2, status: "issued", issued_at: "2026-02-10", returned_at: null },
   { id: 8, player_id: 4, equipment_id: 1, issued_by: 2, quantity: 1, status: "issued", issued_at: "2026-01-16", returned_at: null },
+  { id: 9, player_id: 5, equipment_id: 4, issued_by: 3, quantity: 1, status: "issued", issued_at: "2026-09-10", returned_at: null },
+  { id: 10, player_id: 5, equipment_id: 6, issued_by: 3, quantity: 1, status: "issued", issued_at: "2026-10-01", returned_at: null },
 ];
 
 export const audit_log = [

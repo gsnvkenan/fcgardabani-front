@@ -1,0 +1,117 @@
+.lang {
+    position: relative;
+    z-index: 30;
+}
+
+.lang-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 30px;
+    background-color: rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(6px);
+    color: #FFFFFF;
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+
+.lang-trigger:hover {
+    background-color: rgba(0, 0, 0, 0.38);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.lang-trigger--light {
+    background-color: #F6F7F9;
+    border-color: #E3E6EA;
+    color: #1B1F24;
+    backdrop-filter: none;
+}
+
+.lang-trigger--light:hover {
+    background-color: #ECEFF3;
+    border-color: #CBD1D8;
+}
+
+.lang-trigger--compact {
+    height: 40px;
+    padding: 0 10px;
+    gap: 4px;
+}
+
+.lang-flag {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+
+.lang-chevron {
+    font-size: 18px;
+    transition: transform 120ms ease-out;
+}
+
+.lang-chevron--open {
+    transform: rotate(180deg);
+}
+
+.lang-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 164px;
+    padding: 6px;
+    margin: 0;
+    list-style: none;
+    background-color: #FFFFFF;
+    border: 1px solid #E3E6EA;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(27, 31, 36, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.lang-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #1B1F24;
+    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 120ms ease-out;
+}
+
+.lang-option:hover {
+    background-color: #F6F7F9;
+}
+
+.lang-option--active {
+    background-color: #FFEDEA;
+    color: #93000D;
+    font-weight: 600;
+}
+
+.lang-option-label {
+    flex: 1;
+}
+
+.lang-check {
+    font-size: 16px;
+    color: #D62828;
+}

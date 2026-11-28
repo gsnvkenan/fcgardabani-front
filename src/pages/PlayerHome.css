@@ -8,97 +8,6 @@
     padding-bottom: 80px;
 }
 
-/* Top Player Header */
-.player-header {
-    background-color: #FFFFFF;
-    border-bottom: 1px solid #E3E6EA;
-    padding: 14px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    position: sticky;
-    top: 0;
-    z-index: 20;
-}
-
-.player-header-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.player-avatar {
-    width: 44px;
-    height: 44px;
-    border-radius: 9999px;
-    background-color: #D62828;
-    color: #FFFFFF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
-    font-size: 16px;
-    font-weight: 600;
-    flex-shrink: 0;
-}
-
-.player-name {
-    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.25;
-    color: #1B1F24;
-}
-
-.player-meta {
-    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 16px;
-    color: #5C6470;
-    margin-top: 2px;
-}
-
-.player-header-actions {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.player-icon-btn {
-    position: relative;
-    width: 40px;
-    height: 40px;
-    border-radius: 9999px;
-    border: none;
-    background-color: #F6F7F9;
-    color: #1B1F24;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background-color 120ms ease-out;
-}
-
-.player-icon-btn:hover {
-    background-color: #ECEFF3;
-}
-
-.player-icon-btn .material-symbols-outlined {
-    font-size: 20px;
-}
-
-.player-notify-dot {
-    position: absolute;
-    top: 8px;
-    right: 10px;
-    width: 8px;
-    height: 8px;
-    border-radius: 9999px;
-    background-color: #D62828;
-}
-
 /* Main Content */
 .player-main {
     width: 100%;
@@ -205,12 +114,20 @@
 .player-info-card {
     background-color: #FFFFFF;
     border-radius: 12px;
-    border: 1px solid #E3E6EA;
+    border: 1.5px solid #E3E6EA;
     padding: 16px;
     box-shadow: 0 2px 8px rgba(27, 31, 36, 0.04);
     display: flex;
     flex-direction: column;
     gap: 12px;
+}
+
+.player-info-card--training {
+    border-color: #2E9E5B;
+}
+
+.player-info-card--match {
+    border-color: #D62828;
 }
 
 .player-info-header {
@@ -292,58 +209,46 @@
     font-size: 16px;
 }
 
-/* Bottom Tab Bar */
-.player-bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 64px;
-    background-color: #FFFFFF;
-    border-top: 1px solid #E3E6EA;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    z-index: 30;
-}
-
-.player-nav-item {
-    border: none;
-    background: transparent;
+/* Kit Colors (Forma & Şort on right side) */
+.player-info-content {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 2px;
-    color: #5C6470;
-    cursor: pointer;
-    padding: 4px 2px;
-    transition: color 120ms ease-out;
+    justify-content: space-between;
+    gap: 14px;
 }
 
-.player-nav-item--active {
-    color: #D62828;
+.player-info-body {
+    flex: 1;
+    min-width: 0;
 }
 
-.player-nav-icon {
-    font-size: 22px;
+.player-kit-side {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background-color: #F6F7F9;
+    border: 1px solid #E3E6EA;
 }
 
-.player-nav-icon--filled {
-    font-variation-settings: 'FILL' 1;
+.player-kit-svg {
+    display: block;
+    flex-shrink: 0;
 }
 
-.player-nav-label {
-    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 14px;
+.player-kit-svg--jersey {
+    width: 36px;
+    height: 36px;
+}
+
+.player-kit-svg--shorts {
+    width: 32px;
+    height: 32px;
 }
 
 @media (min-width: 768px) {
-    .player-header {
-        padding: 16px 32px;
-    }
-
     .player-main {
         padding: 24px;
         gap: 20px;

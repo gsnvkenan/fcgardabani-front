@@ -1,11 +1,11 @@
 import './PlayerAttendance.css'
 
 function formatDate(iso) {
-  return new Date(iso).toLocaleDateString('az-AZ', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  })
+  const d = new Date(iso)
+  const day = String(d.getDate()).padStart(2, '0')
+  const month = String(d.getMonth() + 1).padStart(2, '0')
+  const year = d.getFullYear()
+  return `${day}/${month}/${year}`
 }
 
 function PlayerAttendance({ trainingRecords, matchRecords, teamName, t }) {
@@ -52,9 +52,8 @@ function PlayerAttendance({ trainingRecords, matchRecords, teamName, t }) {
                 </div>
               </div>
               <span
-                className={`patt-badge ${
-                  rec.present ? 'patt-badge--present' : 'patt-badge--absent'
-                }`}
+                className={`patt-badge ${rec.present ? 'patt-badge--present' : 'patt-badge--absent'
+                  }`}
               >
                 {rec.present ? t.attendance.present : t.attendance.absent}
               </span>
@@ -78,9 +77,8 @@ function PlayerAttendance({ trainingRecords, matchRecords, teamName, t }) {
                 </div>
               </div>
               <span
-                className={`patt-badge ${
-                  rec.attended ? 'patt-badge--present' : 'patt-badge--absent'
-                }`}
+                className={`patt-badge ${rec.attended ? 'patt-badge--present' : 'patt-badge--absent'
+                  }`}
               >
                 {rec.attended ? t.attendance.present : t.attendance.absent}
               </span>
