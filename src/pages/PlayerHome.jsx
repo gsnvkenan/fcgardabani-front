@@ -232,13 +232,9 @@ function PlayerHome({ userId = 6, lang = 'az', onLangChange, onLogout }) {
     <div className="player-home">
       <PlayerHeader
         fullName={player.full_name}
-        subtitle={`${team?.name} · ${t.coachLabel}: ${trainerName}`}
-        hasNotification={currentDebt > 0}
-        notificationsAria={t.notificationsAria}
-        logoutAria={t.logoutAria}
+        subtitle={team?.name || ''}
         lang={lang}
         onLangChange={onLangChange}
-        onLogout={onLogout}
       />
 
       {/* Main Content */}

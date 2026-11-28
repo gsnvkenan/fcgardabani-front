@@ -1,4 +1,7 @@
 .player-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
     background:
         linear-gradient(135deg, rgba(22, 26, 31, 0.02) 0%, rgba(22, 26, 31, 0.58) 100%),
         url(../assets/headerbg.jpg);
@@ -6,60 +9,20 @@
     background-position: center;
     background-repeat: no-repeat;
     border-bottom: 2px solid #A61B1B;
-    padding: 12px 16px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    box-shadow: 0 4px 14px rgba(17, 24, 39, 0.16);
-}
-
-.player-header-top {
+    box-shadow: 0 4px 12px rgba(17, 24, 39, 0.16);
+    padding: 12px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-}
-
-.player-header-club {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.player-header-crest {
-    width: 28px;
-    height: 28px;
-    border-radius: 4px;
-    background-color: #FFFFFF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.player-header-crest svg {
-    width: 20px;
-    height: 20px;
-}
-
-.player-header-club-name {
-    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: #FFFFFF;
+    gap: 12px;
 }
 
 .player-header-left {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
     min-width: 0;
+    flex: 1;
 }
 
 .player-header-info {
@@ -114,81 +77,29 @@
 .player-header-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
     flex-shrink: 0;
 }
 
 .player-header .lang-trigger--light {
-    height: 34px;
+    height: 36px;
     border-radius: 4px;
-    background-color: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.16);
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
     color: #FFFFFF;
 }
 
 .player-header .lang-trigger--light:hover {
-    background-color: rgba(255, 255, 255, 0.15);
-    border-color: rgba(255, 255, 255, 0.28);
-}
-
-.player-icon-btn {
-    position: relative;
-    width: 34px;
-    height: 34px;
-    border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #FFFFFF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background-color 120ms ease-out, border-color 120ms ease-out;
-}
-
-.player-icon-btn:hover {
-    background-color: rgba(255, 255, 255, 0.15);
-    border-color: rgba(255, 255, 255, 0.28);
-}
-
-.player-icon-btn .material-symbols-outlined {
-    font-size: 19px;
-}
-
-.player-notify-dot {
-    position: absolute;
-    top: 6px;
-    right: 7px;
-    width: 7px;
-    height: 7px;
-    border-radius: 9999px;
-    background-color: #EF4444;
+    background-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.32);
 }
 
 @media (min-width: 1024px) {
     .player-header {
         background: #FFFFFF;
+        border-top: 3px solid #A61B1B;
         border-bottom: 1px solid #DCE0E6;
         box-shadow: none;
         padding: 13px 32px;
-        flex-direction: row-reverse;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-    }
-
-    .player-header-top {
-        width: auto;
-    }
-
-    .player-header-club {
-        display: none;
-    }
-
-    .player-header-left {
-        padding-top: 0;
-        border-top: none;
-        flex: 1;
     }
 
     .player-avatar {
@@ -204,26 +115,12 @@
     }
 
     .player-header .lang-trigger--light {
-        height: 36px;
         background-color: #F4F5F7;
         border-color: #DCE0E6;
         color: #1B1F24;
     }
 
     .player-header .lang-trigger--light:hover {
-        background-color: #ECEFF3;
-        border-color: #CBD1D8;
-    }
-
-    .player-icon-btn {
-        width: 36px;
-        height: 36px;
-        background-color: #F4F5F7;
-        border-color: #DCE0E6;
-        color: #1B1F24;
-    }
-
-    .player-icon-btn:hover {
         background-color: #ECEFF3;
         border-color: #CBD1D8;
     }
