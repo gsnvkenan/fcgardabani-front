@@ -158,16 +158,21 @@
 }
 
 .psched-card--nearest {
-    border-width: 2px;
-    box-shadow: 0 6px 20px rgba(27, 31, 36, 0.08);
+    border-width: 1px;
+    border-left-width: 5px;
+    box-shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
 }
 
 .psched-card--nearest.player-info-card--training {
-    background: linear-gradient(180deg, #F3FBF6 0%, #FFFFFF 55%);
+    background: #FFFFFF;
+    border-color: #DCE0E6;
+    border-left-color: #1E7E48;
 }
 
 .psched-card--nearest.player-info-card--match {
-    background: linear-gradient(180deg, #FFF5F4 0%, #FFFFFF 55%);
+    background: #FFFFFF;
+    border-color: #DCE0E6;
+    border-left-color: #A61B1B;
 }
 
 .psched-card--past {
@@ -177,12 +182,12 @@
 }
 
 .psched-nearest--training {
-    background-color: #2E9E5B;
+    background-color: #1E7E48;
     color: #FFFFFF;
 }
 
 .psched-nearest--match {
-    background-color: #D62828;
+    background-color: #A61B1B;
     color: #FFFFFF;
 }
 
