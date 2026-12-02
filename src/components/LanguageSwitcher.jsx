@@ -71,9 +71,8 @@ function LanguageSwitcher({ lang = 'az', onLangChange, variant = 'dark', compact
     <div className="lang" ref={containerRef}>
       <button
         type="button"
-        className={`lang-trigger ${
-          variant === 'light' ? 'lang-trigger--light' : ''
-        } ${compact ? 'lang-trigger--compact' : ''}`}
+        className={`lang-trigger ${variant === 'light' ? 'lang-trigger--light' : ''
+          } ${compact ? 'lang-trigger--compact' : ''}`}
         onClick={() => setIsOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
@@ -82,9 +81,8 @@ function LanguageSwitcher({ lang = 'az', onLangChange, variant = 'dark', compact
         <FlagIcon code={currentLang.code} />
         {!compact && <span className="lang-trigger-label">{currentLang.label}</span>}
         <span
-          className={`material-symbols-outlined lang-chevron ${
-            isOpen ? 'lang-chevron--open' : ''
-          }`}
+          className={`material-symbols-outlined lang-chevron ${isOpen ? 'lang-chevron--open' : ''
+            }`}
           aria-hidden="true"
         >
           expand_more
