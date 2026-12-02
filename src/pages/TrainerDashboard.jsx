@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import clubLogo from '../assets/clublogo.png'
 import PlayerHeader from '../components/PlayerHeader'
 import TrainerNav from '../components/TrainerNav'
 import {
@@ -13,12 +14,14 @@ import {
   trainers,
   trainings as initialTrainings,
   training_attendance as initialAttendance,
+  users,
 } from '../demodb/demoData'
 import { TRAINER_COPY } from '../lang'
 import TrainerAttendance from './TrainerAttendance'
 import './TrainerDashboard.css'
 import TrainerEquipment from './TrainerEquipment'
 import TrainerPayments from './TrainerPayments'
+import TrainerProfile from './TrainerProfile'
 import TrainerSchedule from './TrainerSchedule'
 import TrainerTeam from './TrainerTeam'
 
@@ -65,21 +68,36 @@ function formatTimeRange(startIso, endIso) {
 
 function TrainerDashboard({ userId = 2, lang = 'az', onLangChange, onLogout }) {
   const [activeTab, setActiveTab] = useState('dashboard')
+  const [playerList, setPlayerList] = useState(allPlayers)
   const [trainingList, setTrainingList] = useState(initialTrainings)
   const [matchList, setMatchList] = useState(initialMatches)
   const [attendanceList, setAttendanceList] = useState(initialAttendance)
+  const [matchSquadList, setMatchSquadList] = useState(match_squad)
   const [invoiceList, setInvoiceList] = useState(initialInvoices)
   const [handoverList, setHandoverList] = useState(cash_handovers)
   const [cashInHand, setCashInHand] = useState(0)
   const [equipmentList, setEquipmentList] = useState(initialEquipment)
   const [assignmentList, setAssignmentList] = useState(initialAssignments)
+  const [trainerOverrides, setTrainerOverrides] = useState({})
 
   const t = TRAINER_COPY[lang] || TRAINER_COPY.az
 
-  const trainer = useMemo(
+  const baseTrainer = useMemo(
     () => trainers.find((tr) => tr.user_id === userId) || trainers[0],
     [userId]
   )
+
+  const trainer = useMemo(
+    () => ({ ...baseTrainer, ...(trainerOverrides[baseTrainer.id] || {}) }),
+    [baseTrainer, trainerOverrides]
+  )
+
+  const baseEmail = useMemo(
+    () => users.find((u) => u.id === baseTrainer.user_id)?.email || '',
+    [baseTrainer.user_id]
+  )
+
+  const trainerEmail = trainerOverrides[baseTrainer.id]?.email ?? baseEmail
 
   const team = useMemo(
     () => teams.find((tm) => tm.trainer_id === trainer.id) || teams[0],
@@ -87,8 +105,8 @@ function TrainerDashboard({ userId = 2, lang = 'az', onLangChange, onLogout }) {
   )
 
   const teamPlayers = useMemo(
-    () => allPlayers.filter((p) => p.team_id === team.id),
-    [team.id]
+    () => playerList.filter((p) => p.team_id === team.id),
+    [playerList, team.id]
   )
 
   const filteredPlayers = teamPlayers
@@ -174,6 +192,7 @@ function TrainerDashboard({ userId = 2, lang = 'az', onLangChange, onLogout }) {
     jersey_hex,
     shorts_color,
     shorts_hex,
+    trainer_note,
   }) => {
     const startIso = `${date}T${time}:00Z`
     const startDate = new Date(startIso)
@@ -192,9 +211,46 @@ function TrainerDashboard({ userId = 2, lang = 'az', onLangChange, onLogout }) {
         jersey_hex: jersey_hex || '#A61B1B',
         shorts_color: shorts_color || 'Ağ',
         shorts_hex: shorts_hex || '#FFFFFF',
+        trainer_note: trainer_note || '',
         created_at: new Date().toISOString(),
       },
     ])
+  }
+
+  const handleUpdateTraining = (id, {
+    date,
+    time,
+    location,
+    jersey_color,
+    jersey_hex,
+    shorts_color,
+    shorts_hex,
+    trainer_note,
+  }) => {
+    const startIso = `${date}T${time}:00Z`
+    const startDate = new Date(startIso)
+    const endIso = new Date(startDate.getTime() + 90 * 60000).toISOString()
+    setTrainingList((prev) =>
+      prev.map((tr) =>
+        tr.id === id
+          ? {
+              ...tr,
+              start_time: startIso,
+              end_time: endIso,
+              location,
+              jersey_color: jersey_color || tr.jersey_color,
+              jersey_hex: jersey_hex || tr.jersey_hex,
+              shorts_color: shorts_color || tr.shorts_color,
+              shorts_hex: shorts_hex || tr.shorts_hex,
+              trainer_note: trainer_note ?? tr.trainer_note,
+            }
+          : tr
+      )
+    )
+  }
+
+  const handleDeleteTraining = (id) => {
+    setTrainingList((prev) => prev.filter((tr) => tr.id !== id))
   }
 
   const handleAddMatch = ({
@@ -207,6 +263,7 @@ function TrainerDashboard({ userId = 2, lang = 'az', onLangChange, onLogout }) {
     jersey_hex,
     shorts_color,
     shorts_hex,
+    trainer_note,
   }) => {
     setMatchList((prev) => [
       ...prev,
@@ -223,9 +280,46 @@ function TrainerDashboard({ userId = 2, lang = 'az', onLangChange, onLogout }) {
         jersey_hex: jersey_hex || '#A61B1B',
         shorts_color: shorts_color || 'Ağ',
         shorts_hex: shorts_hex || '#FFFFFF',
+        trainer_note: trainer_note || '',
         created_at: new Date().toISOString(),
       },
     ])
+  }
+
+  const handleUpdateMatch = (id, {
+    date,
+    time,
+    location,
+    opponent,
+    type,
+    jersey_color,
+    jersey_hex,
+    shorts_color,
+    shorts_hex,
+    trainer_note,
+  }) => {
+    setMatchList((prev) =>
+      prev.map((m) =>
+        m.id === id
+          ? {
+              ...m,
+              opponent,
+              match_time: `${date}T${time}:00Z`,
+              location,
+              type,
+              jersey_color: jersey_color || m.jersey_color,
+              jersey_hex: jersey_hex || m.jersey_hex,
+              shorts_color: shorts_color || m.shorts_color,
+              shorts_hex: shorts_hex || m.shorts_hex,
+              trainer_note: trainer_note ?? m.trainer_note,
+            }
+          : m
+      )
+    )
+  }
+
+  const handleDeleteMatch = (id) => {
+    setMatchList((prev) => prev.filter((m) => m.id !== id))
   }
 
   const handleToggleAttendance = (trainingId, playerId) => {
@@ -247,6 +341,34 @@ function TrainerDashboard({ userId = 2, lang = 'az', onLangChange, onLogout }) {
           marked_by: trainer.user_id,
           present: false,
           marked_at: new Date().toISOString(),
+        },
+      ]
+    })
+  }
+
+  const handleToggleMatchAttendance = (matchId, playerId) => {
+    setMatchSquadList((prev) => {
+      const exists = prev.find(
+        (r) => r.match_id === matchId && r.player_id === playerId
+      )
+      if (exists) {
+        return prev.map((r) =>
+          r.id === exists.id ? { ...r, attended: !r.attended } : r
+        )
+      }
+      return [
+        ...prev,
+        {
+          id: prev.length + 1,
+          match_id: matchId,
+          player_id: playerId,
+          source_team_id: team.id,
+          added_by: trainer.user_id,
+          role: 'starter',
+          attended: true,
+          goals: 0,
+          assists: 0,
+          added_at: new Date().toISOString(),
         },
       ]
     })
@@ -278,6 +400,16 @@ function TrainerDashboard({ userId = 2, lang = 'az', onLangChange, onLogout }) {
     setCashInHand(0)
   }
 
+  const handleTogglePlayerStatus = (playerId) => {
+    setPlayerList((prev) =>
+      prev.map((p) =>
+        p.id === playerId
+          ? { ...p, status: p.status === 'active' ? 'paused' : 'active' }
+          : p
+      )
+    )
+  }
+
   const handleAssignEquipment = (playerId, equipmentId) => {
     setEquipmentList((prev) =>
       prev.map((eq) =>
@@ -301,6 +433,42 @@ function TrainerDashboard({ userId = 2, lang = 'az', onLangChange, onLogout }) {
     ])
   }
 
+  const handleReturnEquipment = (assignmentId) => {
+    const target = assignmentList.find((a) => a.id === assignmentId)
+    if (!target || target.status === 'returned') return
+
+    setAssignmentList((prev) =>
+      prev.map((a) =>
+        a.id === assignmentId
+          ? {
+              ...a,
+              status: 'returned',
+              returned_at: new Date().toISOString().slice(0, 10),
+            }
+          : a
+      )
+    )
+    setEquipmentList((prev) =>
+      prev.map((eq) =>
+        eq.id === target.equipment_id
+          ? { ...eq, stock_quantity: eq.stock_quantity + (target.quantity || 1) }
+          : eq
+      )
+    )
+  }
+
+  const handleSaveProfile = ({ full_name, phone, email }) => {
+    setTrainerOverrides((prev) => ({
+      ...prev,
+      [baseTrainer.id]: {
+        ...(prev[baseTrainer.id] || {}),
+        full_name,
+        phone,
+        email,
+      },
+    }))
+  }
+
   return (
     <div className="trainer-shell">
       <TrainerNav
@@ -319,9 +487,10 @@ function TrainerDashboard({ userId = 2, lang = 'az', onLangChange, onLogout }) {
           fullName={trainer.full_name}
           subtitle={team.name}
           phone={trainer.phone}
+          email={trainerEmail}
           lang={lang}
           onLangChange={onLangChange}
-          onOpenProfile={() => setActiveTab('team')}
+          onOpenProfile={() => setActiveTab('profile')}
           onLogout={onLogout}
           profileLabel={t.profileSettings}
           logoutLabel={t.logout}
@@ -330,198 +499,74 @@ function TrainerDashboard({ userId = 2, lang = 'az', onLangChange, onLogout }) {
         <main className="trainer-content">
           <div key={activeTab} className="view-tab-anim">
           {activeTab === 'dashboard' && (
-            <>
-              <div className="trainer-page-header">
-                <div>
-                  <h1 className="trainer-page-title">{t.dashboard.title(team.name)}</h1>
-                  <p className="trainer-page-sub">{t.dashboard.subtitle}</p>
+            <section className="trainer-club-hub">
+              <div className="trainer-club-card">
+                <div className="trainer-club-logo-wrap">
+                  <img src={clubLogo} alt="FK Gardabani" className="trainer-club-logo" />
                 </div>
 
-                <div className="trainer-quick-actions">
+                <div className="trainer-club-badges">
+                  <span className="tbadge tbadge--primary">{team.age_group}</span>
+                  <span className="trainer-club-season">
+                    <span className="trainer-club-season-dot" aria-hidden="true" />
+                    <span>2026 – 2027</span>
+                  </span>
+                </div>
+
+                <h1 className="trainer-club-title">FK Gardabani</h1>
+                <p className="trainer-club-team">{team.name}</p>
+                <p className="trainer-club-coach">
+                  {trainer.full_name} · {t.coachBadge}
+                </p>
+
+                <div className="trainer-club-details">
                   <button
                     type="button"
-                    className="tbtn tbtn--primary"
-                    onClick={() => setActiveTab('payments')}
+                    className="trainer-club-detail-item"
+                    onClick={() => setActiveTab('team')}
                   >
-                    <span className="material-symbols-outlined" aria-hidden="true">
-                      payments
-                    </span>
-                    <span>{t.dashboard.quickPay}</span>
+                    <span className="trainer-club-detail-label">{t.dashboard.statTeam}</span>
+                    <strong className="trainer-club-detail-val">
+                      {teamPlayers.length} {t.dashboard.statPlayersUnit}
+                    </strong>
                   </button>
+
                   <button
                     type="button"
-                    className="tbtn tbtn--secondary"
+                    className="trainer-club-detail-item"
                     onClick={() => setActiveTab('schedule')}
                   >
-                    <span className="material-symbols-outlined" aria-hidden="true">
-                      sports_soccer
-                    </span>
-                    <span>{t.dashboard.quickMatch}</span>
+                    <span className="trainer-club-detail-label">{t.dashboard.statNextTraining}</span>
+                    <strong className="trainer-club-detail-val">
+                      {nextTraining ? formatDate(nextTraining.start_time) : t.dashboard.noUpcoming}
+                    </strong>
                   </button>
+
                   <button
                     type="button"
-                    className="tbtn tbtn--secondary"
-                    onClick={() => setActiveTab('equipment')}
+                    className="trainer-club-detail-item"
+                    onClick={() => setActiveTab('schedule')}
                   >
-                    <span className="material-symbols-outlined" aria-hidden="true">
-                      inventory_2
-                    </span>
-                    <span>{t.dashboard.quickEquipment}</span>
+                    <span className="trainer-club-detail-label">{t.dashboard.statNextMatch}</span>
+                    <strong className="trainer-club-detail-val">
+                      {nextMatch ? `vs ${nextMatch.opponent}` : t.dashboard.noUpcoming}
+                    </strong>
                   </button>
                 </div>
               </div>
-
-              {/* 4 Stat Cards */}
-              <section className="trainer-stats-grid">
-                <article className="trainer-stat-card">
-                  <header className="trainer-stat-head">
-                    <span>{t.dashboard.statTeam}</span>
-                    <span className="material-symbols-outlined" aria-hidden="true">
-                      groups
-                    </span>
-                  </header>
-                  <div className="trainer-stat-val-row">
-                    <strong className="trainer-stat-big">{teamPlayers.length}</strong>
-                    <span className="trainer-stat-unit">{t.dashboard.statPlayersUnit}</span>
-                  </div>
-                </article>
-
-                <article className="trainer-stat-card">
-                  <header className="trainer-stat-head">
-                    <span>{t.dashboard.statNextTraining}</span>
-                    <span className="material-symbols-outlined trainer-icon-primary" aria-hidden="true">
-                      schedule
-                    </span>
-                  </header>
-                  <div>
-                    <p className="trainer-stat-med">
-                      {nextTraining
-                        ? formatTimeRange(nextTraining.start_time, nextTraining.end_time)
-                        : t.dashboard.noUpcoming}
-                    </p>
-                    {nextTraining && (
-                      <span className="trainer-stat-sub">
-                        {formatDate(nextTraining.start_time)} · {nextTraining.location}
-                      </span>
-                    )}
-                  </div>
-                </article>
-
-                <article className="trainer-stat-card trainer-stat-card--debt">
-                  <header className="trainer-stat-head">
-                    <span>{t.dashboard.statOverdue}</span>
-                    <span className="material-symbols-outlined trainer-icon-primary" aria-hidden="true">
-                      error
-                    </span>
-                  </header>
-                  <div className="trainer-stat-val-row">
-                    <strong className="trainer-stat-big trainer-stat-big--error">
-                      {overdueTotal} ₾
-                    </strong>
-                    <span className="trainer-stat-unit trainer-stat-unit--error">
-                      {overduePlayerCount} {t.dashboard.statPeopleUnit}
-                    </span>
-                  </div>
-                </article>
-
-                <article className="trainer-stat-card">
-                  <header className="trainer-stat-head">
-                    <span>{t.dashboard.statNextMatch}</span>
-                    <span className="material-symbols-outlined" aria-hidden="true">
-                      sports_soccer
-                    </span>
-                  </header>
-                  <div>
-                    <p className="trainer-stat-med">
-                      {nextMatch ? `vs ${nextMatch.opponent}` : t.dashboard.noUpcoming}
-                    </p>
-                    {nextMatch && (
-                      <span className="trainer-stat-sub">
-                        {formatDate(nextMatch.match_time)} · {nextMatch.location}
-                      </span>
-                    )}
-                  </div>
-                </article>
-              </section>
-
-              {/* Training Banner + Players Payment Table */}
-              <section className="trainer-bottom-grid">
-                <div className="trainer-banner-card">
-                  <div className="trainer-banner-top">
-                    <span className="tbadge tbadge--primary">{t.dashboard.trainingBannerTag}</span>
-                    {nextTraining && (
-                      <span className="trainer-banner-date">
-                        {formatDate(nextTraining.start_time)}
-                      </span>
-                    )}
-                  </div>
-                  <div>
-                    <h2 className="trainer-banner-title">{team.name}</h2>
-                    {nextTraining && (
-                      <p className="trainer-banner-sub">
-                        {formatTimeRange(nextTraining.start_time, nextTraining.end_time)} ·{' '}
-                        {nextTraining.location} · {t.dashboard.playersExpected(teamPlayers.length)}
-                      </p>
-                    )}
-                  </div>
-                  <button
-                    type="button"
-                    className="tbtn tbtn--primary trainer-banner-btn"
-                    onClick={() => setActiveTab('attendance')}
-                  >
-                    <span className="material-symbols-outlined" aria-hidden="true">
-                      fact_check
-                    </span>
-                    <span>{t.dashboard.markAttendanceBtn}</span>
-                  </button>
-                </div>
-
-                <div className="trainer-table-card">
-                  <div className="trainer-table-header">
-                    <h2 className="trainer-table-title">{t.dashboard.paymentsTableTitle}</h2>
-                    <span className="trainer-table-period">{team.age_group}</span>
-                  </div>
-                  <table className="trainer-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">{t.dashboard.colPlayer}</th>
-                        <th scope="col" className="trainer-th-right">
-                          {t.dashboard.colAmount}
-                        </th>
-                        <th scope="col">{t.dashboard.colStatus}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {latestPlayerInvoices.map(({ player, amount, isPaid }) => (
-                        <tr key={player.id}>
-                          <td className="trainer-td-name">{player.full_name}</td>
-                          <td className="trainer-td-amount">{amount} ₾</td>
-                          <td>
-                            <span
-                              className={`tbadge ${
-                                isPaid ? 'tbadge--success' : 'tbadge--danger'
-                              }`}
-                            >
-                              {isPaid ? t.dashboard.statusPaid : t.dashboard.statusDebt}
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-            </>
+            </section>
           )}
 
           {activeTab === 'team' && (
             <TrainerTeam
               players={filteredPlayers}
               attendanceRecords={attendanceList}
-              matchSquad={match_squad}
+              matchSquad={matchSquadList}
+              matches={matchList}
               invoices={teamInvoices}
               equipment={equipmentList}
               assignments={assignmentList}
+              onTogglePlayerStatus={handleTogglePlayerStatus}
               t={t}
             />
           )}
@@ -532,7 +577,11 @@ function TrainerDashboard({ userId = 2, lang = 'az', onLangChange, onLogout }) {
               matches={teamMatches}
               teamName={team.name}
               onAddTraining={handleAddTraining}
+              onUpdateTraining={handleUpdateTraining}
+              onDeleteTraining={handleDeleteTraining}
               onAddMatch={handleAddMatch}
+              onUpdateMatch={handleUpdateMatch}
+              onDeleteMatch={handleDeleteMatch}
               t={t}
             />
           )}
@@ -540,9 +589,13 @@ function TrainerDashboard({ userId = 2, lang = 'az', onLangChange, onLogout }) {
           {activeTab === 'attendance' && (
             <TrainerAttendance
               trainings={teamTrainings}
+              matches={teamMatches}
+              teamName={team.name}
               players={filteredPlayers}
               attendanceRecords={attendanceList}
+              matchSquad={matchSquadList}
               onToggleAttendance={handleToggleAttendance}
+              onToggleMatchAttendance={handleToggleMatchAttendance}
               t={t}
             />
           )}
@@ -565,6 +618,19 @@ function TrainerDashboard({ userId = 2, lang = 'az', onLangChange, onLogout }) {
               equipment={equipmentList}
               assignments={teamAssignments}
               onAssignEquipment={handleAssignEquipment}
+              onReturnEquipment={handleReturnEquipment}
+              t={t}
+            />
+          )}
+
+          {activeTab === 'profile' && (
+            <TrainerProfile
+              trainer={trainer}
+              email={trainerEmail}
+              team={team}
+              onSaveProfile={handleSaveProfile}
+              onBack={() => setActiveTab('dashboard')}
+              onLogout={onLogout}
               t={t}
             />
           )}

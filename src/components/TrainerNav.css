@@ -105,22 +105,7 @@
         flex-shrink: 0;
     }
 
-    .trainer-sidebar-brand::before {
-        content: 'FK';
-        width: 36px;
-        height: 36px;
-        border-radius: var(--radius-sm);
-        background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
-        color: #FFFFFF;
-        font-family: var(--jakarta-font);
-        font-size: 13px;
-        font-weight: 800;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);
-    }
+
 
     .trainer-sidebar-title {
         font-family: var(--jakarta-font);

@@ -429,3 +429,170 @@
         grid-template-columns: 5fr 7fr;
     }
 }
+
+
+/* ── Minimal Club Hub (Dashboard) ── */
+.trainer-club-hub {
+    min-height: calc(100dvh - 180px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 0;
+}
+
+.trainer-club-card {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 520px;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-top: 3px solid var(--clr-red);
+    border-radius: var(--radius-lg);
+    padding: 44px 32px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+}
+
+.trainer-club-card::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200, 30, 30, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.trainer-club-logo-wrap {
+    position: relative;
+    width: 128px;
+    height: 128px;
+    border-radius: 28px;
+    background: var(--clr-surface-subtle);
+    border: 1px solid var(--clr-border);
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 8px;
+}
+
+.trainer-club-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.trainer-club-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+.trainer-club-season {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--clr-surface-subtle);
+    border: 1px solid var(--clr-border);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--clr-text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.trainer-club-season-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--clr-green-bright);
+}
+
+.trainer-club-title {
+    font-family: var(--jakarta-font);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--clr-text);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+}
+
+.trainer-club-team {
+    font-family: var(--jakarta-font);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--clr-red);
+}
+
+.trainer-club-coach {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--clr-text-secondary);
+    margin-top: 2px;
+}
+
+
+.trainer-club-details {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 18px;
+    border-top: 1px solid var(--clr-border);
+}
+
+@media (min-width: 520px) {
+    .trainer-club-details {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.trainer-club-detail-item {
+    background: var(--clr-surface-subtle);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.trainer-club-detail-item:hover {
+    background: var(--clr-surface);
+    border-color: var(--clr-red-border);
+    transform: translateY(-1px);
+}
+
+.trainer-club-detail-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--clr-text-muted);
+}
+
+.trainer-club-detail-val {
+    font-family: var(--jakarta-font);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--clr-text);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}

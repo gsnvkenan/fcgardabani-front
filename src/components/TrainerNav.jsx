@@ -49,26 +49,7 @@ function TrainerNav({
         })}
       </nav>
 
-      <div className="trainer-sidebar-footer">
-        <div className="trainer-sidebar-avatar">{getInitials(trainerName)}</div>
-        <div className="trainer-sidebar-user">
-          <p className="trainer-sidebar-name">{trainerName}</p>
-          <p className="trainer-sidebar-role">
-            {t.coachBadge} · {teamAgeGroup}
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={onLogout}
-          aria-label={t.logout}
-          title={t.logout}
-          className="trainer-sidebar-logout"
-        >
-          <span className="material-symbols-outlined" aria-hidden="true">
-            logout
-          </span>
-        </button>
-      </div>
+
     </aside>
   )
 }

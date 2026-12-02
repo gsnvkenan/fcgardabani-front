@@ -266,3 +266,53 @@
     line-height: 1.55;
     color: var(--clr-text);
 }
+
+.edmodal-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding-top: 6px;
+    border-top: 1px solid var(--clr-border);
+}
+
+.edmodal-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.edmodal-action-btn:hover {
+    transform: translateY(-1px);
+}
+
+.edmodal-action-btn .material-symbols-outlined {
+    font-size: 18px;
+}
+
+.edmodal-action-btn--edit {
+    background: var(--clr-surface-subtle);
+    border: 1px solid var(--clr-border-strong);
+    color: var(--clr-text);
+}
+
+.edmodal-action-btn--edit:hover {
+    background: var(--clr-surface-hover);
+    border-color: var(--clr-text-secondary);
+}
+
+.edmodal-action-btn--delete {
+    background: var(--clr-red-subtle);
+    border: 1px solid var(--clr-red-border);
+    color: var(--clr-red);
+}
+
+.edmodal-action-btn--delete:hover {
+    background: #FEE2E2;
+}

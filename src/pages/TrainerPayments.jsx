@@ -1,4 +1,5 @@
-import { useState } from 'react'
+
+import { useEffect, useState } from 'react'
 import './TrainerPayments.css'
 
 function formatDate(dateStr) {
@@ -25,7 +26,19 @@ function TrainerPayments({
   t,
 }) {
   const [filter, setFilter] = useState('overdue')
+  const [confirmModal, setConfirmModal] = useState(null)
   const playerMap = new Map(players.map((p) => [p.id, p]))
+
+  useEffect(() => {
+    if (!confirmModal) return
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setConfirmModal(null)
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [confirmModal])
 
   const overdueTotal = invoices
     .filter((inv) => inv.status !== 'paid')
@@ -65,6 +78,12 @@ function TrainerPayments({
                 type="button"
                 className="tbtn tbtn--primary tpay-handover-btn"
                 onClick={onHandoverToClub}
+                onClick={() =>
+                  setConfirmModal({
+                    type: 'handover',
+                    amount: cashInHand,
+                  })
+                }
               >
                 {t.payments.handoverBtn}
               </button>
@@ -109,9 +128,8 @@ function TrainerPayments({
                   role="tab"
                   aria-selected={filter === tab.id}
                   onClick={() => setFilter(tab.id)}
-                  className={`tpay-filter-btn ${
-                    filter === tab.id ? 'tpay-filter-btn--active' : ''
-                  }`}
+                  className={`tpay-filter-btn ${filter === tab.id ? 'tpay-filter-btn--active' : ''
+                    }`}
                 >
                   {tab.label}
                 </button>
@@ -142,9 +160,8 @@ function TrainerPayments({
                       <div className="tpay-right">
                         <strong className="tpay-amount">{inv.amount} ₾</strong>
                         <span
-                          className={`tbadge ${
-                            isPaid ? 'tbadge--success' : 'tbadge--danger'
-                          }`}
+                          className={`tbadge ${isPaid ? 'tbadge--success' : 'tbadge--danger'
+                            }`}
                         >
                           {isPaid ? t.payments.paid : t.payments.overdue}
                         </span>
@@ -156,6 +173,15 @@ function TrainerPayments({
                         type="button"
                         className="tbtn tbtn--primary tpay-btn"
                         onClick={() => onRecordCash(inv.id)}
+                        onClick={() =>
+                          setConfirmModal({
+                            type: 'cash',
+                            invoiceId: inv.id,
+                            playerName: player?.full_name || '',
+                            periodLabel: formatPeriodLabel(inv.period, t.payments.months),
+                            amount: inv.amount,
+                          })
+                        }
                       >
                         <span className="material-symbols-outlined" aria-hidden="true">
                           payments
@@ -188,9 +214,8 @@ function TrainerPayments({
                     <div className="tpay-right">
                       <strong className="tpay-amount">{h.amount} ₾</strong>
                       <span
-                        className={`tbadge ${
-                          isConfirmed ? 'tbadge--success' : 'tbadge--warning'
-                        }`}
+                        className={`tbadge ${isConfirmed ? 'tbadge--success' : 'tbadge--warning'
+                          }`}
                       >
                         {isConfirmed ? t.payments.confirmed : t.payments.pending}
                       </span>
@@ -202,6 +227,72 @@ function TrainerPayments({
           </div>
         </section>
       </div>
+
+      {confirmModal && (
+        <div
+          className="tpay-confirm-backdrop"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="tpay-confirm-title"
+          onClick={() => setConfirmModal(null)}
+        >
+          <div className="tpay-confirm-box" onClick={(e) => e.stopPropagation()}>
+            <div
+              className={`tpay-confirm-icon ${confirmModal.type === 'cash'
+                ? 'tpay-confirm-icon--cash'
+                : 'tpay-confirm-icon--handover'
+                }`}
+            >
+              <span className="material-symbols-outlined" aria-hidden="true">
+                {confirmModal.type === 'cash' ? 'payments' : 'account_balance_wallet'}
+              </span>
+            </div>
+
+            <h4 id="tpay-confirm-title" className="tpay-confirm-title">
+              {confirmModal.type === 'cash'
+                ? t.payments.confirmCashTitle
+                : t.payments.confirmHandoverTitle}
+            </h4>
+
+            {confirmModal.type === 'cash' ? (
+              <p className="tpay-confirm-sub">
+                {confirmModal.playerName} · {confirmModal.periodLabel}
+              </p>
+            ) : (
+              <p className="tpay-confirm-sub">{t.payments.cashInHand}</p>
+            )}
+
+            <strong className="tpay-confirm-amount">{confirmModal.amount} ₾</strong>
+
+            <div className="tpay-confirm-actions">
+              <button
+                type="button"
+                className="tbtn tbtn--secondary"
+                onClick={() => setConfirmModal(null)}
+              >
+                {t.payments.confirmCancel}
+              </button>
+              <button
+                type="button"
+                className={`tbtn ${confirmModal.type === 'cash'
+                  ? 'tpay-confirm-yes--cash'
+                  : 'tbtn--primary'
+                  }`}
+                onClick={() => {
+                  if (confirmModal.type === 'cash') {
+                    onRecordCash(confirmModal.invoiceId)
+                  } else {
+                    onHandoverToClub()
+                  }
+                  setConfirmModal(null)
+                }}
+              >
+                {t.payments.confirmYes}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

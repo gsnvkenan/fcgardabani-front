@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { JerseyIcon, ShortsIcon } from './KitBadges'
 import './EventDetailModal.css'
 
-function EventDetailModal({ item, t, onClose }) {
+function EventDetailModal({ item, t, onClose, onEdit, onDelete }) {
   useEffect(() => {
     if (!item) return
     const handleKeyDown = (event) => {
@@ -139,6 +139,35 @@ function EventDetailModal({ item, t, onClose }) {
             {item.trainerNote || t.eventDetail.noNote}
           </p>
         </div>
+
+        {(onEdit || onDelete) && (
+          <div className="edmodal-actions">
+            {onEdit && (
+              <button
+                type="button"
+                className="edmodal-action-btn edmodal-action-btn--edit"
+                onClick={() => onEdit(item)}
+              >
+                <span className="material-symbols-outlined" aria-hidden="true">
+                  edit
+                </span>
+                <span>{t.eventDetail.editBtn || 'Düzəliş et'}</span>
+              </button>
+            )}
+            {onDelete && (
+              <button
+                type="button"
+                className="edmodal-action-btn edmodal-action-btn--delete"
+                onClick={() => onDelete(item)}
+              >
+                <span className="material-symbols-outlined" aria-hidden="true">
+                  delete
+                </span>
+                <span>{t.eventDetail.deleteBtn || 'Sil'}</span>
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </div>
   )

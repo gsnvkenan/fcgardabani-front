@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import EventDetailModal from '../components/EventDetailModal'
 import { JerseyIcon, KitBadges, ShortsIcon } from '../components/KitBadges'
 import './PlayerHome.css'
 import './PlayerSchedule.css'
@@ -41,10 +42,16 @@ function TrainerSchedule({
   matches,
   teamName,
   onAddTraining,
+  onUpdateTraining,
+  onDeleteTraining,
   onAddMatch,
+  onUpdateMatch,
+  onDeleteMatch,
   t,
 }) {
   const [filter, setFilter] = useState('all')
+  const [selectedEvent, setSelectedEvent] = useState(null)
+  const [editingEvent, setEditingEvent] = useState(null) // { kind, id } | null
   const [formType, setFormType] = useState(null) // 'training' | 'match' | null
   const [date, setDate] = useState('2026-12-10')
   const [time, setTime] = useState('17:30')
@@ -53,12 +60,15 @@ function TrainerSchedule({
   const [matchType, setMatchType] = useState('league')
   const [jerseyColor, setJerseyColor] = useState(KIT_COLORS[0])
   const [shortsColor, setShortsColor] = useState(KIT_COLORS[1])
+  const [trainerNote, setTrainerNote] = useState('')
 
   const rawItems = [
     ...(filter === 'matches'
       ? []
       : trainings.map((item) => ({
           id: `t-${item.id}`,
+          rawId: item.id,
+          rawIso: item.start_time,
           kind: 'training',
           sortTime: new Date(item.start_time).getTime(),
           date: formatDate(item.start_time),
@@ -70,11 +80,19 @@ function TrainerSchedule({
           jersey_hex: item.jersey_hex,
           shorts_color: item.shorts_color,
           shorts_hex: item.shorts_hex,
+          jerseyColor: item.jersey_color,
+          jerseyHex: item.jersey_hex,
+          shortsColor: item.shorts_color,
+          shortsHex: item.shorts_hex,
+          trainerNote: item.trainer_note,
         }))),
     ...(filter === 'trainings'
       ? []
       : matches.map((item) => ({
           id: `m-${item.id}`,
+          rawId: item.id,
+          rawIso: item.match_time,
+          opponentName: item.opponent,
           kind: 'match',
           sortTime: new Date(item.match_time).getTime(),
           date: formatDate(item.match_time),
@@ -82,11 +100,17 @@ function TrainerSchedule({
           location: item.location,
           status: item.status,
           type: item.type,
+          badge: item.type === 'league' ? t.schedule.league : t.schedule.friendly,
           title: `${teamName} vs ${item.opponent}`,
           jersey_color: item.jersey_color,
           jersey_hex: item.jersey_hex,
           shorts_color: item.shorts_color,
           shorts_hex: item.shorts_hex,
+          jerseyColor: item.jersey_color,
+          jerseyHex: item.jersey_hex,
+          shortsColor: item.shorts_color,
+          shortsHex: item.shorts_hex,
+          trainerNote: item.trainer_note,
         }))),
   ]
 
@@ -105,13 +129,54 @@ function TrainerSchedule({
     isLastUpcoming: item.status === 'scheduled' && idx === upcoming.length - 1,
   }))
 
+  const handleStartEdit = (item) => {
+    setSelectedEvent(null)
+    setEditingEvent({ kind: item.kind, id: item.rawId })
+    setFormType(item.kind)
+    setDate(item.rawIso ? item.rawIso.slice(0, 10) : '2026-12-10')
+    setTime(
+      item.rawIso
+        ? new Date(item.rawIso).toLocaleTimeString('az-AZ', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+          })
+        : '17:30'
+    )
+    setLocation(item.location || '')
+    setOpponent(item.opponentName || '')
+    setMatchType(item.type || 'league')
+    setJerseyColor(
+      KIT_COLORS.find((c) => c.hex === item.jersey_hex) || {
+        name: item.jersey_color || KIT_COLORS[0].name,
+        hex: item.jersey_hex || KIT_COLORS[0].hex,
+      }
+    )
+    setShortsColor(
+      KIT_COLORS.find((c) => c.hex === item.shorts_hex) || {
+        name: item.shorts_color || KIT_COLORS[1].name,
+        hex: item.shorts_hex || KIT_COLORS[1].hex,
+      }
+    )
+    setTrainerNote(item.trainerNote || '')
+  }
+
+  const handleDeleteEvent = (item) => {
+    if (item.kind === 'match') {
+      onDeleteMatch?.(item.rawId)
+    } else {
+      onDeleteTraining?.(item.rawId)
+    }
+    setSelectedEvent(null)
+  }
+
   const handleSubmit = (e) => {
     e.preventDefault()
     if (!date || !time || !location.trim()) return
 
     if (formType === 'match') {
       if (!opponent.trim()) return
-      onAddMatch({
+      const payload = {
         date,
         time,
         location: location.trim(),
@@ -121,10 +186,16 @@ function TrainerSchedule({
         jersey_hex: jerseyColor.hex,
         shorts_color: shortsColor.name,
         shorts_hex: shortsColor.hex,
-      })
+        trainer_note: trainerNote.trim(),
+      }
+      if (editingEvent?.kind === 'match') {
+        onUpdateMatch?.(editingEvent.id, payload)
+      } else {
+        onAddMatch?.(payload)
+      }
       setOpponent('')
     } else if (formType === 'training') {
-      onAddTraining({
+      const payload = {
         date,
         time,
         location: location.trim(),
@@ -132,16 +203,24 @@ function TrainerSchedule({
         jersey_hex: jerseyColor.hex,
         shorts_color: shortsColor.name,
         shorts_hex: shortsColor.hex,
-      })
+        trainer_note: trainerNote.trim(),
+      }
+      if (editingEvent?.kind === 'training') {
+        onUpdateTraining?.(editingEvent.id, payload)
+      } else {
+        onAddTraining?.(payload)
+      }
     }
+    setTrainerNote('')
+    setEditingEvent(null)
     setFormType(null)
   }
 
   return (
     <div className="tsched">
       <div className="tsched-header">
-        <div className="psched-header">
-          <h2 className="tpage-title">{t.schedule.title}</h2>
+        <h2 className="tpage-title">{t.schedule.title}</h2>
+        <div className="tsched-controls">
           <div className="psched-filters" role="tablist">
             {[
               { id: 'all', label: t.schedule.all },
@@ -162,38 +241,65 @@ function TrainerSchedule({
               </button>
             ))}
           </div>
-        </div>
 
-        <div className="tsched-add-btns">
-          <button
-            type="button"
-            className="tbtn tbtn--secondary"
-            onClick={() =>
-              setFormType((prev) => (prev === 'training' ? null : 'training'))
-            }
-          >
-            <span className="material-symbols-outlined" aria-hidden="true">
-              {formType === 'training' ? 'close' : 'add'}
-            </span>
-            <span>{t.schedule.addTraining}</span>
-          </button>
-          <button
-            type="button"
-            className="tbtn tbtn--primary"
-            onClick={() =>
-              setFormType((prev) => (prev === 'match' ? null : 'match'))
-            }
-          >
-            <span className="material-symbols-outlined" aria-hidden="true">
-              {formType === 'match' ? 'close' : 'add'}
-            </span>
-            <span>{t.schedule.addMatch}</span>
-          </button>
+          <div className="tsched-add-btns">
+            <button
+              type="button"
+              className="tbtn tbtn--primary"
+              onClick={() => {
+                if (formType && !editingEvent) {
+                  setFormType(null)
+                } else {
+                  setEditingEvent(null)
+                  setOpponent('')
+                  setTrainerNote('')
+                  setFormType('training')
+                }
+              }}
+            >
+              <span className="material-symbols-outlined" aria-hidden="true">
+                {formType && !editingEvent ? 'close' : 'add'}
+              </span>
+              <span>{t.schedule.addEvent}</span>
+            </button>
+          </div>
         </div>
       </div>
 
       {formType && (
         <form className="tsched-form" onSubmit={handleSubmit}>
+          {!editingEvent && (
+            <div className="tsched-type-switch" role="tablist">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={formType === 'training'}
+                onClick={() => setFormType('training')}
+                className={`tsched-type-btn ${
+                  formType === 'training' ? 'tsched-type-btn--active tsched-type-btn--training' : ''
+                }`}
+              >
+                <span className="material-symbols-outlined" aria-hidden="true">
+                  fitness_center
+                </span>
+                <span>{t.schedule.trainingType}</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={formType === 'match'}
+                onClick={() => setFormType('match')}
+                className={`tsched-type-btn ${
+                  formType === 'match' ? 'tsched-type-btn--active tsched-type-btn--match' : ''
+                }`}
+              >
+                <span className="material-symbols-outlined" aria-hidden="true">
+                  sports_soccer
+                </span>
+                <span>{t.schedule.matchType}</span>
+              </button>
+            </div>
+          )}
           <div className="tsched-form-grid">
             {formType === 'match' && (
               <label className="tsched-field">
@@ -286,12 +392,25 @@ function TrainerSchedule({
                 </div>
               </div>
             </div>
+
+            <label className="tsched-field">
+              <span>{t.schedule.noteLabel}</span>
+              <input
+                type="text"
+                value={trainerNote}
+                placeholder={t.schedule.notePlaceholder}
+                onChange={(e) => setTrainerNote(e.target.value)}
+              />
+            </label>
           </div>
           <div className="tsched-form-actions">
             <button
               type="button"
               className="tbtn tbtn--secondary"
-              onClick={() => setFormType(null)}
+              onClick={() => {
+                setEditingEvent(null)
+                setFormType(null)
+              }}
             >
               {t.schedule.cancel}
             </button>
@@ -325,7 +444,16 @@ function TrainerSchedule({
             </div>
 
             <article
-              className={`player-info-card psched-timeline-card ${
+              role="button"
+              tabIndex={0}
+              onClick={() => setSelectedEvent(item)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  setSelectedEvent(item)
+                }
+              }}
+              className={`player-info-card player-info-card--clickable psched-timeline-card ${
                 item.status !== 'scheduled'
                   ? 'psched-card--past'
                   : item.kind === 'match'
@@ -419,6 +547,21 @@ function TrainerSchedule({
         ))}
         </div>
       )}
+
+      <EventDetailModal
+        item={selectedEvent}
+        t={{
+          nextMatch: t.schedule.matches,
+          nextTraining: t.schedule.trainings,
+          statusMap: t.schedule.statusMap,
+          jerseyLabel: t.schedule.jerseyLabel,
+          shortsLabel: t.schedule.shortsLabel,
+          eventDetail: t.schedule.eventDetail,
+        }}
+        onEdit={handleStartEdit}
+        onDelete={handleDeleteEvent}
+        onClose={() => setSelectedEvent(null)}
+      />
     </div>
   )
 }

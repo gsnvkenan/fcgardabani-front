@@ -140,12 +140,15 @@
 .tteam-modal-backdrop {
     position: fixed;
     inset: 0;
-    background-color: rgba(17, 24, 39, 0.45);
+    background-color: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 16px;
-    z-index: 50;
+    z-index: 100;
+    animation: view-enter 180ms ease-out;
 }
 
 .tteam-modal {
@@ -154,14 +157,15 @@
     max-height: 86dvh;
     overflow-y: auto;
     background-color: #FFFFFF;
-    border: 1px solid #DCE0E6;
-    border-top: 3px solid #A61B1B;
-    border-radius: 6px;
+    border: 1px solid var(--clr-border, #E2E8F0);
+    border-top: 3px solid var(--clr-red, #C81E1E);
+    border-radius: var(--radius-lg, 16px);
     padding: 20px;
-    box-shadow: 0 16px 40px rgba(17, 24, 39, 0.22);
+    box-shadow: var(--shadow-lg, 0 16px 36px rgba(15, 23, 42, 0.14));
     display: flex;
     flex-direction: column;
     gap: 16px;
+    animation: view-enter 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tteam-modal-header {
@@ -303,6 +307,311 @@
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     color: #1B1F24;
+}
+
+/* ── Clickable Goals & Assists in Modal ── */
+.tteam-modal-stats-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tteam-modal-stats-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.tteam-modal-stat-btn {
+    background: var(--clr-surface-subtle, #F8FAFC);
+    border: 1px solid var(--clr-border, #E2E8F0);
+    border-radius: var(--radius-md, 12px);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.tteam-modal-stat-btn:hover {
+    background: var(--clr-surface, #FFFFFF);
+    border-color: var(--clr-border-strong, #CBD5E1);
+    box-shadow: var(--shadow-xs, 0 1px 2px rgba(15, 23, 42, 0.04));
+    transform: translateY(-1px);
+}
+
+.tteam-modal-stat-btn--goal.tteam-modal-stat-btn--active {
+    background: var(--clr-red-subtle, #FEF2F2);
+    border-color: var(--clr-red, #C81E1E);
+}
+
+.tteam-modal-stat-btn--assist.tteam-modal-stat-btn--active {
+    background: var(--clr-blue-subtle, #EFF6FF);
+    border-color: var(--clr-blue, #1D4ED8);
+}
+
+.tteam-modal-stat-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--clr-text-secondary, #475569);
+}
+
+.tteam-modal-stat-btn--goal .tteam-modal-stat-head .material-symbols-outlined {
+    font-size: 16px;
+    color: var(--clr-red, #C81E1E);
+}
+
+.tteam-modal-stat-btn--assist .tteam-modal-stat-head .material-symbols-outlined {
+    font-size: 16px;
+    color: var(--clr-blue, #1D4ED8);
+}
+
+.tteam-modal-stat-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.tteam-modal-stat-val {
+    font-family: var(--jakarta-font);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.tteam-modal-stat-btn--goal .tteam-modal-stat-val {
+    color: var(--clr-red, #C81E1E);
+}
+
+.tteam-modal-stat-btn--assist .tteam-modal-stat-val {
+    color: var(--clr-blue, #1D4ED8);
+}
+
+.tteam-modal-stat-chevron {
+    font-size: 18px;
+    color: var(--clr-text-muted, #64748B);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tteam-modal-stat-btn--active .tteam-modal-stat-chevron {
+    transform: rotate(180deg);
+}
+
+.tteam-modal-stat-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border-radius: var(--radius-md, 12px);
+    background: var(--clr-surface-subtle, #F8FAFC);
+    border: 1px solid var(--clr-border, #E2E8F0);
+    animation: panel-reveal 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tteam-modal-subview {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: view-enter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tteam-modal-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.tteam-modal-back {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--clr-border, #E2E8F0);
+    background: var(--clr-surface-subtle, #F8FAFC);
+    color: var(--clr-text, #0F172A);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.tteam-modal-back:hover {
+    background: var(--clr-surface-hover, #F1F5F9);
+    border-color: var(--clr-red, #C81E1E);
+    color: var(--clr-red, #C81E1E);
+    transform: translateX(-2px);
+}
+
+.tteam-modal-back .material-symbols-outlined {
+    font-size: 19px;
+}
+
+.tteam-badge--assist {
+    background: var(--clr-blue-subtle, #EFF6FF);
+    color: var(--clr-blue, #1D4ED8);
+    border: 1px solid var(--clr-blue-border, #BFDBFE);
+}
+
+/* ── Player Status Toggle Bar in Modal ── */
+.tteam-modal-status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md, 12px);
+    background: var(--clr-surface-subtle, #F8FAFC);
+    border: 1px solid var(--clr-border, #E2E8F0);
+}
+
+.tteam-status-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.tteam-status-toggle-btn:hover {
+    transform: translateY(-1px);
+}
+
+.tteam-status-toggle-btn .material-symbols-outlined {
+    font-size: 17px;
+}
+
+.tteam-status-toggle-btn--pause {
+    background: var(--clr-red-subtle, #FEF2F2);
+    border: 1px solid var(--clr-red-border, #FECACA);
+    color: var(--clr-red, #C81E1E);
+}
+
+.tteam-status-toggle-btn--pause:hover {
+    background: #FEE2E2;
+}
+
+.tteam-status-toggle-btn--activate {
+    background: var(--clr-green-subtle, #F0FDF4);
+    border: 1px solid var(--clr-green-border, #BBF7D0);
+    color: var(--clr-green, #15803D);
+}
+
+.tteam-status-toggle-btn--activate:hover {
+    background: #DCFCE7;
+}
+
+/* ── Confirmation Dialog inside Modal ── */
+.tteam-confirm-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: view-enter 160ms ease-out;
+}
+
+.tteam-confirm-box {
+    width: 100%;
+    max-width: 360px;
+    background: var(--clr-surface, #FFFFFF);
+    border: 1px solid var(--clr-border, #E2E8F0);
+    border-radius: var(--radius-lg, 16px);
+    box-shadow: var(--shadow-lg, 0 16px 36px rgba(15, 23, 42, 0.18));
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    animation: view-enter 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tteam-confirm-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tteam-confirm-icon .material-symbols-outlined {
+    font-size: 26px;
+}
+
+.tteam-confirm-icon--pause {
+    background: var(--clr-red-subtle, #FEF2F2);
+    color: var(--clr-red, #C81E1E);
+    border: 1px solid var(--clr-red-border, #FECACA);
+}
+
+.tteam-confirm-icon--activate {
+    background: var(--clr-green-subtle, #F0FDF4);
+    color: var(--clr-green, #15803D);
+    border: 1px solid var(--clr-green-border, #BBF7D0);
+}
+
+.tteam-confirm-title {
+    font-family: var(--jakarta-font);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--clr-text, #0F172A);
+    line-height: 1.3;
+}
+
+.tteam-confirm-sub {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--clr-text-secondary, #475569);
+}
+
+.tteam-confirm-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.tteam-confirm-actions .tbtn {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm, 8px);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.tbtn.tteam-confirm-yes--activate {
+    background: var(--clr-green-bright, #16A34A);
+    border: none;
+    color: #FFFFFF;
+    box-shadow: var(--shadow-xs, 0 1px 2px rgba(15, 23, 42, 0.04));
+}
+
+.tbtn.tteam-confirm-yes--activate:hover {
+    background: var(--clr-green, #15803D);
+    border-color: var(--clr-green, #15803D);
+
 }
 
 @media (min-width: 768px) {
