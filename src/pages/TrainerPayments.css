@@ -34,9 +34,17 @@
     gap: 12px;
 }
 
-.tpay-stat-card--cash   { border-top: 3px solid var(--clr-amber); }
-.tpay-stat-card--debt   { border-top: 3px solid var(--clr-red); }
-.tpay-stat-card--handed { border-top: 3px solid var(--clr-green-bright); }
+.tpay-stat-card--cash {
+    border-top: 3px solid var(--clr-amber);
+}
+
+.tpay-stat-card--debt {
+    border-top: 3px solid var(--clr-red);
+}
+
+.tpay-stat-card--handed {
+    border-top: 3px solid var(--clr-green-bright);
+}
 
 .tpay-stat-top {
     display: flex;
@@ -58,8 +66,13 @@
     color: var(--clr-amber);
 }
 
-.tpay-stat-icon--danger  { color: var(--clr-red); }
-.tpay-stat-icon--success { color: var(--clr-green-bright); }
+.tpay-stat-icon--danger {
+    color: var(--clr-red);
+}
+
+.tpay-stat-icon--success {
+    color: var(--clr-green-bright);
+}
 
 .tpay-cash-row {
     display: flex;
@@ -78,8 +91,13 @@
     line-height: 1.1;
 }
 
-.tpay-stat-val--danger  { color: var(--clr-red); }
-.tpay-stat-val--success { color: var(--clr-green); }
+.tpay-stat-val--danger {
+    color: var(--clr-red);
+}
+
+.tpay-stat-val--success {
+    color: var(--clr-green);
+}
 
 .tpay-handover-btn {
     padding: 7px 12px;
