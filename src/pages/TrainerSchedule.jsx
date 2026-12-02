@@ -302,7 +302,10 @@ function TrainerSchedule({
         </form>
       )}
 
-      <div className="psched-timeline">
+      {combined.length === 0 ? (
+        <div className="psched-empty">{t.schedule.empty}</div>
+      ) : (
+        <div className="psched-timeline">
         {combined.map((item) => (
           <div
             key={item.id}
@@ -414,7 +417,8 @@ function TrainerSchedule({
             </article>
           </div>
         ))}
-      </div>
+        </div>
+      )}
     </div>
   )
 }

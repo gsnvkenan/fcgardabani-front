@@ -328,6 +328,7 @@ function TrainerDashboard({ userId = 2, lang = 'az', onLangChange, onLogout }) {
         />
 
         <main className="trainer-content">
+          <div key={activeTab} className="view-tab-anim">
           {activeTab === 'dashboard' && (
             <>
               <div className="trainer-page-header">
@@ -567,6 +568,7 @@ function TrainerDashboard({ userId = 2, lang = 'az', onLangChange, onLogout }) {
               t={t}
             />
           )}
+          </div>
         </main>
       </div>
     </div>

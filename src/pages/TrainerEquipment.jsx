@@ -15,6 +15,8 @@ function TrainerEquipment({ players, equipment, assignments, onAssignEquipment, 
 
   const playerMap = new Map(players.map((p) => [p.id, p]))
   const eqMap = new Map(equipment.map((e) => [e.id, e]))
+  const selectedEquipment = eqMap.get(Number(selectedEqId))
+  const isOutOfStock = !selectedEquipment || selectedEquipment.stock_quantity <= 0
 
   const handleAssign = (e) => {
     e.preventDefault()
@@ -54,7 +56,7 @@ function TrainerEquipment({ players, equipment, assignments, onAssignEquipment, 
             </select>
           </label>
 
-          <button type="submit" className="tbtn tbtn--primary teq-submit">
+          <button type="submit" className="tbtn tbtn--primary teq-submit" disabled={isOutOfStock}>
             <span className="material-symbols-outlined" aria-hidden="true">
               inventory_2
             </span>

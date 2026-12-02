@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import EventDetailModal from '../components/EventDetailModal'
 import { KitBadges } from '../components/KitBadges'
 import './PlayerSchedule.css'
 
@@ -27,6 +28,7 @@ function formatTimeRange(startIso, endIso) {
 
 function PlayerSchedule({ trainings, matches, teamName, t }) {
   const [filter, setFilter] = useState('all')
+  const [selectedEvent, setSelectedEvent] = useState(null)
 
   const rawItems = [
     ...(filter === 'matches'
@@ -45,6 +47,7 @@ function PlayerSchedule({ trainings, matches, teamName, t }) {
           jerseyHex: item.jersey_hex,
           shortsColor: item.shorts_color,
           shortsHex: item.shorts_hex,
+          trainerNote: item.trainer_note,
         }))),
     ...(filter === 'trainings'
       ? []
@@ -62,6 +65,7 @@ function PlayerSchedule({ trainings, matches, teamName, t }) {
           jerseyHex: item.jersey_hex,
           shortsColor: item.shorts_color,
           shortsHex: item.shorts_hex,
+          trainerNote: item.trainer_note,
         }))),
   ]
 
@@ -128,7 +132,16 @@ function PlayerSchedule({ trainings, matches, teamName, t }) {
               </div>
 
               <article
-                className={`player-info-card psched-timeline-card ${
+                role="button"
+                tabIndex={0}
+                onClick={() => setSelectedEvent(item)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    setSelectedEvent(item)
+                  }
+                }}
+                className={`player-info-card player-info-card--clickable psched-timeline-card ${
                   item.status !== 'scheduled'
                     ? 'psched-card--past'
                     : item.kind === 'match'
@@ -217,6 +230,12 @@ function PlayerSchedule({ trainings, matches, teamName, t }) {
           ))}
         </div>
       )}
+
+      <EventDetailModal
+        item={selectedEvent}
+        t={t}
+        onClose={() => setSelectedEvent(null)}
+      />
     </div>
   )
 }

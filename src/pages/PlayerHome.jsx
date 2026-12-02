@@ -13,6 +13,7 @@ import {
   training_attendance,
 } from '../demodb/demoData'
 import BottomNav from '../components/BottomNav'
+import EventDetailModal from '../components/EventDetailModal'
 import { KitBadges } from '../components/KitBadges'
 import PlayerHeader from '../components/PlayerHeader'
 import { PLAYER_HOME_COPY } from '../lang'
@@ -55,6 +56,7 @@ function formatTimeRange(startIso, endIso) {
 
 function PlayerHome({ userId = 6, lang = 'az', onLangChange, onLogout }) {
   const [activeTab, setActiveTab] = useState('home')
+  const [selectedEvent, setSelectedEvent] = useState(null)
   const [invoiceList, setInvoiceList] = useState(initialInvoices)
   const [paymentList, setPaymentList] = useState(initialPayments)
 
@@ -192,6 +194,7 @@ function PlayerHome({ userId = 6, lang = 'az', onLangChange, onLogout }) {
         jerseyHex: nextTraining.jersey_hex,
         shortsColor: nextTraining.shorts_color,
         shortsHex: nextTraining.shorts_hex,
+        trainerNote: nextTraining.trainer_note,
       })
     }
     if (nextMatch) {
@@ -209,6 +212,7 @@ function PlayerHome({ userId = 6, lang = 'az', onLangChange, onLogout }) {
         jerseyHex: nextMatch.jersey_hex,
         shortsColor: nextMatch.shorts_color,
         shortsHex: nextMatch.shorts_hex,
+        trainerNote: nextMatch.trainer_note,
       })
     }
 
@@ -244,6 +248,7 @@ function PlayerHome({ userId = 6, lang = 'az', onLangChange, onLogout }) {
 
       {/* Main Content */}
       <main className="player-main">
+        <div key={activeTab} className="view-tab-anim">
         {activeTab === 'home' && (
           <>
             {/* Debt / Subscription Card */}
@@ -298,7 +303,16 @@ function PlayerHome({ userId = 6, lang = 'az', onLangChange, onLogout }) {
                   </div>
 
                   <section
-                    className={`player-info-card psched-timeline-card ${
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setSelectedEvent(item)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        setSelectedEvent(item)
+                      }
+                    }}
+                    className={`player-info-card player-info-card--clickable psched-timeline-card ${
                       item.status !== 'scheduled'
                         ? 'psched-card--past'
                         : item.kind === 'match'
@@ -426,6 +440,7 @@ function PlayerHome({ userId = 6, lang = 'az', onLangChange, onLogout }) {
             t={t}
           />
         )}
+        </div>
       </main>
 
       <BottomNav
@@ -433,6 +448,12 @@ function PlayerHome({ userId = 6, lang = 'az', onLangChange, onLogout }) {
         activeTab={activeTab}
         onTabChange={setActiveTab}
         labels={t.tabs}
+      />
+
+      <EventDetailModal
+        item={selectedEvent}
+        t={t}
+        onClose={() => setSelectedEvent(null)}
       />
     </div>
   )

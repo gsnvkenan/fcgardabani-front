@@ -75,7 +75,7 @@ function Login({ lang: controlledLang, onLangChange, onLoginSuccess }) {
           {mode === 'register' ? (
             <Register lang={lang} onSwitchToLogin={() => setMode('login')} />
           ) : (
-            <>
+            <div key="login-view" className="login-view-anim">
               <div className="login-card-header">
                 <h1 className="login-card-title">{t.title}</h1>
               </div>
@@ -166,7 +166,7 @@ function Login({ lang: controlledLang, onLangChange, onLoginSuccess }) {
                   {t.register}
                 </button>
               </div>
-            </>
+            </div>
           )}
         </div>
       </div>

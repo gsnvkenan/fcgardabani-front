@@ -1,11 +1,18 @@
+/* ══════════════════════════════════════════════
+   TrainerNav — Mobile Bottom Bar / Desktop Obsidian Sidebar
+   ══════════════════════════════════════════════ */
+
 .trainer-sidebar {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
     height: 64px;
-    background-color: #FFFFFF;
-    border-top: 1px solid #DCE0E6;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--clr-border);
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.05);
     z-index: 30;
 }
 
@@ -16,184 +23,207 @@
 
 .trainer-nav {
     height: 100%;
-    display: flex;
-    align-items: stretch;
-    overflow-x: auto;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
 }
 
 .trainer-nav-item {
-    flex: 1 0 64px;
     border: none;
     background: transparent;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
-    color: #5C6470;
+    gap: 3px;
+    color: var(--clr-text-muted);
     cursor: pointer;
-    padding: 4px 6px;
+    padding: 4px 2px;
+    position: relative;
+    transition: color var(--transition);
+    min-width: 0;
+}
+
+.trainer-nav-item:hover {
+    color: var(--clr-text);
 }
 
 .trainer-nav-item--active {
-    color: #A61B1B;
+    color: var(--clr-red);
+}
+
+.trainer-nav-item--active::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 2.5px;
+    border-radius: 0 0 3px 3px;
+    background: var(--clr-red);
 }
 
 .trainer-nav-icon {
-    font-size: 20px;
+    font-size: 21px;
+    line-height: 1;
 }
 
 .trainer-nav-label {
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 600;
+    line-height: 1.2;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    padding: 0 2px;
 }
 
-.trainer-sidebar-logout {
-    margin-left: auto;
-    width: 32px;
-    height: 32px;
-    border-radius: 4px;
-    border: 1px solid #DCE0E6;
-    background-color: #FFFFFF;
-    color: #5C6470;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    flex-shrink: 0;
-}
-
-.trainer-sidebar-logout:hover {
-    background-color: #FFEDEA;
-    color: #A61B1B;
-    border-color: rgba(166, 27, 27, 0.3);
-}
-
-.trainer-sidebar-logout .material-symbols-outlined {
-    font-size: 17px;
-}
-
+/* ── Desktop: Deep Obsidian Left Sidebar ── */
 @media (min-width: 1024px) {
     .trainer-sidebar {
         top: 0;
         bottom: 0;
         right: auto;
-        width: 256px;
+        width: var(--sidebar-width);
         height: 100dvh;
-        border-top: 3px solid #A61B1B;
-        border-right: 1px solid #DCE0E6;
+        background: var(--sidebar-bg);
+        backdrop-filter: none;
+        border-top: none;
+        border-right: 1px solid var(--sidebar-border);
+        box-shadow: none;
         display: flex;
         flex-direction: column;
-        padding: 18px 14px;
-        gap: 20px;
+        overflow: hidden;
     }
 
     .trainer-sidebar-brand {
         display: flex;
         align-items: center;
         gap: 12px;
-        padding: 4px 6px 18px;
-        border-bottom: 1px solid #DCE0E6;
+        padding: 20px 20px 18px;
+        border-bottom: 1px solid var(--sidebar-border);
+        flex-shrink: 0;
     }
 
-    .trainer-sidebar-logo {
-        width: 40px;
-        height: 40px;
-        border-radius: 6px;
-        background: linear-gradient(135deg, #A61B1B 0%, #6B1010 100%);
+    .trainer-sidebar-brand::before {
+        content: 'FK';
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-sm);
+        background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+        color: #FFFFFF;
+        font-family: var(--jakarta-font);
+        font-size: 13px;
+        font-weight: 800;
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-    }
-
-    .trainer-sidebar-logo svg {
-        width: 24px;
-        height: 24px;
+        box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);
     }
 
     .trainer-sidebar-title {
-        font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
-        font-size: 16px;
-        font-weight: 700;
-        color: #1B1F24;
+        font-family: var(--jakarta-font);
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--sidebar-text);
         line-height: 1.2;
+        letter-spacing: -0.01em;
     }
 
     .trainer-sidebar-sub {
         font-size: 10px;
         font-weight: 700;
-        letter-spacing: 0.7px;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: #5C6470;
+        color: var(--sidebar-muted);
+        margin-top: 2px;
     }
 
     .trainer-nav {
         height: auto;
         flex: 1;
+        display: flex;
         flex-direction: column;
         gap: 4px;
-        overflow: visible;
+        padding: 14px 12px;
+        overflow-y: auto;
     }
 
     .trainer-nav-item {
-        position: relative;
-        flex: 0 0 auto;
         flex-direction: row;
         justify-content: flex-start;
         gap: 12px;
         padding: 11px 14px;
-        border-radius: 4px;
+        border-radius: var(--radius-sm);
+        color: var(--sidebar-muted);
         text-align: left;
     }
 
+    .trainer-nav-item::after {
+        display: none;
+    }
+
     .trainer-nav-item:hover {
-        background-color: #F4F5F7;
-        color: #1B1F24;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--sidebar-text);
     }
 
     .trainer-nav-item--active {
-        background-color: #F4F5F7;
-        color: #1B1F24;
+        background: rgba(200, 30, 30, 0.16);
+        color: #FFFFFF;
+    }
+
+    .trainer-nav-item--active:hover {
+        background: rgba(200, 30, 30, 0.22);
+        color: #FFFFFF;
     }
 
     .trainer-nav-item--active::before {
         content: '';
         position: absolute;
         left: 0;
-        top: 4px;
-        bottom: 4px;
+        top: 6px;
+        bottom: 6px;
         width: 3px;
-        background-color: #A61B1B;
+        border-radius: 0 3px 3px 0;
+        background: #EF4444;
     }
 
     .trainer-nav-item--active .trainer-nav-icon {
-        color: #A61B1B;
+        color: #F87171;
+    }
+
+    .trainer-nav-icon {
+        font-size: 20px;
+        flex-shrink: 0;
     }
 
     .trainer-nav-label {
-        font-size: 13px;
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 20px;
+        padding: 0;
     }
 
     .trainer-sidebar-footer {
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 10px 12px;
-        border-radius: 4px;
-        background-color: #F4F5F7;
-        border: 1px solid #DCE0E6;
+        padding: 14px 16px;
+        border-top: 1px solid var(--sidebar-border);
+        flex-shrink: 0;
     }
 
     .trainer-sidebar-avatar {
-        width: 34px;
-        height: 34px;
-        border-radius: 4px;
-        background-color: #A61B1B;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
         color: #FFFFFF;
-        font-size: 12px;
-        font-weight: 700;
+        font-family: var(--jakarta-font);
+        font-size: 13px;
+        font-weight: 800;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -201,13 +231,14 @@
     }
 
     .trainer-sidebar-user {
+        flex: 1;
         min-width: 0;
     }
 
     .trainer-sidebar-name {
         font-size: 13px;
-        font-weight: 600;
-        color: #1B1F24;
+        font-weight: 700;
+        color: var(--sidebar-text);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -215,6 +246,36 @@
 
     .trainer-sidebar-role {
         font-size: 11px;
-        color: #5C6470;
+        font-weight: 500;
+        color: var(--sidebar-muted);
+        margin-top: 1px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .trainer-sidebar-logout {
+        width: 32px;
+        height: 32px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--sidebar-border);
+        background: transparent;
+        color: var(--sidebar-muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .trainer-sidebar-logout:hover {
+        background: rgba(200, 30, 30, 0.16);
+        border-color: rgba(239, 68, 68, 0.4);
+        color: #F87171;
+    }
+
+    .trainer-sidebar-logout .material-symbols-outlined {
+        font-size: 18px;
     }
 }

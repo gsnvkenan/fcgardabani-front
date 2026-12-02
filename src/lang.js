@@ -145,6 +145,15 @@ export const PLAYER_HOME_COPY = {
       attendance: 'Davamiyyət',
       profile: 'Profil',
     },
+    eventDetail: {
+      date: 'Tarix',
+      time: 'Saat',
+      location: 'Məkan',
+      kit: 'Forma və şort',
+      trainerNote: 'Məşqçinin qeydi',
+      noNote: 'Məşqçi tərəfindən əlavə qeyd yoxdur.',
+      close: 'Bağla',
+    },
     schedule: {
       title: 'Məşq və oyun cədvəli',
       all: 'Hamısı',
@@ -252,6 +261,15 @@ export const PLAYER_HOME_COPY = {
       payments: 'გადახდები',
       attendance: 'დასწრება',
       profile: 'პროფილი',
+    },
+    eventDetail: {
+      date: 'თარიღი',
+      time: 'დრო',
+      location: 'ადგილი',
+      kit: 'ფორმა და შორტი',
+      trainerNote: 'მწვრთნელის შენიშვნა',
+      noNote: 'მწვრთნელის დამატებითი შენიშვნა არ არის.',
+      close: 'დახურვა',
     },
     schedule: {
       title: 'ვარჯიშებისა და მატჩების განრიგი',

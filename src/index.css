@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
 @font-face {
   font-family: 'BOG';
@@ -46,18 +46,70 @@
 }
 
 :root {
-  /* Colors */
-  --primary: #D62828;
-  --white: #FFFFFF;
-  --white-container: #FFEDEA;
-  --primary-container: #93000D;
+  /* ── Surface & Canvas (Executive Light) ── */
+  --clr-bg: #F4F6FA;
+  --clr-surface: #FFFFFF;
+  --clr-surface-subtle: #F8FAFC;
+  --clr-surface-hover: #F1F5F9;
+  --clr-border: #E2E8F0;
+  --clr-border-strong: #CBD5E1;
 
-  --secondary: #FFFFFF;
-  --on-secondary: #1B1F24;
+  /* ── Sidebar (Deep Obsidian) ── */
+  --sidebar-width: 260px;
+  --sidebar-bg: #0F172A;
+  --sidebar-surface: #1E293B;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-text: #F8FAFC;
+  --sidebar-muted: #94A3B8;
 
-  --vietnam-font: 'Be Vietnam Pro', 'BOG', sans-serif;
-  --jakarta-font: 'Plus Jakarta Sans', 'BOG', sans-serif;
+  /* ── Club & Semantic Accents ── */
+  --clr-red: #C81E1E;
+  --clr-red-hover: #A51616;
+  --clr-red-dark: #7F1D1D;
+  --clr-red-subtle: #FEF2F2;
+  --clr-red-border: #FECACA;
+  --clr-red-glow: rgba(200, 30, 30, 0.16);
+
+  --clr-green: #15803D;
+  --clr-green-bright: #16A34A;
+  --clr-green-subtle: #F0FDF4;
+  --clr-green-border: #BBF7D0;
+
+  --clr-amber: #B45309;
+  --clr-amber-subtle: #FFFBEB;
+  --clr-amber-border: #FDE68A;
+
+  --clr-blue: #1D4ED8;
+  --clr-blue-subtle: #EFF6FF;
+  --clr-blue-border: #BFDBFE;
+
+  /* ── Typography Colors (WCAG AA+) ── */
+  --clr-text: #0F172A;
+  --clr-text-secondary: #475569;
+  --clr-text-muted: #64748B;
+
+  /* ── Typography Families ── */
+  --vietnam-font: 'Be Vietnam Pro', 'BOG', system-ui, -apple-system, sans-serif;
+  --jakarta-font: 'Plus Jakarta Sans', 'BOG', system-ui, -apple-system, sans-serif;
   --georgian-font: 'BOG', sans-serif;
+
+  /* ── Radii & Elevation ── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.14);
+  --transition: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Legacy compat */
+  --primary: #C81E1E;
+  --white: #FFFFFF;
+  --white-container: #FEF2F2;
+  --primary-container: #7F1D1D;
+  --secondary: #FFFFFF;
+  --on-secondary: #0F172A;
 }
 
 *,
@@ -68,10 +120,26 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
 body {
   font-family: var(--vietnam-font);
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--jakarta-font);
+  text-wrap: balance;
 }
 
 a {
@@ -80,6 +148,81 @@ a {
 }
 
 button,
-input {
+input,
+select,
+textarea {
   font-family: inherit;
+}
+
+button,
+[role="button"],
+a,
+select {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--clr-red);
+  outline-offset: 2px;
+}
+
+/* ── Smooth View & Tab Transitions ── */
+@keyframes view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes panel-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-tab-anim {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  animation: view-enter 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
 }

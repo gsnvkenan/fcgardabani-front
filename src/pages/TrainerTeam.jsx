@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { JerseyIcon, ShortsIcon } from '../components/KitBadges'
 import './TrainerTeam.css'
 
@@ -29,6 +29,17 @@ function TrainerTeam({
   t,
 }) {
   const [selectedPlayer, setSelectedPlayer] = useState(null)
+
+  useEffect(() => {
+    if (!selectedPlayer) return
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setSelectedPlayer(null)
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [selectedPlayer])
 
   const eqMap = new Map(equipment.map((e) => [e.id, e]))
 

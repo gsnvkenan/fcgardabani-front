@@ -183,7 +183,7 @@ function Register({ lang = 'az', onSwitchToLogin }) {
       </div>
 
       {step === 1 && (
-        <form className="login-form" onSubmit={handleNextStep} noValidate>
+        <form className="login-form register-step-anim" key={`step-${step}`} onSubmit={handleNextStep} noValidate>
           <div className="register-photos-section">
             <span className="login-label">{t.photosTitle}</span>
             <div className="register-photos-grid">
@@ -360,7 +360,7 @@ function Register({ lang = 'az', onSwitchToLogin }) {
       )}
 
       {step === 2 && (
-        <form className="login-form" onSubmit={handleNextStep} noValidate>
+        <form className="login-form register-step-anim" key={`step-${step}`} onSubmit={handleNextStep} noValidate>
           <label className="login-field">
             <span className="login-label">{t.fields.phone}</span>
             <div className="register-phone-wrapper">
@@ -475,7 +475,7 @@ function Register({ lang = 'az', onSwitchToLogin }) {
       )}
 
       {step === 3 && (
-        <form className="login-form" onSubmit={handleComplete} noValidate>
+        <form className="login-form register-step-anim" key="step-3" onSubmit={handleComplete} noValidate>
           <label className="login-field">
             <span className="login-label">{t.fields.password}</span>
             <div className="login-input-wrapper">

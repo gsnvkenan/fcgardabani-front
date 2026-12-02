@@ -1,75 +1,72 @@
+/* ══════════════════════════════════════════════
+   PlayerHome — Executive Light Canvas + Hero Card + Timeline
+   ══════════════════════════════════════════════ */
+
 .player-home {
     min-height: 100dvh;
     width: 100%;
-    background-color: #F2F4F7;
-    color: #1B1F24;
+    background-color: var(--clr-bg);
+    color: var(--clr-text);
     display: flex;
     flex-direction: column;
-    padding-bottom: 80px;
+    padding-bottom: 84px;
 }
 
-/* Main Content */
 .player-main {
     width: 100%;
-    max-width: 720px;
+    max-width: 780px;
     margin: 0 auto;
-    padding: 16px;
+    padding: 20px 16px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 24px;
 }
 
-.player-home-cards-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-}
-
-/* Red Highlighted Debt Card */
+/* ── Hero Debt / Subscription Card ── */
 .player-debt-card {
     position: relative;
     overflow: hidden;
-    border-radius: 6px;
-    background:
-        radial-gradient(circle at 92% 50%, rgba(255, 255, 255, 0.08) 0, rgba(255, 255, 255, 0.08) 56px, transparent 57px),
-        linear-gradient(135deg, #A61B1B 0%, #6B1010 100%);
-    border: 1px solid #7F1D1D;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #1E293B 0%, #0F172A 65%, #3B0D0C 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     color: #FFFFFF;
-    padding: 20px;
-    box-shadow: 0 4px 16px rgba(107, 16, 16, 0.22);
+    padding: 24px;
+    box-shadow: var(--shadow-md);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 20px;
+}
+
+.player-debt-card::before {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: -50px;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(220, 38, 38, 0.28) 0%, transparent 70%);
+    pointer-events: none;
 }
 
 .player-debt-card::after {
     content: '';
     position: absolute;
-    right: -28px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 160px;
-    height: 160px;
+    right: 24px;
+    bottom: -44px;
+    width: 130px;
+    height: 130px;
     border-radius: 50%;
-    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     pointer-events: none;
 }
 
 .player-debt-card--paid {
-    background:
-        radial-gradient(circle at 92% 50%, rgba(255, 255, 255, 0.08) 0, rgba(255, 255, 255, 0.08) 56px, transparent 57px),
-        linear-gradient(135deg, #1E7E48 0%, #14532D 100%);
-    border-color: #14532D;
-    box-shadow: 0 4px 16px rgba(20, 83, 45, 0.2);
+    background: linear-gradient(135deg, #064E3B 0%, #0F172A 85%);
 }
 
-.player-debt-card--paid .player-debt-badge {
-    color: #166534;
-}
-
-.player-empty-text {
-    font-size: 13px;
-    color: #5C6470;
+.player-debt-card--paid::before {
+    background: radial-gradient(circle, rgba(34, 197, 94, 0.25) 0%, transparent 70%);
 }
 
 .player-debt-top {
@@ -77,94 +74,130 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 12px;
+    position: relative;
+    z-index: 1;
 }
 
 .player-debt-period {
-    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.7px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    line-height: 16px;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.72);
 }
 
 .player-debt-amount {
-    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 36px;
-    letter-spacing: -0.25px;
+    font-family: var(--jakarta-font);
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
     font-variant-numeric: tabular-nums;
     color: #FFFFFF;
-    margin-top: 4px;
+    margin-top: 6px;
 }
 
 .player-debt-badge {
-    padding: 4px 10px;
-    border-radius: 4px;
-    background-color: #FFFFFF;
-    color: #A61B1B;
-    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    color: #FCA5A5;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    line-height: 14px;
     white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.player-debt-card--paid .player-debt-badge {
+    background: rgba(34, 197, 94, 0.2);
+    border-color: rgba(74, 222, 128, 0.4);
+    color: #86EFAC;
 }
 
 .player-pay-btn {
     position: relative;
     z-index: 1;
     width: 100%;
-    padding: 12px 16px;
-    border-radius: 4px;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
     border: none;
-    background-color: #FFFFFF;
-    color: #A61B1B;
-    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    background: #FFFFFF;
+    color: var(--clr-red);
     font-size: 13px;
     font-weight: 700;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
-    line-height: 20px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     cursor: pointer;
-    transition: opacity 120ms ease-out;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    transition: background-color var(--transition), transform var(--transition);
 }
 
 .player-pay-btn:hover {
-    opacity: 0.94;
+    background: #F8FAFC;
+    transform: translateY(-1px);
+}
+
+.player-pay-btn:active {
+    transform: translateY(0);
 }
 
 .player-pay-btn .material-symbols-outlined {
     font-size: 18px;
 }
 
-/* Info Cards (Məşq & Oyun) */
+/* ── Event Cards (Training & Match) ── */
 .player-info-card {
-    background-color: #FFFFFF;
-    border-radius: 6px;
-    border: 1px solid #DCE0E6;
-    padding: 16px;
-    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
+    background: var(--clr-surface);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--clr-border);
+    box-shadow: var(--shadow-xs);
+    padding: 16px 18px;
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
 .player-info-card--training {
-    border-color: #DCE0E6;
-    border-left: 1px solid #1E7E48;
+    border-left: 3.5px solid var(--clr-green-bright);
 }
 
 .player-info-card--match {
-    border-color: #DCE0E6;
-    border-left: 1px solid #A61B1B;
+    border-left: 3.5px solid var(--clr-red);
+}
+
+.player-info-card--clickable {
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.player-info-card--clickable:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--clr-border-strong);
+}
+
+.player-info-card--clickable.player-info-card--training:hover {
+    border-left-color: var(--clr-green-bright);
+}
+
+.player-info-card--clickable.player-info-card--match:hover {
+    border-left-color: var(--clr-red);
+}
+
+.psched-card--past {
+    opacity: 0.65;
+    background: var(--clr-surface-subtle);
+}
+
+.psched-card--nearest {
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.07);
 }
 
 .player-info-header {
@@ -172,35 +205,26 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    flex-wrap: wrap;
 }
 
 .player-info-type {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #5C6470;
-    flex-wrap: wrap;
+    color: var(--clr-text-secondary);
 }
 
-.player-info-divider {
-    width: 1.5px;
-    height: 14px;
-    background-color: #CBD1D8;
-    border-radius: 9999px;
+.player-info-type .material-symbols-outlined {
+    font-size: 17px;
 }
 
-.player-info-header-date {
-    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
-    font-size: 12px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: #1B1F24;
-}
+.player-icon-success { color: var(--clr-green-bright); }
+.player-icon-primary { color: var(--clr-red); }
 
 .player-info-chips {
     display: inline-flex;
@@ -209,76 +233,52 @@
     flex-shrink: 0;
 }
 
-.player-chip--scheduled {
-    background-color: #E8F7EE;
-    color: #166534;
-}
-
-.player-info-type .material-symbols-outlined {
-    font-size: 18px;
-}
-
-.player-icon-success {
-    color: #2E9E5B;
-}
-
-.player-icon-primary {
-    color: #D62828;
-}
-
 .player-chip {
-    padding: 3px 8px;
-    border-radius: 4px;
-    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
-    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
-    line-height: 14px;
+    line-height: 1.4;
 }
 
 .player-chip--neutral {
-    background-color: #ECEFF3;
-    color: #5C6470;
+    background: var(--clr-surface-hover);
+    color: var(--clr-text-secondary);
+    border: 1px solid var(--clr-border);
 }
 
 .player-chip--primary {
-    background-color: #FFEDEA;
-    color: #93000D;
+    background: var(--clr-red-subtle);
+    color: var(--clr-red);
+    border: 1px solid var(--clr-red-border);
 }
 
-.player-info-title {
-    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 24px;
-    color: #1B1F24;
+.player-chip--scheduled {
+    background: var(--clr-green-subtle);
+    color: var(--clr-green);
+    border: 1px solid var(--clr-green-border);
 }
 
-.player-info-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 16px;
-    margin-top: 6px;
-    color: #5C6470;
-    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
-    font-size: 14px;
-    line-height: 20px;
+.psched-nearest--training {
+    background: var(--clr-green-subtle);
+    color: var(--clr-green);
+    border: 1px solid var(--clr-green-border);
 }
 
-.player-meta-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-variant-numeric: tabular-nums;
+.psched-nearest--match {
+    background: var(--clr-red-subtle);
+    color: var(--clr-red);
+    border: 1px solid var(--clr-red-border);
 }
 
-.player-meta-item .material-symbols-outlined {
-    font-size: 16px;
+.psched-chip--cancelled {
+    background: var(--clr-surface-hover);
+    color: var(--clr-text-muted);
+    text-decoration: line-through;
 }
 
-/* Kit Colors (Forma & Şort on right side) */
 .player-info-content {
     display: flex;
     align-items: center;
@@ -291,15 +291,46 @@
     min-width: 0;
 }
 
+.player-info-title {
+    font-family: var(--jakarta-font);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--clr-text);
+}
+
+.player-info-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin-top: 8px;
+    color: var(--clr-text-secondary);
+    font-size: 13px;
+}
+
+.player-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-variant-numeric: tabular-nums;
+}
+
+.player-meta-item .material-symbols-outlined {
+    font-size: 15px;
+    color: var(--clr-text-muted);
+}
+
+/* Kit Side Badge */
 .player-kit-side {
     display: flex;
     align-items: center;
     gap: 6px;
     flex-shrink: 0;
     padding: 8px 10px;
-    border-radius: 6px;
-    background-color: #F4F5F7;
-    border: 1px solid #DCE0E6;
+    border-radius: var(--radius-sm);
+    background: var(--clr-surface-subtle);
+    border: 1px solid var(--clr-border);
 }
 
 .player-kit-svg {
@@ -307,50 +338,134 @@
     flex-shrink: 0;
 }
 
-.player-kit-svg--jersey {
-    width: 36px;
-    height: 36px;
+.player-kit-svg--jersey { width: 34px; height: 34px; }
+.player-kit-svg--shorts { width: 30px; height: 30px; }
+
+/* ── Timeline Rail ── */
+.psched-timeline {
+    display: flex;
+    flex-direction: column;
 }
 
-.player-kit-svg--shorts {
-    width: 32px;
-    height: 32px;
+.psched-timeline-row {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 8px;
+}
+
+.psched-timeline-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding-top: 18px;
+    position: relative;
+}
+
+.psched-timeline-date {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--clr-text-secondary);
+    text-align: center;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+}
+
+.psched-timeline-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2px solid var(--clr-bg);
+    position: relative;
+    z-index: 1;
+}
+
+.psched-timeline-dot--training {
+    background: var(--clr-green-bright);
+    box-shadow: 0 0 0 2px var(--clr-green-border);
+}
+
+.psched-timeline-dot--match {
+    background: var(--clr-red);
+    box-shadow: 0 0 0 2px var(--clr-red-border);
+}
+
+.psched-timeline-dot--nearest {
+    animation: pulse-dot 2s ease infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(200, 30, 30, 0.45); }
+    50%      { box-shadow: 0 0 0 6px rgba(200, 30, 30, 0); }
+}
+
+.psched-timeline-dot--nearest.psched-timeline-dot--training {
+    animation-name: pulse-dot-green;
+}
+
+@keyframes pulse-dot-green {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+    50%      { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); }
+}
+
+.psched-timeline-row:not(:last-child) .psched-timeline-rail::after {
+    content: '';
+    position: absolute;
+    top: 52px;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1.5px;
+    background: var(--clr-border-strong);
+}
+
+.psched-timeline-card {
+    margin: 8px 0;
+}
+
+.psched-timeline-row--past .psched-timeline-date {
+    color: var(--clr-text-muted);
+    opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .psched-timeline-row {
+        grid-template-columns: 62px 1fr;
+        gap: 4px;
+    }
+    .player-info-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
 
 @media (min-width: 768px) {
     .player-main {
         padding: 24px;
-        gap: 20px;
-    }
-
-    .player-home-cards-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
+        gap: 24px;
     }
 }
 
 @media (min-width: 1024px) {
     .player-home {
-        padding-left: 256px;
-        padding-bottom: 32px;
+        padding-left: var(--sidebar-width);
+        padding-bottom: 40px;
     }
-
     .player-main {
-        max-width: 1120px;
-        padding: 28px 32px;
-        gap: 24px;
+        max-width: 1080px;
+        padding: 28px 36px;
+        gap: 28px;
     }
-
     .player-debt-card {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        padding: 24px 28px;
+        padding: 26px 32px;
     }
-
     .player-pay-btn {
         width: auto;
-        min-width: 180px;
-        padding: 12px 24px;
+        min-width: 190px;
     }
 }

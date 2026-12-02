@@ -1,165 +1,143 @@
+/* ══════════════════════════════════════════════
+   TrainerSchedule — Matches TrainerSchedule.jsx (.tsched*)
+   ══════════════════════════════════════════════ */
+
 .tsched {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 20px;
 }
 
 .tsched-header {
     display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 14px;
+}
+
+@media (min-width: 768px) {
+    .tsched-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.tsched-header .psched-header {
+    flex: 1;
 }
 
 .tsched-add-btns {
     display: flex;
-    align-items: center;
-    gap: 8px;
     flex-wrap: wrap;
+    gap: 8px;
 }
 
+/* ── Add Training / Match Form ── */
 .tsched-form {
-    background-color: #FFFFFF;
-    border: 1px solid #DCE0E6;
-    border-left: 4px solid #A61B1B;
-    border-radius: 6px;
-    padding: 16px;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-top: 3px solid var(--clr-red);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 18px;
+    animation: panel-reveal 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tsched-form-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 14px;
+}
+
+@media (min-width: 640px) {
+    .tsched-form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 960px) {
+    .tsched-form-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 .tsched-field {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    font-size: 12px;
-    font-weight: 600;
-    color: #1B1F24;
+    gap: 6px;
+}
+
+.tsched-field > span {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--clr-text-secondary);
 }
 
 .tsched-field input,
 .tsched-field select {
-    height: 40px;
-    padding: 0 12px;
-    border-radius: 4px;
-    border: 1px solid #DCE0E6;
-    background-color: #F4F5F7;
-    font-size: 13px;
-    color: #1B1F24;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--clr-border-strong);
+    background: var(--clr-surface-subtle);
+    color: var(--clr-text);
+    font-size: 13.5px;
+    transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
 }
 
 .tsched-field input:focus,
 .tsched-field select:focus {
     outline: none;
-    background-color: #FFFFFF;
-    border-color: #A61B1B;
+    background: var(--clr-surface);
+    border-color: var(--clr-red);
+    box-shadow: 0 0 0 3px var(--clr-red-glow);
+}
+
+/* Color Picker */
+.tsched-color-picker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--clr-surface-subtle);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-sm);
+}
+
+.tsched-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.tsched-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--clr-border-strong);
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.tsched-swatch:hover {
+    transform: scale(1.12);
+}
+
+.tsched-swatch--active {
+    border-color: var(--clr-text);
+    box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--clr-red);
+    transform: scale(1.1);
 }
 
 .tsched-form-actions {
     display: flex;
     justify-content: flex-end;
-    gap: 8px;
-}
-
-.tsched-color-picker {
-    display: flex;
-    align-items: center;
     gap: 10px;
-    height: 40px;
-    padding: 0 10px;
-    border-radius: 4px;
-    border: 1px solid #DCE0E6;
-    background-color: #F4F5F7;
-}
-
-.tsched-color-picker .player-kit-svg {
-    width: 26px;
-    height: 26px;
-}
-
-.tsched-swatches {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-
-.tsched-swatch {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(27, 31, 36, 0.25);
-    cursor: pointer;
-    transition: transform 120ms ease-out, box-shadow 120ms ease-out;
-}
-
-.tsched-swatch:hover {
-    transform: scale(1.1);
-}
-
-.tsched-swatch--active {
-    box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #A61B1B;
-}
-
-.tsched-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-}
-
-.tsched-card {
-    background-color: #FFFFFF;
-    border: 1px solid #DCE0E6;
-    border-radius: 6px;
-    padding: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
-}
-
-.tsched-card-left {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
-}
-
-.tsched-card-top {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-
-.tsched-card-title {
-    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
-    font-size: 15px;
-    font-weight: 700;
-    color: #1B1F24;
-}
-
-.tsched-card-meta {
-    font-size: 12px;
-    color: #5C6470;
-    font-variant-numeric: tabular-nums;
-}
-
-@media (min-width: 768px) {
-    .tsched-form-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .tsched-list {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    padding-top: 8px;
+    border-top: 1px solid var(--clr-border);
 }

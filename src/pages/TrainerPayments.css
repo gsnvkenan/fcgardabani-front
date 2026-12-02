@@ -1,37 +1,42 @@
+/* ══════════════════════════════════════════════
+   TrainerPayments — Matches TrainerPayments.jsx (.tpay*)
+   ══════════════════════════════════════════════ */
+
 .tpay {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 24px;
 }
 
+/* 3 Summary Cards */
 .tpay-summary-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 12px;
 }
 
+@media (min-width: 720px) {
+    .tpay-summary-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+}
+
 .tpay-stat-card {
-    background-color: #FFFFFF;
-    border: 1px solid #DCE0E6;
-    border-radius: 6px;
-    padding: 16px;
-    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-xs);
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    justify-content: space-between;
+    gap: 12px;
 }
 
-.tpay-stat-card--cash {
-    border-left: 4px solid #1B1F24;
-}
-
-.tpay-stat-card--debt {
-    border-left: 4px solid #A61B1B;
-}
-
-.tpay-stat-card--handed {
-    border-left: 4px solid #1E7E48;
-}
+.tpay-stat-card--cash   { border-top: 3px solid var(--clr-amber); }
+.tpay-stat-card--debt   { border-top: 3px solid var(--clr-red); }
+.tpay-stat-card--handed { border-top: 3px solid var(--clr-green-bright); }
 
 .tpay-stat-top {
     display: flex;
@@ -41,59 +46,58 @@
 }
 
 .tpay-stat-label {
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 700;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
-    color: #5C6470;
+    color: var(--clr-text-secondary);
 }
 
 .tpay-stat-icon {
-    font-size: 19px;
-    color: #5C6470;
+    font-size: 20px;
+    color: var(--clr-amber);
 }
 
-.tpay-stat-icon--danger {
-    color: #A61B1B;
-}
-
-.tpay-stat-icon--success {
-    color: #1E7E48;
-}
+.tpay-stat-icon--danger  { color: var(--clr-red); }
+.tpay-stat-icon--success { color: var(--clr-green-bright); }
 
 .tpay-cash-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    flex-wrap: wrap;
 }
 
 .tpay-stat-val {
-    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
-    font-size: 26px;
-    font-weight: 700;
+    font-family: var(--jakarta-font);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--clr-text);
     font-variant-numeric: tabular-nums;
-    color: #1B1F24;
     line-height: 1.1;
 }
 
-.tpay-stat-val--danger {
-    color: #A61B1B;
-}
-
-.tpay-stat-val--success {
-    color: #1E7E48;
-}
+.tpay-stat-val--danger  { color: var(--clr-red); }
+.tpay-stat-val--success { color: var(--clr-green); }
 
 .tpay-handover-btn {
     padding: 7px 12px;
-    font-size: 11px;
+    font-size: 12px;
 }
 
+/* Two-column sections */
 .tpay-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 24px;
+}
+
+@media (min-width: 900px) {
+    .tpay-grid {
+        grid-template-columns: 1.3fr 1fr;
+        align-items: start;
+    }
 }
 
 .tpay-section {
@@ -111,33 +115,47 @@
 }
 
 .tpay-section-title {
-    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
-    font-size: 15px;
+    font-family: var(--jakarta-font);
+    font-size: 14px;
     font-weight: 700;
-    color: #1B1F24;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--clr-text-secondary);
 }
 
 .tpay-filters {
-    display: flex;
-    gap: 6px;
+    display: inline-flex;
+    gap: 4px;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    padding: 3px;
+    border-radius: 99px;
 }
 
 .tpay-filter-btn {
-    padding: 5px 10px;
-    border-radius: 4px;
-    border: 1px solid #DCE0E6;
-    background-color: #FFFFFF;
-    color: #5C6470;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    border: none;
+    background: transparent;
+    color: var(--clr-text-secondary);
+    font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.tpay-filter-btn:hover {
+    background: var(--clr-surface-hover);
+    color: var(--clr-text);
 }
 
 .tpay-filter-btn--active {
-    background-color: #A61B1B;
-    border-color: #A61B1B;
+    background: var(--clr-red);
+    color: #FFFFFF;
+}
+
+.tpay-filter-btn--active:hover {
+    background: var(--clr-red-hover);
     color: #FFFFFF;
 }
 
@@ -148,18 +166,24 @@
 }
 
 .tpay-card {
-    background-color: #FFFFFF;
-    border: 1px solid #DCE0E6;
-    border-radius: 6px;
-    padding: 14px 16px;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-md);
+    padding: 15px 16px;
+    box-shadow: var(--shadow-xs);
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.04);
+    gap: 12px;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.tpay-card:hover {
+    border-color: var(--clr-border-strong);
+    box-shadow: var(--shadow-sm);
 }
 
 .tpay-card--overdue {
-    border-left: 4px solid #A61B1B;
+    border-left: 3.5px solid var(--clr-red);
 }
 
 .tpay-card-main {
@@ -170,15 +194,17 @@
 }
 
 .tpay-name {
-    font-size: 14px;
-    font-weight: 600;
-    color: #1B1F24;
+    font-family: var(--jakarta-font);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--clr-text);
 }
 
 .tpay-sub {
     font-size: 12px;
-    color: #5C6470;
+    color: var(--clr-text-secondary);
     margin-top: 2px;
+    font-variant-numeric: tabular-nums;
 }
 
 .tpay-right {
@@ -186,29 +212,17 @@
     flex-direction: column;
     align-items: flex-end;
     gap: 4px;
+    flex-shrink: 0;
 }
 
 .tpay-amount {
-    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
-    font-size: 15px;
-    font-weight: 700;
+    font-family: var(--jakarta-font);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--clr-text);
     font-variant-numeric: tabular-nums;
-    color: #1B1F24;
 }
 
 .tpay-btn {
     width: 100%;
-}
-
-@media (min-width: 768px) {
-    .tpay-summary-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-@media (min-width: 960px) {
-    .tpay-grid {
-        grid-template-columns: 1.3fr 1fr;
-        align-items: start;
-    }
 }

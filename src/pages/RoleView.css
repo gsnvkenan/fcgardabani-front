@@ -1,7 +1,7 @@
 .role-view {
     min-height: 100dvh;
     width: 100%;
-    background-color: #F6F7F9;
+    background-color: var(--clr-bg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -16,23 +16,24 @@
 }
 
 .role-view-card {
-    background-color: #FFFFFF;
-    border: 1px solid #E3E6EA;
-    border-radius: 16px;
+    background-color: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-lg);
     padding: 36px 40px;
-    box-shadow: 0 8px 24px rgba(27, 31, 36, 0.06);
+    box-shadow: var(--shadow-md);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 20px;
-    min-width: 240px;
+    min-width: 260px;
 }
 
 .role-view-badge {
-    font-family: var(--jakarta-font, "Plus Jakarta Sans", sans-serif);
-    font-size: 28px;
-    font-weight: 700;
-    color: #1B1F24;
+    font-family: var(--jakarta-font);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--clr-text);
+    letter-spacing: -0.02em;
 }
 
 .role-view-logout {
@@ -40,19 +41,20 @@
     align-items: center;
     gap: 8px;
     padding: 10px 18px;
-    border-radius: 10px;
-    border: 1px solid #E3E6EA;
-    background-color: #F6F7F9;
-    color: #1B1F24;
-    font-family: var(--vietnam-font, "Be Vietnam Pro", sans-serif);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--clr-border-strong);
+    background-color: var(--clr-surface-subtle);
+    color: var(--clr-text);
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 120ms ease-out;
+    transition: background-color var(--transition), border-color var(--transition);
 }
 
 .role-view-logout:hover {
-    background-color: #ECEFF3;
+    background-color: var(--clr-surface-hover);
+    border-color: var(--clr-red);
+    color: var(--clr-red);
 }
 
 .role-view-logout .material-symbols-outlined {
